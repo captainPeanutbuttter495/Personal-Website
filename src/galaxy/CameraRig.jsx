@@ -37,7 +37,9 @@ export default function CameraRig({ focusPoint, mode, setMode, controlsRef }) {
         camera.position.lerp(desiredCamPos, FOCUS_LERP_SPEED);
 
         if (camera.position.distanceTo(desiredCamPos) < 0.5) {
-          setMode("locked");
+          // Only if still focusing: a release may have landed since this
+          // frame's props were captured, and it must not be overwritten.
+          setMode((m) => (m === "focusing" ? "locked" : m));
         }
       }
 
@@ -53,7 +55,7 @@ export default function CameraRig({ focusPoint, mode, setMode, controlsRef }) {
         camera.position.distanceTo(DEFAULT_CAMERA_POS) < 0.5 &&
         controls.target.distanceTo(DEFAULT_TARGET) < 0.5
       ) {
-        setMode("idle");
+        setMode((m) => (m === "returning" ? "idle" : m));
       }
 
       controls.update();

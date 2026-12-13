@@ -1,0 +1,191 @@
+/* src/galaxy/MissionControl.css */
+/* The heads-up display laid over the galaxy canvas. */
+
+.mc {
+  --accent: #a78bfa;
+  --line: rgba(167, 139, 250, 0.35);
+  --panel: rgba(8, 6, 20, 0.55);
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  /* The overlay itself lets drags through to the scene; only panels catch them. */
+  pointer-events: none;
+  color: var(--text);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.mc-panel {
+  position: absolute;
+  pointer-events: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ---------- Planet navbar (top) ---------- */
+
+.mc-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  /* Wraps onto more lines when the window is too narrow for one. */
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 2px;
+  padding: 8px 16px;
+  pointer-events: auto;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.mc-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+}
+
+.mc-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mc-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mc-row[aria-current="true"] {
+  border-color: var(--planet);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--planet);
+}
+
+.mc-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--planet);
+  box-shadow: 0 0 8px var(--planet);
+}
+
+/* ---------- Hint / target strip (bottom centre) ---------- */
+
+.mc-status {
+  bottom: 24px;
+  /* Centred this way (not left: 50%) so it can use the full width before wrapping. */
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 40px);
+  padding: 10px 16px;
+}
+
+.mc-hint {
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.mc-hint-touch {
+  display: none;
+}
+
+.mc-target {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mc-target-state {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.mc-target-name {
+  color: var(--planet);
+  font-weight: 600;
+}
+
+.mc-button {
+  flex: none;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  color: var(--text);
+  font: inherit;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mc-button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.mc-button-primary {
+  background: rgba(167, 139, 250, 0.25);
+  border-color: var(--accent);
+}
+
+.mc-button-primary:hover {
+  background: rgba(167, 139, 250, 0.4);
+}
+
+.mc-row:focus-visible,
+.mc-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* ---------- Touch devices: no double-click, so point at the Open button ---------- */
+
+@media (hover: none) {
+  .mc-hint-mouse {
+    display: none;
+  }
+
+  .mc-hint-touch {
+    display: inline;
+  }
+}
+
+/* ---------- Narrow screens: tighter spacing ---------- */
+
+@media (max-width: 720px) {
+  .mc-nav {
+    padding: 6px 8px;
+  }
+
+  .mc-status {
+    bottom: 14px;
+    padding: 8px 12px;
+  }
+}

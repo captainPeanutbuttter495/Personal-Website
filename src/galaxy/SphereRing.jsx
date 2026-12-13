@@ -2,6 +2,7 @@
 import * as THREE from "three";
 
 import PlanetSphere from "./PlanetSphere";
+import { planetPosition } from "./layout";
 import {
   LABEL_FONT_SIZE,
   LABEL_HEIGHT,
@@ -13,11 +14,11 @@ import {
 } from "./tuning";
 
 /**
- * Planets spaced evenly on a circle around the centre, with the orbit drawn
- * as a faint ring so the formation reads as a circle however many planets
- * are on it (three planets alone look like a triangle).
+ * The planets of one ring (positions come from layout.js), with the orbit
+ * drawn as a faint ring so the formation reads as a circle however many
+ * planets are on it (three planets alone look like a triangle).
  */
-export default function SphereRing({ planets, radius, angleOffset = 0, onSelect }) {
+export default function SphereRing({ planets, radius, onSelect }) {
   return (
     <>
       {/* Orbit path. It has no pointer handlers, so clicks pass through it. */}
@@ -34,25 +35,18 @@ export default function SphereRing({ planets, radius, angleOffset = 0, onSelect 
         />
       </mesh>
 
-      {planets.map((planet, i) => {
-        const angle = angleOffset + (i / planets.length) * Math.PI * 2;
-
-        return (
-          <PlanetSphere
-            key={planet.label}
-            position={[Math.cos(angle) * radius, 0, Math.sin(angle) * radius]}
-            label={planet.label}
-            color={planet.color}
-            radius={SPHERE_RADIUS}
-            particleCount={SPHERE_PARTICLES}
-            labelHeight={LABEL_HEIGHT}
-            labelFontSize={LABEL_FONT_SIZE}
-            onSelect={onSelect}
-            url={planet.url}
-            route={planet.route}
-          />
-        );
-      })}
+      {planets.map((planet) => (
+        <PlanetSphere
+          key={planet.label}
+          planet={planet}
+          position={planetPosition(planet)}
+          radius={SPHERE_RADIUS}
+          particleCount={SPHERE_PARTICLES}
+          labelHeight={LABEL_HEIGHT}
+          labelFontSize={LABEL_FONT_SIZE}
+          onSelect={onSelect}
+        />
+      ))}
     </>
   );
 }

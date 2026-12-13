@@ -14,20 +14,18 @@ import {
   PARTICLE_BRIGHTNESS,
 } from "./tuning";
 import { createStarTexture } from "../shared/starTexture";
-import { navigateTo } from "../shared/navigate";
+import { openPlanet } from "./openPlanet";
 
 export default function PlanetSphere({
+  planet,
   position,
-  label,
-  color,
   radius,
   particleCount,
   labelHeight,
   labelFontSize,
   onSelect,
-  url,
-  route,
 }) {
+  const { label, color } = planet;
   const ref = useRef();
   const matRef = useRef();
   const [hovered, setHovered] = useState(false);
@@ -152,16 +150,11 @@ export default function PlanetSphere({
         material={material}
         onClick={(e) => {
           e.stopPropagation();
-          onSelect?.(position);
+          onSelect?.(planet);
         }}
         onDoubleClick={(e) => {
           e.stopPropagation();
-
-          if (url) {
-            window.open(url, "_blank", "noopener,noreferrer");
-          } else if (route) {
-            navigateTo(route);
-          }
+          openPlanet(planet);
         }}
         onPointerOver={(e) => {
           e.stopPropagation();
