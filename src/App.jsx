@@ -30,7 +30,8 @@ function getRouteKey() {
 }
 
 /**
- * Each page is its own chunk, loaded the first time it is opened.
+ * Each page is its own chunk, loaded the first time it is opened. Returns
+ * the route of the page to show.
  *
  * This deliberately does not use React.lazy + <Suspense>: a react-three-fiber
  * <Canvas> suspends its parent while its scene loads (fonts, textures), and a
@@ -39,6 +40,11 @@ function getRouteKey() {
  */
 function usePage(routeKey) {
   const [, setLoadCount] = useState(0);
+  // The page on screen. It stays until the next page's chunk has loaded, so
+  // there is never an empty frame between two pages (the warp jump's flash
+  // carries over from one to the other).
+  const [shownKey, setShownKey] = useState(null);
+  if (loadedPages[routeKey] && shownKey !== routeKey) setShownKey(routeKey);
 
   useEffect(() => {
     if (loadedPages[routeKey]) return;
@@ -54,7 +60,7 @@ function usePage(routeKey) {
     };
   }, [routeKey]);
 
-  return loadedPages[routeKey] || null;
+  return shownKey;
 }
 
 export default function App() {
@@ -73,11 +79,9 @@ export default function App() {
     };
   }, []);
 
-  const Page = usePage(routeKey);
+  const shownKey = usePage(routeKey);
+  const Page = shownKey === null ? null : loadedPages[shownKey];
 
   // index.css paints the body black, so there is nothing to show while loading.
-  // Page is not created during render: it is a module's default export,
-  // loaded once per route and cached in loadedPages.
-  // eslint-disable-next-line react-hooks/static-components
-  return Page ? <Page key={routeKey} /> : null;
+  return Page ? <Page key={shownKey} /> : null;
 }

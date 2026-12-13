@@ -1,29 +1,87 @@
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { useWarpProgress } from "./useWarpProgress";
 import {
+  CAMERA_FOV,
   DEFAULT_CAMERA_POS,
   DEFAULT_TARGET,
   FOCUS_DISTANCE,
   FOCUS_LERP_SPEED,
   RETURN_LERP_SPEED,
   TARGET_LERP_SPEED,
+  WARP_END_DISTANCE,
+  WARP_FOV,
+  WARP_RETURN_PULLBACK,
 } from "./tuning";
 
-export default function CameraRig({ focusPoint, mode, setMode, controlsRef }) {
+export default function CameraRig({
+  focusPoint,
+  mode,
+  setMode,
+  controlsRef,
+  warp,
+  onWarpDone,
+}) {
   const { camera } = useThree();
 
   const desiredTarget = useMemo(() => new THREE.Vector3(), []);
   const desiredCamPos = useMemo(() => new THREE.Vector3(), []);
   const dir = useMemo(() => new THREE.Vector3(), []);
+  const warpFrom = useMemo(() => new THREE.Vector3(), []);
+
+  const warpProgress = useWarpProgress(warp);
+  const warpStarted = useRef(null);
+  const warpFinished = useRef(null);
 
   useEffect(() => {
     camera.position.copy(DEFAULT_CAMERA_POS);
   }, [camera]);
 
-  useFrame(() => {
+  useFrame(({ clock }) => {
     const controls = controlsRef.current;
     if (!controls) return;
+
+    if (warp) {
+      const p = warpProgress(clock);
+      let strength; // 0 = normal flight, 1 = full warp
+
+      if (warp.phase === "out" && focusPoint) {
+        // Dive into the planet, slowly at first and then very fast.
+        if (warpStarted.current !== warp) {
+          warpStarted.current = warp;
+          warpFrom.copy(camera.position);
+        }
+
+        desiredTarget.set(focusPoint[0], focusPoint[1], focusPoint[2]);
+        controls.target.lerp(desiredTarget, 0.2);
+
+        dir.copy(warpFrom).sub(desiredTarget).normalize();
+        desiredCamPos
+          .copy(desiredTarget)
+          .addScaledVector(dir, WARP_END_DISTANCE);
+        camera.position.lerpVectors(warpFrom, desiredCamPos, p * p * p);
+        strength = p * p;
+      } else {
+        // Drop out of warp: arrive from far back and brake into the usual view.
+        const braked = 1 - (1 - p) ** 3;
+        controls.target.copy(DEFAULT_TARGET);
+        camera.position.copy(DEFAULT_CAMERA_POS);
+        camera.position.z += WARP_RETURN_PULLBACK * (1 - braked);
+        strength = (1 - p) ** 2;
+      }
+
+      camera.fov = CAMERA_FOV + (WARP_FOV - CAMERA_FOV) * strength;
+      camera.updateProjectionMatrix();
+      // Not controls.update(): its minimum distance would stop the dive.
+      camera.lookAt(controls.target);
+
+      if (p >= 1 && warpFinished.current !== warp) {
+        warpFinished.current = warp;
+        onWarpDone(warp);
+      }
+      return;
+    }
 
     if (focusPoint) {
       desiredTarget.set(focusPoint[0], focusPoint[1], focusPoint[2]);

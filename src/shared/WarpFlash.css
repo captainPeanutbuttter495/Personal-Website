@@ -1,0 +1,45 @@
+/* src/shared/WarpFlash.css */
+
+.warp-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    #fff 0%,
+    var(--warp-color) 55%,
+    var(--warp-color) 100%
+  );
+  animation-fill-mode: both;
+}
+
+/* Leaving the galaxy: builds up to a full flash and holds. */
+.warp-flash-in {
+  animation-name: warp-flash-in;
+  animation-timing-function: ease-in;
+}
+
+/* Arriving on a planet page: the flash clears. */
+.warp-flash-out {
+  animation-name: warp-flash-out;
+  animation-timing-function: ease-out;
+}
+
+@keyframes warp-flash-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes warp-flash-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

@@ -9,6 +9,7 @@ import SphereRing from "./SphereRing";
 import ShootingStars from "./ShootingStars";
 import Pulsar from "./Pulsar";
 import CameraRig from "./CameraRig";
+import WarpStreaks from "./WarpStreaks";
 
 import { planetsInRing } from "../planets";
 import { planetPosition } from "./layout";
@@ -31,7 +32,16 @@ const COURSE_PLANETS = planetsInRing("courses");
  * The 3D scene. Which planet is focused lives in GalaxyPage, because the
  * mission-control overlay outside the canvas reads and changes it too.
  */
-export default function Galaxy({ focused, mode, setMode, onFocus, onClear }) {
+export default function Galaxy({
+  focused,
+  mode,
+  setMode,
+  onFocus,
+  onOpen,
+  onClear,
+  warp,
+  onWarpDone,
+}) {
   const controlsRef = useRef();
   const focusPoint = focused ? planetPosition(focused) : null;
 
@@ -55,6 +65,7 @@ export default function Galaxy({ focused, mode, setMode, onFocus, onClear }) {
         planets={PROJECT_PLANETS}
         radius={PROJECTS_RING_RADIUS}
         onSelect={onFocus}
+        onOpen={onOpen}
       />
 
       {/* Outer ring: coursework */}
@@ -62,6 +73,7 @@ export default function Galaxy({ focused, mode, setMode, onFocus, onClear }) {
         planets={COURSE_PLANETS}
         radius={COURSES_RING_RADIUS}
         onSelect={onFocus}
+        onOpen={onOpen}
       />
 
       {/* Centre planet */}
@@ -73,15 +85,19 @@ export default function Galaxy({ focused, mode, setMode, onFocus, onClear }) {
         labelHeight={CENTER_LABEL_HEIGHT}
         labelFontSize={CENTER_LABEL_FONT_SIZE}
         onSelect={onFocus}
+        onOpen={onOpen}
       />
 
       <OrbitControls
         ref={controlsRef}
+        enabled={!warp} // the warp flies the camera itself
         enableZoom
         enablePan={false}
         minDistance={24}
         maxDistance={300}
-        autoRotate={DISABLE_AUTOROTATE_ON_FOCUS ? !focusPoint : true}
+        autoRotate={
+          !warp && (DISABLE_AUTOROTATE_ON_FOCUS ? !focusPoint : true)
+        }
         autoRotateSpeed={0.2}
       />
 
@@ -90,7 +106,12 @@ export default function Galaxy({ focused, mode, setMode, onFocus, onClear }) {
         mode={mode}
         setMode={setMode}
         controlsRef={controlsRef}
+        warp={warp}
+        onWarpDone={onWarpDone}
       />
+
+      {/* After CameraRig, so the streaks follow where it just put the camera */}
+      <WarpStreaks warp={warp} />
     </>
   );
 }

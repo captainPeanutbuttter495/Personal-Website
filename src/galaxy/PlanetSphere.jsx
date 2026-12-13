@@ -14,7 +14,6 @@ import {
   PARTICLE_BRIGHTNESS,
 } from "./tuning";
 import { createStarTexture } from "../shared/starTexture";
-import { openPlanet } from "./openPlanet";
 
 export default function PlanetSphere({
   planet,
@@ -24,6 +23,7 @@ export default function PlanetSphere({
   labelHeight,
   labelFontSize,
   onSelect,
+  onOpen,
 }) {
   const { label, color } = planet;
   const ref = useRef();
@@ -154,7 +154,7 @@ export default function PlanetSphere({
         }}
         onDoubleClick={(e) => {
           e.stopPropagation();
-          openPlanet(planet);
+          onOpen?.(planet);
         }}
         onPointerOver={(e) => {
           e.stopPropagation();

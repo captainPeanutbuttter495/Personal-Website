@@ -5,7 +5,6 @@
 import { useEffect } from "react";
 
 import { planetsInRing } from "../planets";
-import { openPlanet } from "./openPlanet";
 import "./MissionControl.css";
 
 // The navbar lists the planets ring by ring: centre, projects, courses.
@@ -20,7 +19,14 @@ function navLabel(planet) {
   return planet.ring === "courses" ? planet.label.split(":")[0] : planet.label;
 }
 
-export default function MissionControl({ focused, mode, onFocus, onClear }) {
+export default function MissionControl({
+  focused,
+  mode,
+  warping,
+  onFocus,
+  onOpen,
+  onClear,
+}) {
   // Esc releases the focused planet.
   useEffect(() => {
     if (!focused) return;
@@ -35,12 +41,12 @@ export default function MissionControl({ focused, mode, onFocus, onClear }) {
 
   const selectPlanet = (planet) => {
     // First press flies to the planet, pressing it again opens it.
-    if (focused === planet) openPlanet(planet);
+    if (focused === planet) onOpen(planet);
     else onFocus(planet);
   };
 
   return (
-    <div className="mc">
+    <div className={warping ? "mc mc-warping" : "mc"}>
       <nav className="mc-nav" aria-label="Planets">
         {GROUPS.map((planets) => (
           <div key={planets[0].ring} className="mc-group">
@@ -74,7 +80,7 @@ export default function MissionControl({ focused, mode, onFocus, onClear }) {
             <button
               type="button"
               className="mc-button mc-button-primary"
-              onClick={() => openPlanet(focused)}
+              onClick={() => onOpen(focused)}
             >
               Open{focused.url ? " ↗" : ""}
             </button>

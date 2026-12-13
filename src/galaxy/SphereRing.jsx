@@ -18,7 +18,7 @@ import {
  * drawn as a faint ring so the formation reads as a circle however many
  * planets are on it (three planets alone look like a triangle).
  */
-export default function SphereRing({ planets, radius, onSelect }) {
+export default function SphereRing({ planets, radius, onSelect, onOpen }) {
   return (
     <>
       {/* Orbit path. It has no pointer handlers, so clicks pass through it. */}
@@ -45,6 +45,7 @@ export default function SphereRing({ planets, radius, onSelect }) {
           labelHeight={LABEL_HEIGHT}
           labelFontSize={LABEL_FONT_SIZE}
           onSelect={onSelect}
+          onOpen={onOpen}
         />
       ))}
     </>

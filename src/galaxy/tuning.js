@@ -63,6 +63,7 @@ export const RETURN_LERP_SPEED = 0.08;
 
 export const DISABLE_AUTOROTATE_ON_FOCUS = true;
 
+export const CAMERA_FOV = 60;
 export const DEFAULT_CAMERA_POS = new THREE.Vector3(0, 0, 72);
 export const DEFAULT_TARGET = new THREE.Vector3(0, 0, 0);
 
@@ -98,3 +99,29 @@ export const PULSAR_BRIGHTNESS = 1.0;
 
 export const PULSAR_COLOR = "#7DD3FC";
 export const PULSAR_CORE_COLOR = "#E0F2FE";
+
+/* ============================================================
+   🚀 WARP JUMP (EDIT THESE)
+   Plays when a planet page is opened, and in reverse on the
+   way back to the galaxy.
+   ============================================================ */
+
+export const WARP_OUT_DURATION = 1.3; // seconds, opening a planet
+export const WARP_IN_DURATION = 1.0; // seconds, dropping back into the galaxy
+export const WARP_FOV = 105; // field of view at full warp
+
+// The flash builds between these points of the outward jump (0 to 1).
+export const WARP_FLASH_START = 0.55;
+export const WARP_FLASH_FULL = 0.92;
+
+export const WARP_END_DISTANCE = 4; // how close to the planet's centre the dive ends
+export const WARP_RETURN_PULLBACK = 140; // how far back the return starts
+
+export const WARP_STREAK_COUNT = 900;
+export const WARP_STREAK_LENGTH = 160; // at full warp
+export const WARP_STREAK_SPEED = 420; // world units per second at full warp
+export const WARP_STREAK_BRIGHTNESS = 1.6;
+// The streaks fill a tube around the line of sight.
+export const WARP_TUNNEL_INNER = 5;
+export const WARP_TUNNEL_OUTER = 80;
+export const WARP_TUNNEL_DEPTH = 500;

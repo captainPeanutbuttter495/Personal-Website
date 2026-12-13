@@ -4,6 +4,7 @@ import * as THREE from "three";
 import OceanScene from "./OceanScene";
 import AboutMeModal from "./AboutMeModal";
 import { goBack } from "../../shared/navigate";
+import WarpArrival from "../../shared/WarpArrival";
 
 export default function AboutMePage() {
   return (
@@ -62,6 +63,8 @@ export default function AboutMePage() {
 
       {/* Modal for sphere info panels (rendered outside Canvas) */}
       <AboutMeModal />
+
+      <WarpArrival />
     </div>
   );
 }

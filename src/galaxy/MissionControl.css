@@ -14,6 +14,7 @@
   /* The overlay itself lets drags through to the scene; only panels catch them. */
   pointer-events: none;
   color: var(--text);
+  transition: opacity 0.35s ease;
   font-family: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
   font-size: 13px;
   line-height: 1.4;
@@ -188,4 +189,13 @@
     bottom: 14px;
     padding: 8px 12px;
   }
+}
+
+/* During a warp jump the overlay gets out of the way. */
+.mc-warping {
+  opacity: 0;
+}
+
+.mc-warping * {
+  pointer-events: none !important;
 }

@@ -4,6 +4,7 @@ import * as THREE from "three";
 
 import PlanetNavbar from "./PlanetNavbar";
 import PlanetModal from "./PlanetModal";
+import WarpArrival from "./WarpArrival";
 import { openModal, useActivePanel } from "./modalStore";
 import { goBack } from "./navigate";
 
@@ -56,6 +57,8 @@ export default function PlanetPage({
       />
 
       <PlanetModal content={content} theme={theme} activePanel={activePanel} />
+
+      <WarpArrival />
     </div>
   );
 }
