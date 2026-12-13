@@ -35,6 +35,15 @@
 //                 buttons with a dark outline and a coloured line just
 //                 inside it, dark text, a small arrow beside the button the
 //                 pointer is on, and a blinking arrow at the foot of a panel
+//   hub         - true for the HSI Equity Innovation Hub's own site: flat
+//                 panels and cards with a hairline border, a bar of plain
+//                 text links with the open one filled in, solid buttons,
+//                 and tags as outlined pills in a mono face. It reads these
+//                 too: barColor (the navbar), hoverColor (behind a button
+//                 under the pointer), ctaColor, ctaHoverColor and
+//                 ctaTextColor (the solid buttons), monoFont (the tags), and
+//                 colorScheme ("dark" or "light", for the scrollbar)
+//   eyebrow     - a short line set small over each panel's title (hub only)
 //   bodyColor   - colour of the long text in the panels
 //   backdropColor - what is laid over the scene behind an open panel
 
@@ -595,5 +604,138 @@ export function dialogMore(theme) {
     lineHeight: 1,
     color: theme.accentColor ?? theme.primaryColor,
     userSelect: "none",
+  };
+}
+
+/* The hub look. Its colours all come from the theme, so one page can have a
+   dark theme and a light one and switch between them. */
+
+const HUB_BUTTON_RADIUS = "12px";
+const HUB_CARD_RADIUS = "14px";
+
+/** The navbar: a flat bar with a hairline under it. Null without the hub look. */
+export function hubBar(theme) {
+  if (!theme.hub) return null;
+  return {
+    background: theme.barColor ?? theme.backgroundColor,
+    borderBottom: `1px solid ${theme.borderColor}`,
+    transition: "background 0.6s ease, border-color 0.6s ease",
+  };
+}
+
+/**
+ * A link in the bar: plain text, faintly backed under the pointer, and
+ * filled in with the button colour when it is the open one. With `outline`
+ * it is the site's second kind of button instead: a thin line round it.
+ * Null when the theme does not use the hub look, so the caller keeps its own
+ * style.
+ */
+export function hubButton(
+  theme,
+  { active = false, hovered = false, outline = false } = {},
+) {
+  if (!theme.hub) return null;
+  const { textColor, hoverColor, ctaColor, ctaTextColor } = theme;
+
+  return {
+    background: active ? ctaColor : hovered ? hoverColor : "transparent",
+    border: `1px solid ${outline && !active ? textColor : "transparent"}`,
+    borderRadius: HUB_BUTTON_RADIUS,
+    color: active ? ctaTextColor : textColor,
+    fontWeight: active || outline ? "600" : "500",
+    boxShadow: "none",
+    transform: "none",
+    transition: "background 0.2s ease, color 0.2s ease",
+  };
+}
+
+/** A whole panel: a flat card with a hairline round it. Null without hub. */
+export function hubPanel(theme) {
+  if (!theme.hub) return null;
+  return {
+    background: theme.backgroundColor,
+    border: `1px solid ${theme.borderColor}`,
+    borderRadius: HUB_CARD_RADIUS,
+    boxShadow: "0 8px 8px rgba(0, 0, 0, 0.18), 0 25px 50px -12px rgba(0, 0, 0, 0.4)",
+    color: theme.textColor,
+    colorScheme: theme.colorScheme ?? "dark", // the scrollbar, when the panel has one
+  };
+}
+
+/** The line under a panel's title, as a hairline. Null without hub. */
+export function hubRule(theme) {
+  if (!theme.hub) return null;
+  return { borderBottom: `1px solid ${theme.borderColor}` };
+}
+
+/** The small line over a panel's title. Null without hub, or with no eyebrow. */
+export function hubEyebrow(theme) {
+  if (!theme.hub || !theme.eyebrow) return null;
+  return {
+    marginBottom: "4px",
+    fontSize: "14px",
+    fontWeight: "600",
+    lineHeight: 1.5,
+    color: theme.primaryColor,
+  };
+}
+
+/** A panel title in plain bold type. Null without hub. */
+export function hubTitle(theme) {
+  if (!theme.hub) return null;
+  return {
+    color: theme.textColor,
+    fontWeight: "700",
+    lineHeight: 1.2,
+  };
+}
+
+/** A card inside a panel: the ground colour, with a hairline. Null without hub. */
+export function hubSlot(theme) {
+  if (!theme.hub) return null;
+  return {
+    background: theme.secondaryBackground,
+    border: `1px solid ${theme.borderColor}`,
+    borderRadius: HUB_BUTTON_RADIUS,
+  };
+}
+
+/** A tag: a pill with a thin outline, in the mono face. Null without hub. */
+export function hubTag(theme) {
+  if (!theme.hub) return null;
+  return {
+    background: "transparent",
+    border: "1px solid currentColor",
+    borderRadius: "999px",
+    color: theme.textColor,
+    fontFamily: theme.monoFont ?? theme.headingFont,
+    lineHeight: 1.5,
+  };
+}
+
+/** A solid button, darker under the pointer. Null without hub. */
+export function hubCta(theme, { hovered = false } = {}) {
+  if (!theme.hub) return null;
+  return {
+    background: hovered ? theme.ctaHoverColor : theme.ctaColor,
+    color: theme.ctaTextColor,
+    borderRadius: HUB_BUTTON_RADIUS,
+    padding: "12px 24px",
+    fontSize: "16px",
+    fontWeight: "600",
+    lineHeight: 1.5,
+    boxShadow: "none",
+    transform: "none",
+    transition: "background 0.2s ease",
+  };
+}
+
+/** The panel's close button. Null without hub. */
+export function hubClose(theme) {
+  if (!theme.hub) return null;
+  return {
+    background: theme.hoverColor,
+    color: theme.textColor,
+    borderRadius: HUB_BUTTON_RADIUS,
   };
 }

@@ -10,6 +10,8 @@ import {
   dialogCursor,
   dossierButton,
   glowButton,
+  hubBar,
+  hubButton,
   inkButton,
   prismBar,
   prismButton,
@@ -67,6 +69,7 @@ export default function PlanetNavbar({
         fontFamily: theme.fontFamily ?? DEFAULT_FONT,
         ...prismBar(theme),
         ...dialogBar(theme),
+        ...hubBar(theme),
       }}
     >
       {/* Back button */}
@@ -99,6 +102,7 @@ export default function PlanetNavbar({
           ...prismButton(theme, { hovered: backHovered }),
           ...dossierButton(theme, { hovered: backHovered }),
           ...dialogButton(theme, { hovered: backHovered }),
+          ...hubButton(theme, { hovered: backHovered, outline: true }),
         }}
       >
         <span style={{ fontSize: "16px" }}>←</span>
@@ -154,6 +158,7 @@ export default function PlanetNavbar({
                 ...prismButton(theme, { active: isActive, hovered: isHovered }),
                 ...dossierButton(theme, { active: isActive, hovered: isHovered }),
                 ...dialogButton(theme, { active: isActive, hovered: isHovered }),
+                ...hubButton(theme, { active: isActive, hovered: isHovered }),
               }}
             >
               {theme.dialog && (

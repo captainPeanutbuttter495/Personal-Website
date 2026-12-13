@@ -15,7 +15,8 @@
 //           of code glyphs), "sakura" (a ball of cherry blossom petals),
 //           "kaleidoscope" (a ball of mirrored, ever-changing colour),
 //           "ocean" (a world of water under drifting cloud), "pixel-world"
-//           (a ball of square pixels: a 16-bit map wrapped round it), or
+//           (a ball of square pixels: a 16-bit map wrapped round it),
+//           "network" (a dark ball wrapped in a web of linked lights), or
 //           omit for the usual ball of particles
 
 import { SECTIONS as SMART_TEXTILE_SECTIONS } from "./smart-textile/sections";
@@ -60,8 +61,9 @@ export const PLANETS = [
   {
     route: "HSIWebsite",
     label: "HSI Equity Innovation Hub Website",
-    color: "#34D399",
+    color: "#BD3547", // the Hub's cherry red
     ring: "projects",
+    look: "network", // its page is the Hub's national network: a web of lights
     sections: HSI_WEBSITE_SECTIONS,
     load: () => import("./hsi-website/page"),
   },

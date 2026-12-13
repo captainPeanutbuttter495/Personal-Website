@@ -2,6 +2,7 @@
 import BlackHoleBody from "./BlackHoleBody";
 import CodePlanetBody from "./CodePlanetBody";
 import KaleidoscopePlanetBody from "./KaleidoscopePlanetBody";
+import NetworkPlanetBody from "./NetworkPlanetBody";
 import OceanPlanetBody from "./OceanPlanetBody";
 import ParticleBall from "./ParticleBall";
 import PetalPlanetBody from "./PetalPlanetBody";
@@ -37,6 +38,9 @@ export default function PlanetBody({ planet, radius, particleCount, handlers }) 
   }
   if (look === "pixel-world") {
     return <PixelPlanetBody color={color} radius={radius} handlers={handlers} />;
+  }
+  if (look === "network") {
+    return <NetworkPlanetBody color={color} radius={radius} handlers={handlers} />;
   }
   return (
     <ParticleBall

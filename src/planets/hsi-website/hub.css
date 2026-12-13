@@ -1,0 +1,286 @@
+/* src/planets/hsi-website/hub.css */
+/* The Hub's two typefaces: IBM Plex Sans for nearly everything, IBM Plex
+   Mono for numbers, tags and dates. Imported by page.jsx, so only this page
+   fetches them. They are named in the page's themes (content.js). */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+/* Everything laid over the map. The colours are the brand's (tuning.js
+   lists them by name); the light ones take over when the switch is on
+   Light. Nothing here takes the pointer but the switch. */
+.hub-overlay {
+  --hub-ink: #e8e8e8; /* Light Grey */
+  --hub-muted: #9ea1a7;
+  --hub-surface: rgba(26, 28, 32, 0.82); /* Carbon */
+  --hub-line: rgba(255, 255, 255, 0.1);
+  --hub-number: #4ecdc4; /* Immersive Cyan */
+  --hub-wordmark: #f83b00; /* Red Orange */
+  --hub-hub: #f1a7b1; /* Cherry */
+  --hub-regional: #4ecdc4;
+  --hub-collaborator: #b79bf2; /* Wisteria */
+
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  color: var(--hub-ink);
+  transition: color 0.6s ease;
+}
+
+.hub-overlay.is-light {
+  --hub-ink: #121316; /* Onyx */
+  --hub-muted: #616367;
+  --hub-surface: rgba(255, 255, 255, 0.86);
+  --hub-line: #e4e5e7;
+  --hub-number: #176d69; /* Cyan 600 */
+  --hub-wordmark: #992300; /* Orange 700 */
+  --hub-hub: #932735; /* Burnt Rose */
+  --hub-regional: #176d69;
+  --hub-collaborator: #5641b3; /* Violet 600 */
+}
+
+/* The Hub's name and motto, top left under the navbar. */
+.hub-heading {
+  position: absolute;
+  top: 88px;
+  left: 28px;
+  max-width: min(46vw, 520px);
+}
+
+.hub-eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hub-wordmark);
+  transition: color 0.6s ease;
+}
+
+.hub-motto {
+  margin: 6px 0 0;
+  font-size: clamp(20px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* The Dark / Light switch, top right: the site's own, a half-filled circle
+   over the name of the mode it turns to. */
+.hub-switch {
+  position: absolute;
+  top: 86px;
+  right: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 52px;
+  padding: 8px 10px;
+  border: 1px solid var(--hub-line);
+  border-radius: 12px;
+  background: var(--hub-surface);
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background 0.6s ease,
+    border-color 0.2s ease;
+}
+
+.hub-switch:hover {
+  border-color: var(--hub-number);
+}
+
+.hub-switch:focus-visible {
+  outline: 2px solid var(--hub-number);
+  outline-offset: 2px;
+}
+
+.hub-switch svg {
+  transition: transform 0.3s ease;
+}
+
+.hub-overlay.is-light .hub-switch svg {
+  transform: rotate(180deg);
+}
+
+/* By the numbers, bottom left: a label over a number in mono. */
+.hub-stats {
+  position: absolute;
+  left: 28px;
+  bottom: 54px;
+  display: flex;
+  gap: 28px;
+  margin: 0;
+}
+
+.hub-stat {
+  min-width: 0;
+}
+
+.hub-stat dt {
+  max-width: 150px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--hub-muted);
+}
+
+.hub-stat dd {
+  margin: 2px 0 0;
+  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  font-size: clamp(22px, 2.3vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--hub-number);
+  transition: color 0.6s ease;
+}
+
+/* The tag that names a campus, bottom right. */
+.hub-tag {
+  position: absolute;
+  right: 28px;
+  bottom: 54px;
+  max-width: min(42vw, 380px);
+}
+
+.hub-tag-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px 18px;
+  border: 1px solid var(--hub-line);
+  border-radius: 14px;
+  background: var(--hub-surface);
+  box-shadow: 0 8px 8px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: hub-tag-in 0.2s ease-out;
+}
+
+.hub-tag-card strong {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.hub-where {
+  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--hub-muted);
+}
+
+/* A pill in mono with a thin outline, as the site tags an event. */
+.hub-pill {
+  padding: 3px 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.is-hub .hub-pill {
+  color: var(--hub-hub);
+}
+.is-regional .hub-pill {
+  color: var(--hub-regional);
+}
+.is-collaborator .hub-pill {
+  color: var(--hub-collaborator);
+}
+
+@keyframes hub-tag-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* The line of hints along the foot of the page: what can be clicked. It
+   shows for a while as the page opens and then fades. */
+.hub-hints {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 22px;
+  padding: 0 16px;
+  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  color: var(--hub-muted);
+  user-select: none;
+  animation: hub-hints-fade 20s linear forwards;
+}
+
+.hub-hints span::before {
+  content: "\2192"; /* an arrow */
+  margin-right: 7px;
+  color: var(--hub-number);
+}
+
+@keyframes hub-hints-fade {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A narrow screen: the motto shrinks, and the numbers and the tag stack. */
+@media (max-width: 700px) {
+  .hub-heading {
+    top: 132px; /* the navbar wraps onto more lines */
+    left: 16px;
+    max-width: calc(100vw - 100px);
+  }
+
+  .hub-switch {
+    top: 130px;
+    right: 16px;
+  }
+
+  .hub-stats {
+    left: 16px;
+    right: 16px;
+    bottom: 64px;
+    gap: 16px;
+  }
+
+  .hub-stat dt {
+    font-size: 11px;
+  }
+
+  .hub-tag {
+    left: 16px;
+    right: 16px;
+    bottom: 150px;
+    max-width: none;
+  }
+
+  .hub-hints {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-tag-card,
+  .hub-switch svg {
+    animation: none;
+    transition: none;
+  }
+}

@@ -23,6 +23,14 @@ import {
   glowPanel,
   glowSlot,
   glowTitle,
+  hubClose,
+  hubCta,
+  hubEyebrow,
+  hubPanel,
+  hubRule,
+  hubSlot,
+  hubTag,
+  hubTitle,
   inkPanel,
   inkSlot,
   inkTitle,
@@ -69,6 +77,8 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
   const seal = sealStamp(theme);
   const patch = missionPatch(contentTheme);
   const more = dialogMore(contentTheme);
+  const eyebrow = hubEyebrow(contentTheme);
+  const closeRest = hubClose(contentTheme)?.background ?? "rgba(255, 255, 255, 0.1)";
 
   return (
     <div
@@ -107,6 +117,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
           ...prismPanel(contentTheme),
           ...dossierPanel(contentTheme),
           ...dialogPanel(contentTheme),
+          ...hubPanel(contentTheme),
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -119,6 +130,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
             marginBottom: "24px",
             borderBottom: `1px solid ${primaryColor}40`,
             paddingBottom: "16px",
+            ...hubRule(contentTheme),
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
@@ -132,27 +144,31 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
                 {theme.patch.text}
               </span>
             )}
-            <h2
-              style={{
-                margin: 0,
-                fontSize: "28px",
-                fontWeight: "600",
-                fontFamily: theme.headingFont,
-                ...(flatTitle(contentTheme) ??
-                  glowTitle(contentTheme) ??
-                  inkTitle(contentTheme) ??
-                  prismTitle(contentTheme) ??
-                  dossierTitle(contentTheme) ??
-                  dialogTitle(contentTheme) ?? {
-                    background: `linear-gradient(90deg, ${primaryColor}, ${accentColor})`,
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                  }),
-              }}
-            >
-              {panelContent.title}
-            </h2>
+            <div>
+              {eyebrow && <div style={eyebrow}>{theme.eyebrow}</div>}
+              <h2
+                style={{
+                  margin: 0,
+                  fontSize: "28px",
+                  fontWeight: "600",
+                  fontFamily: theme.headingFont,
+                  ...(flatTitle(contentTheme) ??
+                    glowTitle(contentTheme) ??
+                    inkTitle(contentTheme) ??
+                    prismTitle(contentTheme) ??
+                    dossierTitle(contentTheme) ??
+                    dialogTitle(contentTheme) ??
+                    hubTitle(contentTheme) ?? {
+                      background: `linear-gradient(90deg, ${primaryColor}, ${accentColor})`,
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      backgroundClip: "text",
+                    }),
+                }}
+              >
+                {panelContent.title}
+              </h2>
+            </div>
           </div>
           <button
             type="button"
@@ -170,6 +186,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
               justifyContent: "center",
               transition: "background 0.2s ease",
               ...dialogClose(contentTheme),
+              ...hubClose(contentTheme),
             }}
             onClick={(e) => {
               e.stopPropagation();
@@ -179,7 +196,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
               (e.currentTarget.style.background = `${primaryColor}40`)
             }
             onMouseOut={(e) =>
-              (e.currentTarget.style.background = "rgba(255, 255, 255, 0.1)")
+              (e.currentTarget.style.background = closeRest)
             }
           >
             ×
@@ -220,6 +237,7 @@ function LinkButton({ href, theme, lift = false, style, children }) {
   const [hovered, setHovered] = useState(false);
   const blocky = bevelButton(theme, { hovered });
   const boxed = dialogButton(theme, { active: !hovered, hovered });
+  const solid = hubCta(theme, { hovered });
 
   return (
     <a
@@ -253,6 +271,8 @@ function LinkButton({ href, theme, lift = false, style, children }) {
         // A dialog button is a menu item: filled in, and pale under the
         // pointer.
         ...boxed,
+        // A hub button is one solid colour, and keeps the site's own size.
+        ...solid,
       }}
     >
       {children}
@@ -333,6 +353,7 @@ function CardsContent({ data, theme }) {
             ...prismSlot(theme),
             ...dossierSlot(theme),
             ...dialogSlot(theme),
+            ...hubSlot(theme),
           }}
         >
           <div
@@ -448,6 +469,7 @@ function ProjectsContent({ data, theme }) {
             ...prismSlot(theme),
             ...dossierSlot(theme),
             ...dialogSlot(theme),
+            ...hubSlot(theme),
           }}
         >
           <h4
@@ -496,6 +518,7 @@ function ProjectsContent({ data, theme }) {
                     fontFamily: theme.headingFont,
                     color: theme.primaryColor,
                     border: `1px solid ${theme.primaryColor}30`,
+                    ...hubTag(theme),
                   }}
                 >
                   {tech}

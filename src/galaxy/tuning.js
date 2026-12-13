@@ -315,6 +315,32 @@ export const PIXEL_PLANET_BIRD_SIZE = 1.7; // world units across
 export const PIXEL_PLANET_BIRD_SPEED = 0.45; // radians per second
 
 /* ============================================================
+   🕸️ NETWORK PLANET (EDIT THESE)
+   A planet with look: "network" in the registry is drawn as a
+   dark ball wrapped in a web of linked lights, with pulses
+   running along the links and a glow of the planet's own
+   colour round its edge.
+   ============================================================ */
+
+export const NETWORK_PLANET_NODES = 46; // lights on the ball
+export const NETWORK_PLANET_LINKS_EACH = 3; // each light is joined to this many of its nearest
+export const NETWORK_PLANET_LINK_POINTS = 14; // points a link is drawn with
+export const NETWORK_PLANET_NODE_SIZE = 6.5; // against 2.6 to 4.6 for an ordinary planet's particles
+export const NETWORK_PLANET_LINK_SIZE = 2.2;
+export const NETWORK_PLANET_LINK_GLOW = 0.32; // how bright a link is with no pulse on it
+export const NETWORK_PLANET_PULSE_SPEED = 0.3; // trips along a link per second, give or take
+// The lights and links take these in turn: the Hub's cyan, wisteria and sky.
+export const NETWORK_PLANET_COLORS = ["#4ECDC4", "#B79BF2", "#C7D9F1"];
+export const NETWORK_PLANET_BALL_COLOR = "#121316"; // the Hub's onyx
+export const NETWORK_PLANET_RIM = 1.5; // the planet's colour along the ball's edge
+// How far out the glow round the ball reaches, as a multiple of the
+// planet's radius. Keep the planet's radius times this short of
+// MOON_ORBIT_MIN, clear of the moons.
+export const NETWORK_PLANET_HALO_REACH = 1.28;
+export const NETWORK_PLANET_HALO_BRIGHTNESS = 0.7;
+export const NETWORK_PLANET_TURN_SPEED = 0.09; // radians per second
+
+/* ============================================================
    🛰️ SATELLITE (EDIT THESE)
    A small satellite in orbit round the centre planet.
    ============================================================ */
