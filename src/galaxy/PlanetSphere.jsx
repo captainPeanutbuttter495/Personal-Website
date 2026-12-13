@@ -125,6 +125,7 @@ export default function PlanetSphere({
           outlineWidth={LABEL_OUTLINE_WIDTH}
           outlineOpacity={LABEL_OUTLINE_OPACITY}
           outlineColor="black"
+          renderOrder={10} // drawn after the pulsar jet so the name stays readable
         >
           {label}
         </Text>

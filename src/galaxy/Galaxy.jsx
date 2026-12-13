@@ -7,6 +7,7 @@ import SpiralGalaxy from "./SpiralGalaxy";
 import PlanetSphere from "./PlanetSphere";
 import SphereRing from "./SphereRing";
 import ShootingStars from "./ShootingStars";
+import Pulsar from "./Pulsar";
 import CameraRig from "./CameraRig";
 
 import { planetsInRing } from "../planets";
@@ -49,6 +50,7 @@ export default function Galaxy() {
       <Starfield count={STAR_COUNT} />
       <ShootingStars />
       <SpiralGalaxy />
+      <Pulsar />
 
       {/* Invisible backdrop: clicking empty space clears the selection */}
       <mesh onPointerDown={onClearSelection} visible={false}>
