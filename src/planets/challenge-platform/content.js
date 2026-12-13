@@ -69,9 +69,3 @@ export const CHALLENGE_PLATFORM_THEME = {
   accentColor: "#FCD34D",
   secondaryBackground: "#1A1508",
 };
-
-export const CHALLENGE_PLATFORM_NAV_ITEMS = [
-  { id: "overview", label: "Overview" },
-  { id: "role", label: "My Role" },
-  { id: "tech", label: "Architecture & Tech" },
-];

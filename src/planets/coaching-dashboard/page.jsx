@@ -5,15 +5,15 @@ import LightningBackground from "./LightningBackground";
 import {
   COACHING_DASHBOARD_CONTENT,
   COACHING_DASHBOARD_THEME,
-  COACHING_DASHBOARD_NAV_ITEMS,
 } from "./content";
+import { SECTIONS } from "./sections";
 
 export default function CoachingDashboardPage() {
   return (
     <PlanetPage
       content={COACHING_DASHBOARD_CONTENT}
       theme={COACHING_DASHBOARD_THEME}
-      navItems={COACHING_DASHBOARD_NAV_ITEMS}
+      navItems={SECTIONS}
       background="#050810"
     >
       <Starfield count={1500} />

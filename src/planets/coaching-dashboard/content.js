@@ -76,9 +76,3 @@ export const COACHING_DASHBOARD_THEME = {
   accentColor: "#7DD3FC",
   secondaryBackground: "#0F172A",
 };
-
-export const COACHING_DASHBOARD_NAV_ITEMS = [
-  { id: "overview", label: "Overview" },
-  { id: "role", label: "My Role" },
-  { id: "tech", label: "Architecture & Tech" },
-];

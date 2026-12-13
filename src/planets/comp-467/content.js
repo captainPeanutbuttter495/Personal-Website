@@ -131,10 +131,3 @@ export const COMP467_THEME = {
   accentColor: "#F9A8D4",
   secondaryBackground: "#1A1820",
 };
-
-// Navigation items for the course page
-export const COMP467_NAV_ITEMS = [
-  { id: "description", label: "Course Description" },
-  { id: "assignments", label: "Assignments" },
-  { id: "projects", label: "Projects" },
-];

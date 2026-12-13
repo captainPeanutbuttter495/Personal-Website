@@ -2,14 +2,15 @@
 import PlanetPage from "../../shared/PlanetPage";
 import FaceSphere from "./FaceSphere";
 import MonjoriBackground from "./MonjoriBackground";
-import { COMP467_CONTENT, COMP467_THEME, COMP467_NAV_ITEMS } from "./content";
+import { COMP467_CONTENT, COMP467_THEME } from "./content";
+import { SECTIONS } from "./sections";
 
 export default function COMP467Page() {
   return (
     <PlanetPage
       content={COMP467_CONTENT}
       theme={COMP467_THEME}
-      navItems={COMP467_NAV_ITEMS}
+      navItems={SECTIONS}
       background="#0a0a0f"
     >
       <MonjoriBackground />

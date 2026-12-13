@@ -5,15 +5,15 @@ import SummitScene from "./SummitScene";
 import {
   CHALLENGE_PLATFORM_CONTENT,
   CHALLENGE_PLATFORM_THEME,
-  CHALLENGE_PLATFORM_NAV_ITEMS,
 } from "./content";
+import { SECTIONS } from "./sections";
 
 export default function ChallengePlatformPage() {
   return (
     <PlanetPage
       content={CHALLENGE_PLATFORM_CONTENT}
       theme={CHALLENGE_PLATFORM_THEME}
-      navItems={CHALLENGE_PLATFORM_NAV_ITEMS}
+      navItems={SECTIONS}
       background="#080602"
     >
       <Starfield count={1500} />

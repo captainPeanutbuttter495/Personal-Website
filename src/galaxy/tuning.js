@@ -122,6 +122,30 @@ export const BELT_DUST_BRIGHTNESS = 0.35;
 export const BELT_DUST_COLOR = "#C4B5FD";
 
 /* ============================================================
+   🌙 MOONS (EDIT THESE)
+   One small moon per section of a planet's page. Clicking a
+   moon of the focused planet opens the page at that section.
+   ============================================================ */
+
+export const MOON_RADIUS = 1.5;
+export const MOON_PARTICLES = 220;
+export const MOON_PARTICLE_SIZE = 1.3;
+export const MOON_BRIGHTNESS = 0.85;
+export const MOON_TINT = 0.45; // 0 = the planet's colour, 1 = white
+export const MOON_HOVER_BOOST = 1.7; // how much a moon brightens under the pointer
+
+// Orbits are spread between these distances from the planet's centre.
+// Keep the far one short of the asteroid belt.
+export const MOON_ORBIT_MIN = 14.5;
+export const MOON_ORBIT_MAX = 20;
+export const MOON_ORBIT_SPEED = 0.16; // radians per second, nearest moon; farther ones are slower
+export const MOON_ORBIT_TILT = 0.35; // radians; the most an orbit leans out of the ring's plane
+export const MOON_SPIN_SPEED = 0.4; // radians per second, on its own axis
+
+export const MOON_LABEL_FONT_SIZE = 0.8;
+export const MOON_HIT_SCALE = 1.8; // clickable area, as a multiple of the moon's radius
+
+/* ============================================================
    ☁️ NEBULA BACKDROP (EDIT THESE)
    Soft gas clouds far behind the stars.
    ============================================================ */

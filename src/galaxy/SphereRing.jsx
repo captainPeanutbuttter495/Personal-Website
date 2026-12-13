@@ -1,6 +1,7 @@
 // src/galaxy/SphereRing.jsx
 import * as THREE from "three";
 
+import Moons from "./Moons";
 import PlanetSphere from "./PlanetSphere";
 import { planetPosition } from "./layout";
 import {
@@ -16,9 +17,16 @@ import {
 /**
  * The planets of one ring (positions come from layout.js), with the orbit
  * drawn as a faint ring so the formation reads as a circle however many
- * planets are on it (three planets alone look like a triangle).
+ * planets are on it (three planets alone look like a triangle). A planet
+ * whose page has sections gets a moon for each one.
  */
-export default function SphereRing({ planets, radius, onSelect, onOpen }) {
+export default function SphereRing({
+  planets,
+  radius,
+  focused,
+  onSelect,
+  onOpen,
+}) {
   return (
     <>
       {/* Orbit path. It has no pointer handlers, so clicks pass through it. */}
@@ -48,6 +56,19 @@ export default function SphereRing({ planets, radius, onSelect, onOpen }) {
           onOpen={onOpen}
         />
       ))}
+
+      {planets
+        .filter((planet) => planet.sections)
+        .map((planet) => (
+          <Moons
+            key={planet.label}
+            planet={planet}
+            position={planetPosition(planet)}
+            focused={focused}
+            onSelect={onSelect}
+            onOpen={onOpen}
+          />
+        ))}
     </>
   );
 }

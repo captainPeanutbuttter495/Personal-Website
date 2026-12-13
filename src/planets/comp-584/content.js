@@ -113,10 +113,3 @@ export const COMP584_THEME = {
   accentColor: "#C4B5FD",
   secondaryBackground: "#1A1820",
 };
-
-// Navigation items for the course page
-export const COMP584_NAV_ITEMS = [
-  { id: "description", label: "Course Description" },
-  { id: "assignments", label: "Assignments" },
-  { id: "projects", label: "Projects" },
-];

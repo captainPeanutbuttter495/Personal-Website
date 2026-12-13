@@ -1,5 +1,6 @@
 // src/shared/PlanetPage.jsx
 import { Canvas } from "@react-three/fiber";
+import { useEffect } from "react";
 import * as THREE from "three";
 
 import PlanetNavbar from "./PlanetNavbar";
@@ -12,6 +13,8 @@ const DEFAULT_CAMERA = { fov: 50, near: 0.1, far: 1000, position: [0, 0, 30] };
 
 /**
  * Shell shared by every planet page: full-screen scene, navbar, content modal.
+ * A panel id in the URL hash (/COMP484#assignments) opens that panel straight
+ * away; the galaxy's moons link to pages that way.
  *
  * @param {Object} props.content  - panels keyed by nav item id
  * @param {Object} props.theme    - colours for navbar and modal
@@ -30,6 +33,13 @@ export default function PlanetPage({
   children,
 }) {
   const activePanel = useActivePanel();
+
+  // After useActivePanel on purpose: its clean-up closes the panel, and in
+  // development React runs every effect twice.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id && Object.hasOwn(content, id)) openModal(id);
+  }, [content]);
 
   return (
     <div

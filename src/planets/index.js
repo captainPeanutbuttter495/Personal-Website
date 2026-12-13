@@ -9,6 +9,16 @@
 //   ring  - "center" | "projects" (inner ring) | "courses" (outer ring)
 //   load  - lazy import of the page, so each planet is its own chunk
 //   url   - external site opened in a new tab instead of a page
+//   sections - the page's sections, [{ id, label }]; each one is a moon of the
+//              planet in the galaxy (omit for a planet with no moons)
+
+import { SECTIONS as SMART_TEXTILE_SECTIONS } from "./smart-textile/sections";
+import { SECTIONS as COACHING_DASHBOARD_SECTIONS } from "./coaching-dashboard/sections";
+import { SECTIONS as HSI_WEBSITE_SECTIONS } from "./hsi-website/sections";
+import { SECTIONS as CHALLENGE_PLATFORM_SECTIONS } from "./challenge-platform/sections";
+import { SECTIONS as COMP484_SECTIONS } from "./comp-484/sections";
+import { SECTIONS as COMP584_SECTIONS } from "./comp-584/sections";
+import { SECTIONS as COMP467_SECTIONS } from "./comp-467/sections";
 
 export const PLANETS = [
   {
@@ -25,6 +35,7 @@ export const PLANETS = [
     label: "Smart-Textile App",
     color: "#FFB7C5",
     ring: "projects",
+    sections: SMART_TEXTILE_SECTIONS,
     load: () => import("./smart-textile/page"),
   },
   {
@@ -32,6 +43,7 @@ export const PLANETS = [
     label: "Coaching Dashboard",
     color: "#38BDF8",
     ring: "projects",
+    sections: COACHING_DASHBOARD_SECTIONS,
     load: () => import("./coaching-dashboard/page"),
   },
   {
@@ -39,6 +51,7 @@ export const PLANETS = [
     label: "HSI Equity Innovation Hub Website",
     color: "#34D399",
     ring: "projects",
+    sections: HSI_WEBSITE_SECTIONS,
     load: () => import("./hsi-website/page"),
   },
   {
@@ -46,6 +59,7 @@ export const PLANETS = [
     label: "Challenge Platform",
     color: "#FBBF24",
     ring: "projects",
+    sections: CHALLENGE_PLATFORM_SECTIONS,
     load: () => import("./challenge-platform/page"),
   },
   {
@@ -61,6 +75,7 @@ export const PLANETS = [
     label: "COMP 484: Web Engineering",
     color: "#22D3EE",
     ring: "courses",
+    sections: COMP484_SECTIONS,
     load: () => import("./comp-484/page"),
   },
   {
@@ -68,6 +83,7 @@ export const PLANETS = [
     label: "COMP 584: Advanced Web Engineering",
     color: "#A78BFA",
     ring: "courses",
+    sections: COMP584_SECTIONS,
     load: () => import("./comp-584/page"),
   },
   {
@@ -75,6 +91,7 @@ export const PLANETS = [
     label: "COMP 467: Multimedia System Design",
     color: "#F472B6",
     ring: "courses",
+    sections: COMP467_SECTIONS,
     load: () => import("./comp-467/page"),
   },
 ];

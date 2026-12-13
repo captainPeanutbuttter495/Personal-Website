@@ -70,6 +70,7 @@ export default function Galaxy({
       <SphereRing
         planets={PROJECT_PLANETS}
         radius={PROJECTS_RING_RADIUS}
+        focused={focused}
         onSelect={onFocus}
         onOpen={onOpen}
       />
@@ -78,6 +79,7 @@ export default function Galaxy({
       <SphereRing
         planets={COURSE_PLANETS}
         radius={COURSES_RING_RADIUS}
+        focused={focused}
         onSelect={onFocus}
         onOpen={onOpen}
       />

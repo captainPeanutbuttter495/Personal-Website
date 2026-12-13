@@ -88,9 +88,3 @@ export const SMART_TEXTILE_THEME = {
   accentColor: "#FFD1DC",
   secondaryBackground: "#1A1820",
 };
-
-export const SMART_TEXTILE_NAV_ITEMS = [
-  { id: "overview", label: "Overview" },
-  { id: "role", label: "My Role" },
-  { id: "tech", label: "Architecture & Tech" },
-];

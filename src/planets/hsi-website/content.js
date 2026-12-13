@@ -83,9 +83,3 @@ export const HSI_WEBSITE_THEME = {
   accentColor: "#6EE7B7",
   secondaryBackground: "#0B1A17",
 };
-
-export const HSI_WEBSITE_NAV_ITEMS = [
-  { id: "overview", label: "Overview" },
-  { id: "role", label: "My Role" },
-  { id: "tech", label: "Architecture & Tech" },
-];

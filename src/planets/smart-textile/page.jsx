@@ -4,15 +4,15 @@ import BlossomScene from "./BlossomScene";
 import {
   SMART_TEXTILE_CONTENT,
   SMART_TEXTILE_THEME,
-  SMART_TEXTILE_NAV_ITEMS,
 } from "./content";
+import { SECTIONS } from "./sections";
 
 export default function SmartTextilePage() {
   return (
     <PlanetPage
       content={SMART_TEXTILE_CONTENT}
       theme={SMART_TEXTILE_THEME}
-      navItems={SMART_TEXTILE_NAV_ITEMS}
+      navItems={SECTIONS}
       background="#1A1820"
     >
       <BlossomScene />

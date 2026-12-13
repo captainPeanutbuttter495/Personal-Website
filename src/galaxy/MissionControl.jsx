@@ -1,7 +1,8 @@
 // src/galaxy/MissionControl.jsx
 // The heads-up display over the galaxy: a navbar of planets that flies the
-// camera to each one, and a strip at the bottom saying how to get around. It
-// is plain DOM beside the <Canvas>, so it also works by touch and keyboard.
+// camera to each one, and a strip at the bottom saying how to get around.
+// For a focused planet the strip also lists its page's sections (its moons).
+// It is plain DOM beside the <Canvas>, so it also works by touch and keyboard.
 import { useEffect } from "react";
 
 import { planetsInRing } from "../planets";
@@ -71,6 +72,23 @@ export default function MissionControl({
               </span>
               <span className="mc-target-name">{focused.label}</span>
             </span>
+            {focused.sections && (
+              <span
+                className="mc-sections"
+                style={{ "--planet": focused.color }}
+              >
+                {focused.sections.map((section) => (
+                  <button
+                    key={section.id}
+                    type="button"
+                    className="mc-button mc-section"
+                    onClick={() => onOpen(focused, section.id)}
+                  >
+                    {section.label}
+                  </button>
+                ))}
+              </span>
+            )}
             <button
               type="button"
               className="mc-button mc-button-primary"

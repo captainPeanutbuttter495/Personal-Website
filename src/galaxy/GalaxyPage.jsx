@@ -16,7 +16,7 @@ import {
 import WarpFlash from "../shared/WarpFlash";
 import Galaxy from "./Galaxy";
 import MissionControl from "./MissionControl";
-import { openPlanet } from "./openPlanet";
+import { openPlanet, planetRoute } from "./openPlanet";
 import {
   BLOOM_INTENSITY,
   BLOOM_SMOOTHING,
@@ -35,8 +35,9 @@ export default function GalaxyPage() {
   // Camera state: "idle" | "focusing" | "locked" | "returning"
   const [mode, setMode] = useState("idle");
   // The warp jump in progress, or null:
-  //   { phase: "out", planet } - opening a planet's page
-  //   { phase: "in" }          - coming back from a planet page
+  //   { phase: "out", planet, section } - opening a planet's page (section is
+  //                                       the id of the one to open it at, if any)
+  //   { phase: "in" } - coming back from a planet page
   const [warp, setWarp] = useState(() =>
     isReturning() && !prefersReducedMotion() ? { phase: "in" } : null,
   );
@@ -64,12 +65,12 @@ export default function GalaxyPage() {
   }, [warping]);
 
   const onOpen = useCallback(
-    (planet) => {
+    (planet, sectionId) => {
       if (warping) return;
 
       // External sites open in a new tab, with the galaxy left as it is.
       if (!planet.route || prefersReducedMotion()) {
-        openPlanet(planet);
+        openPlanet(planet, sectionId);
         return;
       }
 
@@ -77,7 +78,7 @@ export default function GalaxyPage() {
       planet.load?.().catch(() => {});
       setFocused(planet);
       setMode("focusing");
-      setWarp({ phase: "out", planet });
+      setWarp({ phase: "out", planet, section: sectionId });
       document.body.style.cursor = "default";
     },
     [warping],
@@ -88,7 +89,7 @@ export default function GalaxyPage() {
       // The planet page appears out of the flash this page ends on. The
       // warp stays set, so the flash holds until that page takes over.
       setArrivalColor(finished.planet.color);
-      navigateTo(finished.planet.route);
+      navigateTo(planetRoute(finished.planet, finished.section));
     } else {
       setWarp(null);
     }
