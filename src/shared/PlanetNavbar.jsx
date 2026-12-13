@@ -5,6 +5,7 @@ import {
   DEFAULT_FONT,
   bevelButton,
   corner,
+  dossierButton,
   glowButton,
   inkButton,
   prismBar,
@@ -92,6 +93,7 @@ export default function PlanetNavbar({
           ...glowButton(theme, { hovered: backHovered }),
           ...inkButton(theme, { hovered: backHovered }),
           ...prismButton(theme, { hovered: backHovered }),
+          ...dossierButton(theme, { hovered: backHovered }),
         }}
       >
         <span style={{ fontSize: "16px" }}>←</span>
@@ -145,6 +147,7 @@ export default function PlanetNavbar({
                 ...glowButton(theme, { active: isActive, hovered: isHovered }),
                 ...inkButton(theme, { active: isActive, hovered: isHovered }),
                 ...prismButton(theme, { active: isActive, hovered: isHovered }),
+                ...dossierButton(theme, { active: isActive, hovered: isHovered }),
               }}
             >
               {item.label}

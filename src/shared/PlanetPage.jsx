@@ -24,6 +24,8 @@ const DEFAULT_DPR = [1, 2];
  * @param {Array}  props.dpr      - [lowest, highest] pixel ratio to draw at;
  *                                  lower the top one for a costly scene
  * @param {boolean} props.canvas  - false when the scene renders its own canvas
+ * @param {ReactNode} props.overlay - anything the page lays over its scene,
+ *                                    outside the canvas
  * @param {ReactNode} props.children - the planet's scene
  */
 export default function PlanetPage({
@@ -34,6 +36,7 @@ export default function PlanetPage({
   dpr = DEFAULT_DPR,
   background = "#000",
   canvas = true,
+  overlay,
   children,
 }) {
   const activePanel = useActivePanel();
@@ -61,6 +64,8 @@ export default function PlanetPage({
       ) : (
         children
       )}
+
+      {overlay}
 
       <PlanetNavbar
         items={navItems}

@@ -63,8 +63,11 @@ const VERTEX = /* glsl */ `
     vColor = mix(ball, ring, aRing) * uBright;
 
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    // A body drawn large and far off (in the About Me page's sky)
+    // keeps its look: its points grow with it.
+    float grown = length(modelMatrix[0].xyz);
     float twinkle = sin(uTime * 1.1 + aPhase * TURN) * 0.3 + 1.0;
-    gl_PointSize = aSize * twinkle * (220.0 / -mv.z);
+    gl_PointSize = aSize * twinkle * (220.0 * grown / -mv.z);
     gl_Position = projectionMatrix * mv;
   }
 `;

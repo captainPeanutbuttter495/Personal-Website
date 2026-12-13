@@ -1,0 +1,106 @@
+/* src/planets/about-me/home-world.css */
+/* The crew file's two fonts: a condensed face for buttons and labels, and a
+   stencil for the panel titles, the patch and the name shown on arrival.
+   Imported by page.jsx, so only the About Me page fetches them. They are
+   named in ABOUT_ME_THEME. */
+@import url("https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600&family=Saira+Stencil+One&display=swap");
+
+/* The name and line shown over the sea as the page opens. They fade in,
+   stay a few seconds and fade out for good. */
+.home-world-title {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 27%;
+  z-index: 50;
+  padding: 0 20px;
+  text-align: center;
+  pointer-events: none;
+  color: #f3f8ff;
+  text-shadow: 0 2px 28px rgba(4, 10, 24, 0.75);
+  opacity: 0;
+  animation: home-world-title 7.5s ease 0.9s both;
+}
+
+.home-world-title h1 {
+  margin: 0;
+  font-family: "Saira Stencil One", "Saira Condensed", system-ui, sans-serif;
+  font-size: clamp(38px, 7vw, 92px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-world-title p {
+  margin: 16px 0 0;
+  font-family: "Saira Condensed", "Arial Narrow", system-ui, sans-serif;
+  font-size: clamp(14px, 1.6vw, 21px);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #bfdbfe;
+}
+
+@keyframes home-world-title {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  14% {
+    opacity: 1;
+    transform: none;
+  }
+  74% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The line along the bottom that says what can be done here. */
+.home-world-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 50;
+  transform: translateX(-50%);
+  max-width: 94vw;
+  padding: 8px 18px;
+  box-sizing: border-box;
+  text-align: center;
+  pointer-events: none;
+  font-family: "Saira Condensed", "Arial Narrow", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(234, 243, 255, 0.85);
+  background: rgba(4, 10, 20, 0.45);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 3px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-world-title {
+    animation-name: home-world-title-still;
+  }
+}
+
+@keyframes home-world-title-still {
+  0% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

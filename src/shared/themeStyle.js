@@ -25,6 +25,12 @@
 //                 a panel title with red and blue fringes
 //   prismFill   - the solid colour behind a prism panel or button; it has
 //                 to be solid, or the rainbow shows through
+//   dossier     - true for a crew file: dark panels with a registration mark
+//                 in each corner, buttons like the tabs of a folder, and a
+//                 panel title in capitals
+//   titleFont   - font for the panel title alone, when it is not headingFont
+//   patch       - { text }: a round stitched mission patch at the head of each
+//                 panel
 //   bodyColor   - colour of the long text in the panels
 //   backdropColor - what is laid over the scene behind an open panel
 
@@ -347,5 +353,116 @@ export function prismBar(theme) {
   return {
     borderBottom: "2px solid transparent",
     borderImage: `linear-gradient(90deg, ${RAINBOW}) 1`,
+  };
+}
+
+/* The dossier look. Like the glow look, it needs a six-digit hex primaryColor. */
+
+const DEFAULT_DOSSIER_FILL = "#0A1626";
+const DEFAULT_DOSSIER_FILL_2 = "#060D18";
+
+/**
+ * A folder tab: capitals, a thin outline, and filled in with the primary
+ * colour when it is the open one. Null when the theme does not use the
+ * dossier look, so the caller keeps its own style.
+ */
+export function dossierButton(theme, { active = false, hovered = false } = {}) {
+  if (!theme.dossier) return null;
+  const { primaryColor } = theme;
+
+  return {
+    background: active
+      ? primaryColor
+      : hovered
+        ? `${primaryColor}1F`
+        : "rgba(4, 10, 20, 0.45)",
+    border: `1px solid ${active || hovered ? primaryColor : `${primaryColor}4D`}`,
+    color: active ? "#06101D" : (theme.textColor ?? "#ffffff"),
+    boxShadow: active ? `0 0 14px ${primaryColor}59` : "none",
+    transform: "none",
+    textTransform: "uppercase",
+    letterSpacing: "0.12em",
+    fontWeight: "600",
+  };
+}
+
+/**
+ * A whole panel as a page of the file: a thin outline, and a registration
+ * mark in each corner. Null without the dossier look.
+ */
+export function dossierPanel(theme) {
+  if (!theme.dossier) return null;
+  const {
+    primaryColor,
+    backgroundColor = DEFAULT_DOSSIER_FILL,
+    secondaryBackground = DEFAULT_DOSSIER_FILL_2,
+  } = theme;
+
+  const ink = `${primaryColor}CC`;
+  const line = `linear-gradient(${ink}, ${ink})`;
+  // Two short strokes meeting in each corner.
+  const marks = ["left 10px top 10px", "right 10px top 10px", "left 10px bottom 10px", "right 10px bottom 10px"]
+    .flatMap((corner) => [
+      `${line} ${corner} / 20px 2px no-repeat`,
+      `${line} ${corner} / 2px 20px no-repeat`,
+    ])
+    .join(", ");
+
+  return {
+    background: `${marks}, linear-gradient(160deg, ${backgroundColor} 0%, ${secondaryBackground} 100%)`,
+    border: `1px solid ${primaryColor}59`,
+    boxShadow: `0 0 50px ${primaryColor}1F, 0 25px 50px -12px rgba(0, 0, 0, 0.6)`,
+    colorScheme: "dark", // a dark scrollbar, when the panel has one
+  };
+}
+
+/** A card with a rule along its top, like a form's field. Null without dossier. */
+export function dossierSlot(theme) {
+  if (!theme.dossier) return null;
+  const { primaryColor } = theme;
+  return {
+    background: "rgba(255, 255, 255, 0.035)",
+    border: `1px solid ${primaryColor}26`,
+    boxShadow: `inset 0 2px 0 ${primaryColor}80`,
+  };
+}
+
+/** A panel title in widely spaced capitals. Null without the dossier look. */
+export function dossierTitle(theme) {
+  if (!theme.dossier) return null;
+  return {
+    color: theme.textColor ?? "#ffffff",
+    fontFamily: theme.titleFont ?? theme.headingFont,
+    fontWeight: "400",
+    textTransform: "uppercase",
+    letterSpacing: "0.1em",
+  };
+}
+
+/**
+ * The mission patch at the head of a panel: a round badge with a line of
+ * stitching just inside its edge. Null when the theme has no patch.
+ */
+export function missionPatch(theme) {
+  if (!theme.patch) return null;
+  const { primaryColor = "#60A5FA" } = theme;
+  return {
+    flex: "none",
+    width: "46px",
+    height: "46px",
+    display: "grid",
+    placeItems: "center",
+    background: `radial-gradient(circle at 35% 30%, ${primaryColor}59, #071224 70%)`,
+    color: "#F3F8FF",
+    fontFamily: theme.titleFont ?? theme.headingFont,
+    fontSize: "17px",
+    lineHeight: 1,
+    letterSpacing: "0.04em",
+    borderRadius: "50%",
+    border: `2px solid ${primaryColor}`,
+    outline: "1px dashed rgba(243, 248, 255, 0.6)",
+    outlineOffset: "-6px",
+    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.5)",
+    userSelect: "none",
   };
 }

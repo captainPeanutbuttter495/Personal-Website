@@ -263,6 +263,47 @@ export const KALEIDOSCOPE_PLANET_HALO_BRIGHTNESS = 0.45; // against 1 for the ba
 export const KALEIDOSCOPE_PLANET_HALO_TILT = 0.45; // radians the ring leans
 
 /* ============================================================
+   🌊 OCEAN PLANET (EDIT THESE)
+   A planet with look: "ocean" in the registry is drawn as a
+   world of water under drifting cloud, with a thin shell of
+   air glowing round it.
+   ============================================================ */
+
+export const OCEAN_PLANET_PARTICLES = 3600; // on the ball
+export const OCEAN_PLANET_PARTICLE_SIZE = 3.6; // against 2.6 to 4.6 for an ordinary planet's particles
+export const OCEAN_PLANET_DEEP_COLOR = "#0B3FA8"; // deep water; the shallows are the planet's colour
+export const OCEAN_PLANET_CLOUD_COLOR = "#F4F8FF";
+export const OCEAN_PLANET_CLOUD_COVER = 0.55; // 0 = clear skies, 1 = all cloud
+export const OCEAN_PLANET_CLOUD_SPEED = 0.07; // how fast the clouds slide round
+export const OCEAN_PLANET_GLINT = 1.2; // the light caught on the water
+export const OCEAN_PLANET_TURN_SPEED = 0.07; // radians per second
+
+export const OCEAN_PLANET_AIR_PARTICLES = 900;
+// The shell of air's inner and outer edge, as multiples of the planet's
+// radius. Keep the planet's radius times the second short of
+// SATELLITE_ORBIT_RADIUS.
+export const OCEAN_PLANET_AIR_REACH = [1.06, 1.2];
+export const OCEAN_PLANET_AIR_COLOR = "#7DD3FC";
+export const OCEAN_PLANET_AIR_BRIGHTNESS = 0.4; // against 1 for the ball
+
+/* ============================================================
+   🛰️ SATELLITE (EDIT THESE)
+   A small satellite in orbit round the centre planet.
+   ============================================================ */
+
+export const SATELLITE_ORBIT_RADIUS = 16.5; // from the planet's centre
+export const SATELLITE_ORBIT_SPEED = 0.22; // radians per second
+// How the orbit leans, in radians. Keep it well short of upright, or the
+// satellite passes through the pulsar jet.
+export const SATELLITE_ORBIT_TILT = [0.42, 0, 0.18];
+export const SATELLITE_SIZE = 1.0; // 1 = a body about one unit across
+export const SATELLITE_BODY_COLOR = "#E8C66A"; // gold foil
+export const SATELLITE_PANEL_COLOR = "#3B82F6"; // its two solar wings
+export const SATELLITE_BRIGHTNESS = 0.9;
+export const SATELLITE_BLINK_COLOR = "#FF5A5A";
+export const SATELLITE_BLINK_EVERY = 1.6; // seconds between blinks of its light
+
+/* ============================================================
    ☁️ NEBULA BACKDROP (EDIT THESE)
    Soft gas clouds far behind the stars.
    ============================================================ */

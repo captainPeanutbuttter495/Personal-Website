@@ -107,7 +107,10 @@ function buildBall(sheet, color, radius) {
         vGlow *= mix(0.3, 1.0, smoothstep(-0.2, 0.3, facing));
 
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        vPixels = aSize * (220.0 / -mv.z);
+        // A body drawn large and far off (in the About Me page's sky)
+        // keeps its look: its points grow with it.
+        float grown = length(modelMatrix[0].xyz);
+        vPixels = aSize * (220.0 * grown / -mv.z);
         gl_PointSize = vPixels;
         gl_Position = projectionMatrix * mv;
       }

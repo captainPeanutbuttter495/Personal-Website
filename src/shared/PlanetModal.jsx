@@ -10,6 +10,9 @@ import {
   bevelSlot,
   bodyColor,
   corner,
+  dossierPanel,
+  dossierSlot,
+  dossierTitle,
   flatTitle,
   glowPanel,
   glowSlot,
@@ -17,6 +20,7 @@ import {
   inkPanel,
   inkSlot,
   inkTitle,
+  missionPatch,
   prismPanel,
   prismSlot,
   prismTitle,
@@ -35,7 +39,8 @@ const TYPE_BY_ID = {
  * Modal overlay that shows one panel of a planet's content.
  *
  * @param {Object} props.content - panels keyed by id; each has a title and
- *   optionally a type: "overview" | "cards" | "projects"
+ *   optionally a type: "overview" | "cards" | "projects", or "custom" for a
+ *   panel that draws itself: its `Body` component is given the theme
  * @param {Object} props.theme - Theme colors, plus the optional looks listed
  *   in themeStyle.js
  * @param {string|null} props.activePanel - id of the panel to show
@@ -56,6 +61,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
   const panelType = panelContent.type || TYPE_BY_ID[activePanel];
   const contentTheme = { ...theme, primaryColor, accentColor };
   const seal = sealStamp(theme);
+  const patch = missionPatch(contentTheme);
 
   return (
     <div
@@ -92,6 +98,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
           ...glowPanel(theme),
           ...inkPanel(contentTheme),
           ...prismPanel(contentTheme),
+          ...dossierPanel(contentTheme),
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -112,6 +119,11 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
                 {theme.seal.text}
               </span>
             )}
+            {patch && (
+              <span aria-hidden="true" style={patch}>
+                {theme.patch.text}
+              </span>
+            )}
             <h2
               style={{
                 margin: 0,
@@ -121,7 +133,8 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
                 ...(flatTitle(contentTheme) ??
                   glowTitle(contentTheme) ??
                   inkTitle(contentTheme) ??
-                  prismTitle(contentTheme) ?? {
+                  prismTitle(contentTheme) ??
+                  dossierTitle(contentTheme) ?? {
                     background: `linear-gradient(90deg, ${primaryColor}, ${accentColor})`,
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
@@ -174,6 +187,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
           {panelType === "projects" && (
             <ProjectsContent data={panelContent} theme={contentTheme} />
           )}
+          {panelType === "custom" && <panelContent.Body theme={contentTheme} />}
         </div>
       </div>
     </div>
@@ -297,6 +311,7 @@ function CardsContent({ data, theme }) {
             ...glowSlot(theme),
             ...inkSlot(theme),
             ...prismSlot(theme),
+            ...dossierSlot(theme),
           }}
         >
           <div
@@ -410,6 +425,7 @@ function ProjectsContent({ data, theme }) {
             ...glowSlot(theme),
             ...inkSlot(theme),
             ...prismSlot(theme),
+            ...dossierSlot(theme),
           }}
         >
           <h4

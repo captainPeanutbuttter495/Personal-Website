@@ -110,7 +110,10 @@ function buildBall(petal, color, radius) {
         vAngle = aPhase * 6.283 + uTime * (aPhase - 0.5) * 0.8;
 
         vec4 mv = modelViewMatrix * vec4(spot, 1.0);
-        vPixels = aSize * (220.0 / -mv.z);
+        // A body drawn large and far off (in the About Me page's sky)
+        // keeps its look: its points grow with it.
+        float grown = length(modelMatrix[0].xyz);
+        vPixels = aSize * (220.0 * grown / -mv.z);
         gl_PointSize = vPixels;
         gl_Position = projectionMatrix * mv;
       }

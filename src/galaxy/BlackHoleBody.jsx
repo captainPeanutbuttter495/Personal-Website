@@ -97,8 +97,11 @@ function buildDisk(tex, color) {
 
         vColor = aColor;
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        // A body drawn large and far off (in the About Me page's sky)
+        // keeps its look: its points grow with it.
+        float grown = length(modelMatrix[0].xyz);
         float twinkle = sin(uTime * 1.1 + aPhase * 6.283) * 0.3 + 1.0;
-        gl_PointSize = aSize * twinkle * (220.0 / -mv.z);
+        gl_PointSize = aSize * twinkle * (220.0 * grown / -mv.z);
         gl_Position = projectionMatrix * mv;
       }
     `,
@@ -157,8 +160,11 @@ function buildHalo(tex) {
 
       void main() {
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        // A body drawn large and far off (in the About Me page's sky)
+        // keeps its look: its points grow with it.
+        float grown = length(modelMatrix[0].xyz);
         float twinkle = sin(uTime * 1.6 + aPhase * 6.283) * 0.25 + 1.0;
-        gl_PointSize = aSize * twinkle * (220.0 / -mv.z);
+        gl_PointSize = aSize * twinkle * (220.0 * grown / -mv.z);
         gl_Position = projectionMatrix * mv;
       }
     `,

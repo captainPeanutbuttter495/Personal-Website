@@ -13,8 +13,9 @@
 //              planet in the galaxy (omit for a planet with no moons)
 //   look  - how the galaxy draws the planet: "black-hole", "matrix" (a ball
 //           of code glyphs), "sakura" (a ball of cherry blossom petals),
-//           "kaleidoscope" (a ball of mirrored, ever-changing colour), or
-//           omit for the usual ball of particles
+//           "kaleidoscope" (a ball of mirrored, ever-changing colour),
+//           "ocean" (a world of water under drifting cloud), or omit for the
+//           usual ball of particles
 
 import { SECTIONS as SMART_TEXTILE_SECTIONS } from "./smart-textile/sections";
 import { SECTIONS as COACHING_DASHBOARD_SECTIONS } from "./coaching-dashboard/sections";
@@ -30,7 +31,10 @@ export const PLANETS = [
     label: "About Me",
     color: "#60A5FA",
     ring: "center",
-    load: () => import("./about-me/AboutMePage"),
+    look: "ocean", // its page is the home world: a sea under drifting cloud
+    // No sections here on purpose: they would be moons, and this planet's
+    // orbit is kept for the satellite. Its page lists its own.
+    load: () => import("./about-me/page"),
   },
 
   // Inner ring: research and work projects

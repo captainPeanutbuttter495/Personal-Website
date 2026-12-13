@@ -8,6 +8,7 @@ import SpiralGalaxy from "./SpiralGalaxy";
 import PlanetSphere from "./PlanetSphere";
 import SphereRing from "./SphereRing";
 import Pulsar from "./Pulsar";
+import Satellite from "./Satellite";
 import AsteroidBelt from "./AsteroidBelt";
 import Comet from "./Comet";
 import CameraRig from "./CameraRig";
@@ -95,6 +96,7 @@ export default function Galaxy({
         onSelect={onFocus}
         onOpen={onOpen}
       />
+      <Satellite position={planetPosition(CENTER_PLANET)} />
 
       <OrbitControls
         ref={controlsRef}
