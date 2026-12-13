@@ -122,6 +122,45 @@ export const BELT_DUST_BRIGHTNESS = 0.35;
 export const BELT_DUST_COLOR = "#C4B5FD";
 
 /* ============================================================
+   ☄️ COMET (EDIT THESE)
+   Every so often a group of comets makes a slow pass round the
+   centre, above or below the rings, each from its own
+   direction, tails trailing behind them.
+   ============================================================ */
+
+export const COMET_FIRST_DELAY = 8; // seconds after the page loads
+export const COMET_GAP_MIN = 20; // seconds from one group to the next, shortest
+export const COMET_GAP_MAX = 50; // and longest
+export const COMET_GROUP_MIN = 7; // comets in a group, fewest
+export const COMET_GROUP_MAX = 7; // and most
+export const COMET_GROUP_STAGGER = 8; // seconds, the most between comets of one group
+export const COMET_PASS_DURATION = 18; // seconds for one pass, end to end
+
+export const COMET_RANGE = 600; // how far out a pass starts and ends
+// Closest it comes to the centre: anywhere inside the outer ring. Keep the
+// near end clear of the pulsar jet.
+export const COMET_CLOSEST_MIN = 30;
+export const COMET_CLOSEST_MAX = COURSES_RING_RADIUS;
+// How far above or below the rings it flies.
+export const COMET_HEIGHT_MIN = 35;
+export const COMET_HEIGHT_MAX = 70;
+// How much it climbs or sinks along a pass. Keep it at least 20 less than
+// COMET_HEIGHT_MIN, so the comet stays clear of the planets and their labels.
+export const COMET_LEAN = 15;
+
+export const COMET_TAIL_LENGTH = 95; // near the centre; shorter far out
+export const COMET_TAIL_SPREAD = 7; // how wide the tail opens at its end
+export const COMET_TAIL_CURVE = 0.22; // how far the tail's end bends away from the centre planet
+export const COMET_TAIL_FLOW = 0.25; // how fast particles stream down the tail
+export const COMET_PARTICLES = 1600;
+export const COMET_COMA_RADIUS = 2.6; // the glowing cloud round the head
+export const COMET_HEAD_SIZE = 9;
+export const COMET_BRIGHTNESS = 1.0;
+
+export const COMET_HEAD_COLOR = "#E0F2FE";
+export const COMET_TAIL_COLOR = "#7DD3FC";
+
+/* ============================================================
    🌙 MOONS (EDIT THESE)
    One small moon per section of a planet's page. Clicking a
    moon of the focused planet opens the page at that section.

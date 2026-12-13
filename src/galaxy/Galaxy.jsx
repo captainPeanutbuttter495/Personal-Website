@@ -7,9 +7,9 @@ import Nebula from "./Nebula";
 import SpiralGalaxy from "./SpiralGalaxy";
 import PlanetSphere from "./PlanetSphere";
 import SphereRing from "./SphereRing";
-import ShootingStars from "./ShootingStars";
 import Pulsar from "./Pulsar";
 import AsteroidBelt from "./AsteroidBelt";
+import Comet from "./Comet";
 import CameraRig from "./CameraRig";
 import Constellations from "./Constellations";
 import WarpStreaks from "./WarpStreaks";
@@ -55,10 +55,10 @@ export default function Galaxy({
       <Nebula />
       <Constellations />
       <Starfield count={STAR_COUNT} />
-      <ShootingStars />
       <SpiralGalaxy />
       <Pulsar />
       <AsteroidBelt />
+      <Comet />
 
       {/* Invisible backdrop: clicking empty space clears the selection */}
       <mesh onPointerDown={onClear} visible={false}>
