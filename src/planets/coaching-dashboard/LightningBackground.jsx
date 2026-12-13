@@ -68,7 +68,13 @@ function LightningFlash({ color }) {
   return (
     <mesh ref={meshRef} position={[0, 0, -50]}>
       <planeGeometry args={[200, 200]} />
-      <meshBasicMaterial color={color} transparent opacity={0} />
+      {/* depthWrite off: while invisible it must not hide what is behind it */}
+      <meshBasicMaterial
+        color={color}
+        transparent
+        opacity={0}
+        depthWrite={false}
+      />
     </mesh>
   );
 }
