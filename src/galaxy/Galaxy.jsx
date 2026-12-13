@@ -9,6 +9,7 @@ import PlanetSphere from "./PlanetSphere";
 import SphereRing from "./SphereRing";
 import ShootingStars from "./ShootingStars";
 import Pulsar from "./Pulsar";
+import AsteroidBelt from "./AsteroidBelt";
 import CameraRig from "./CameraRig";
 import Constellations from "./Constellations";
 import WarpStreaks from "./WarpStreaks";
@@ -57,6 +58,7 @@ export default function Galaxy({
       <ShootingStars />
       <SpiralGalaxy />
       <Pulsar />
+      <AsteroidBelt />
 
       {/* Invisible backdrop: clicking empty space clears the selection */}
       <mesh onPointerDown={onClear} visible={false}>

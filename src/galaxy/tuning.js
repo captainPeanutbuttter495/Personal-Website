@@ -101,6 +101,27 @@ export const PULSAR_COLOR = "#7DD3FC";
 export const PULSAR_CORE_COLOR = "#E0F2FE";
 
 /* ============================================================
+   🪨 ASTEROID BELT (EDIT THESE)
+   Between the projects ring and the courses ring.
+   ============================================================ */
+
+export const BELT_RADIUS = (PROJECTS_RING_RADIUS + COURSES_RING_RADIUS) / 2;
+export const BELT_WIDTH = 34; // edge to edge; keep it clear of both rings' planets
+export const BELT_HEIGHT = 5; // how far rocks stray above and below the plane
+export const BELT_ORBIT_SPEED = 0.012; // radians per second
+
+export const BELT_ROCK_COUNT = 380;
+export const BELT_ROCK_MIN_SIZE = 0.35;
+export const BELT_ROCK_MAX_SIZE = 2.2;
+export const BELT_ROCK_TUMBLE_SPEED = 0.5; // fastest spin, radians per second
+export const BELT_ROCK_COLOR = "#8A7F78"; // each rock is a little lighter or darker
+export const BELT_LIGHT_INTENSITY = 5; // light from the centre planet on the rocks
+
+export const BELT_DUST_COUNT = 2200;
+export const BELT_DUST_BRIGHTNESS = 0.35;
+export const BELT_DUST_COLOR = "#C4B5FD";
+
+/* ============================================================
    ☁️ NEBULA BACKDROP (EDIT THESE)
    Soft gas clouds far behind the stars.
    ============================================================ */
