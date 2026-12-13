@@ -20,8 +20,16 @@
 //                 round it, and a plain panel title
 //   seal        - { text, color }: a small seal stamped at the head of each
 //                 panel, the way a print is signed
+//   prism       - true for a blacklight poster: black panels and buttons
+//                 with a rainbow outline that turns slowly round them, and
+//                 a panel title with red and blue fringes
+//   prismFill   - the solid colour behind a prism panel or button; it has
+//                 to be solid, or the rainbow shows through
 //   bodyColor   - colour of the long text in the panels
 //   backdropColor - what is laid over the scene behind an open panel
+
+import { prefersReducedMotion } from "./warp";
+import "./prism.css";
 
 export const DEFAULT_FONT = "'Segoe UI', system-ui, sans-serif";
 
@@ -249,5 +257,95 @@ export function sealStamp(theme) {
     boxShadow:
       "inset 0 0 0 2px rgba(251, 237, 228, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4)",
     userSelect: "none",
+  };
+}
+
+/* The prism look. Like the glow look, it needs a six-digit hex primaryColor.
+   The turning of the rainbow is the prism-turn animation in prism.css. */
+
+const RAINBOW =
+  "#FF2D95, #FF9A00, #F7E600, #00D26A, #00B7FF, #8A4DFF, #FF2D95";
+const DEFAULT_PRISM_FILL = "#0B0612";
+const FRINGE = "-2px 0 #FF2D95, 2px 0 #00E5FF";
+
+/**
+ * A solid fill with the rainbow showing only as the outline round it. The
+ * outline is the element's border, which has to be see-through for it.
+ */
+function prismEdge(fill) {
+  return `linear-gradient(${fill}, ${fill}) padding-box, conic-gradient(from var(--prism-angle), ${RAINBOW}) border-box`;
+}
+
+/** The turning, in seconds a turn; none when motion is to be kept down. */
+function prismTurn(seconds) {
+  return prefersReducedMotion()
+    ? "none"
+    : `prism-turn ${seconds}s linear infinite`;
+}
+
+/**
+ * A black button with a faint outline, which becomes the turning rainbow
+ * when pressed or under the pointer. Null when the theme does not use the
+ * prism look, so the caller keeps its own style.
+ */
+export function prismButton(theme, { active = false, hovered = false } = {}) {
+  if (!theme.prism) return null;
+  const { primaryColor, prismFill = DEFAULT_PRISM_FILL } = theme;
+  const lit = active || hovered;
+
+  return {
+    background: lit ? prismEdge(prismFill) : "rgba(0, 0, 0, 0.55)",
+    border: lit ? "1px solid transparent" : `1px solid ${primaryColor}59`,
+    color: lit ? "#ffffff" : (theme.textColor ?? "#ffffff"),
+    boxShadow: active
+      ? `0 0 16px ${primaryColor}80`
+      : hovered
+        ? `0 0 10px ${primaryColor}4D`
+        : "none",
+    textShadow: active ? FRINGE : "none",
+    transform: "none",
+    animation: lit ? prismTurn(6) : "none",
+  };
+}
+
+/** A whole panel with the rainbow turning round it. Null without prism. */
+export function prismPanel(theme) {
+  if (!theme.prism) return null;
+  const { primaryColor, prismFill = DEFAULT_PRISM_FILL } = theme;
+  return {
+    background: prismEdge(prismFill),
+    border: "2px solid transparent",
+    boxShadow: `0 0 50px ${primaryColor}3D, 0 25px 50px -12px rgba(0, 0, 0, 0.6)`,
+    animation: prismTurn(14),
+    colorScheme: "dark", // a dark scrollbar, when the panel has one
+  };
+}
+
+/** A card with a strip of the rainbow down its left edge. Null without prism. */
+export function prismSlot(theme) {
+  if (!theme.prism) return null;
+  const { primaryColor } = theme;
+  return {
+    background: `linear-gradient(to bottom, ${RAINBOW}) left / 3px 100% no-repeat, rgba(255, 255, 255, 0.04)`,
+    border: `1px solid ${primaryColor}33`,
+  };
+}
+
+/** A white panel title with red and blue fringes. Null without prism. */
+export function prismTitle(theme) {
+  if (!theme.prism) return null;
+  return {
+    color: "#ffffff",
+    textShadow: `${FRINGE}, 0 0 18px ${theme.primaryColor}99`,
+    letterSpacing: "0.03em",
+  };
+}
+
+/** The line under the navbar, as a rainbow. Null without prism. */
+export function prismBar(theme) {
+  if (!theme.prism) return null;
+  return {
+    borderBottom: "2px solid transparent",
+    borderImage: `linear-gradient(90deg, ${RAINBOW}) 1`,
   };
 }

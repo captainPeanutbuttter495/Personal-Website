@@ -17,6 +17,9 @@ import {
   inkPanel,
   inkSlot,
   inkTitle,
+  prismPanel,
+  prismSlot,
+  prismTitle,
   sealStamp,
 } from "./themeStyle";
 
@@ -88,6 +91,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
           ...bevelPanel(theme),
           ...glowPanel(theme),
           ...inkPanel(contentTheme),
+          ...prismPanel(contentTheme),
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -116,7 +120,8 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
                 fontFamily: theme.headingFont,
                 ...(flatTitle(contentTheme) ??
                   glowTitle(contentTheme) ??
-                  inkTitle(contentTheme) ?? {
+                  inkTitle(contentTheme) ??
+                  prismTitle(contentTheme) ?? {
                     background: `linear-gradient(90deg, ${primaryColor}, ${accentColor})`,
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
@@ -291,6 +296,7 @@ function CardsContent({ data, theme }) {
             ...bevelSlot(theme),
             ...glowSlot(theme),
             ...inkSlot(theme),
+            ...prismSlot(theme),
           }}
         >
           <div
@@ -403,6 +409,7 @@ function ProjectsContent({ data, theme }) {
             ...bevelSlot(theme),
             ...glowSlot(theme),
             ...inkSlot(theme),
+            ...prismSlot(theme),
           }}
         >
           <h4

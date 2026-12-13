@@ -12,7 +12,8 @@
 //   sections - the page's sections, [{ id, label }]; each one is a moon of the
 //              planet in the galaxy (omit for a planet with no moons)
 //   look  - how the galaxy draws the planet: "black-hole", "matrix" (a ball
-//           of code glyphs), "sakura" (a ball of cherry blossom petals), or
+//           of code glyphs), "sakura" (a ball of cherry blossom petals),
+//           "kaleidoscope" (a ball of mirrored, ever-changing colour), or
 //           omit for the usual ball of particles
 
 import { SECTIONS as SMART_TEXTILE_SECTIONS } from "./smart-textile/sections";
@@ -77,8 +78,9 @@ export const PLANETS = [
   {
     route: "COMP484",
     label: "COMP 484: Web Engineering",
-    color: "#22D3EE",
+    color: "#FF4FD8",
     ring: "courses",
+    look: "kaleidoscope", // its page is an acid trip: a ball of mirrored colour
     sections: COMP484_SECTIONS,
     load: () => import("./comp-484/page"),
   },

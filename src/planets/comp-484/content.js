@@ -65,12 +65,21 @@ export const COMP484_CONTENT = {
   },
 };
 
-// Theme configuration for the course page
+// A blacklight poster: black, with a rainbow round every edge.
 export const COMP484_THEME = {
-  primaryColor: "#FFB7C5",
-  backgroundColor: "rgba(45, 43, 58, 0.7)",
-  textColor: "#ffffff",
-  borderColor: "rgba(255, 183, 197, 0.2)",
-  accentColor: "#FFD1DC",
-  secondaryBackground: "#1A1820",
+  primaryColor: "#FF4FD8",
+  backgroundColor: "rgba(10, 4, 18, 0.72)",
+  textColor: "#F6E9FF",
+  borderColor: "rgba(255, 79, 216, 0.4)",
+  accentColor: "#7DF9FF",
+  secondaryBackground: "#07030D",
+
+  // The poster lettering is loaded by trip.css. Body text keeps the usual
+  // font: the write-ups are long, and long text in a display font is tiring.
+  headingFont: "'Spicy Rice', 'Cooper Black', Georgia, serif",
+  radius: 14,
+  prism: true,
+  prismFill: "#0B0612",
+  bodyColor: "#E4D9F2",
+  backdropColor: "rgba(5, 2, 10, 0.82)",
 };

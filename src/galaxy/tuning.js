@@ -240,6 +240,29 @@ export const PETAL_PLANET_DRIFT_REACH = 0.45;
 export const PETAL_PLANET_DRIFT_TIME = 9; // seconds one takes, give or take
 
 /* ============================================================
+   🔮 KALEIDOSCOPE PLANET (EDIT THESE)
+   A planet with look: "kaleidoscope" in the registry is drawn
+   as a ball of particles whose colours are folded into
+   mirrored wedges round its axis and never stop changing,
+   with a faint rainbow ring round it.
+   ============================================================ */
+
+export const KALEIDOSCOPE_PLANET_PARTICLES = 3200; // on the ball
+export const KALEIDOSCOPE_PLANET_PARTICLE_SIZE = 3.6; // against 2.6 to 4.6 for an ordinary planet's particles
+export const KALEIDOSCOPE_PLANET_FOLDS = 6; // mirrored wedges round the axis
+export const KALEIDOSCOPE_PLANET_FLOW_SPEED = 0.14; // how fast the pattern moves over the ball
+export const KALEIDOSCOPE_PLANET_COLOUR_SPEED = 0.05; // turns of the spectrum per second
+export const KALEIDOSCOPE_PLANET_TURN_SPEED = 0.09; // radians per second
+
+export const KALEIDOSCOPE_PLANET_HALO_PARTICLES = 700;
+// The ring's inner and outer edge, as multiples of the planet's radius. Keep
+// the planet's radius times the second short of MOON_ORBIT_MIN, clear of the
+// moons.
+export const KALEIDOSCOPE_PLANET_HALO_REACH = [1.22, 1.45];
+export const KALEIDOSCOPE_PLANET_HALO_BRIGHTNESS = 0.45; // against 1 for the ball
+export const KALEIDOSCOPE_PLANET_HALO_TILT = 0.45; // radians the ring leans
+
+/* ============================================================
    ☁️ NEBULA BACKDROP (EDIT THESE)
    Soft gas clouds far behind the stars.
    ============================================================ */

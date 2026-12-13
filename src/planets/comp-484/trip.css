@@ -1,0 +1,5 @@
+/* src/planets/comp-484/trip.css */
+/* The concert-poster lettering for this page's headings and buttons.
+   Imported by page.jsx, so only COMP 484 fetches it. The font is named in
+   COMP484_THEME: to try another, change the family here and there. */
+@import url("https://fonts.googleapis.com/css2?family=Spicy+Rice&display=swap");

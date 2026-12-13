@@ -1,0 +1,17 @@
+/* src/shared/prism.css */
+/* The turning of the rainbow outline in the prism look (see themeStyle.js,
+   which imports this). The outline is a gradient that starts at
+   --prism-angle; the animation takes that angle once round. A browser has to
+   be told the property is an angle before it will animate it; one that
+   cannot be told shows the rainbow standing still. */
+@property --prism-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes prism-turn {
+  to {
+    --prism-angle: 360deg;
+  }
+}

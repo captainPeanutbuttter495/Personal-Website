@@ -7,6 +7,8 @@ import {
   corner,
   glowButton,
   inkButton,
+  prismBar,
+  prismButton,
 } from "./themeStyle";
 
 // Stands for the back button in the hover state, next to the nav item ids.
@@ -59,6 +61,7 @@ export default function PlanetNavbar({
         WebkitBackdropFilter: "blur(12px)",
         borderBottom: `${theme.bevel ? 3 : 1}px solid ${borderColor}`,
         fontFamily: theme.fontFamily ?? DEFAULT_FONT,
+        ...prismBar(theme),
       }}
     >
       {/* Back button */}
@@ -88,6 +91,7 @@ export default function PlanetNavbar({
           ...bevelButton(theme, { hovered: backHovered }),
           ...glowButton(theme, { hovered: backHovered }),
           ...inkButton(theme, { hovered: backHovered }),
+          ...prismButton(theme, { hovered: backHovered }),
         }}
       >
         <span style={{ fontSize: "16px" }}>←</span>
@@ -140,6 +144,7 @@ export default function PlanetNavbar({
                 ...bevelButton(theme, { active: isActive, hovered: isHovered }),
                 ...glowButton(theme, { active: isActive, hovered: isHovered }),
                 ...inkButton(theme, { active: isActive, hovered: isHovered }),
+                ...prismButton(theme, { active: isActive, hovered: isHovered }),
               }}
             >
               {item.label}

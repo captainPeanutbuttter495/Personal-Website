@@ -1,257 +1,121 @@
 // src/planets/comp-484/ParticleSpiral.jsx
-import { useEffect, useRef } from "react";
+// The burst of rainbow particles at the heart of the page: the one thing
+// that is there before the trip starts, and the thing the trip is done to.
+import { useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
+import { seededRandom } from "../../shared/seededRandom";
+import { SPIRAL_FRAGMENT, SPIRAL_VERTEX } from "./spiralShader";
+import {
+  CAMERA_FOV,
+  SPIRAL_CYCLE,
+  SPIRAL_DEPTH,
+  SPIRAL_LIGHTNESS,
+  SPIRAL_MAX_PIXELS,
+  SPIRAL_PARTICLES,
+  SPIRAL_PARTICLES_LOW,
+  SPIRAL_PARTICLE_SIZE,
+  SPIRAL_PULSE,
+  SPIRAL_RADIUS,
+  SPIRAL_SATURATION,
+  SPIRAL_SPIN,
+  SPIRAL_TWIST,
+} from "./tuning";
+
+// The moment shown when nothing may move (reduced motion).
+const STILL_TIME = 3.7;
+// Turns a size in world units into pixels at distance 1, for a screen one
+// pixel high.
+const PIXELS_PER_UNIT =
+  1 / (2 * Math.tan(THREE.MathUtils.degToRad(CAMERA_FOV) / 2));
+
+function buildSpiral(count) {
+  const random = seededRandom(484);
+  const positions = new Float32Array(count * 3);
+  const colors = new Float32Array(count * 3);
+  const offsets = new Float32Array(count);
+  const color = new THREE.Color();
+
+  for (let i = 0; i < count; i++) {
+    // Where the particle is headed: a point picked evenly over a sphere.
+    const angle = random() * Math.PI * 2;
+    const u = random() * 2 - 1;
+    const ring = Math.sqrt(1 - u * u);
+    positions[i * 3] = Math.cos(angle) * ring * SPIRAL_RADIUS;
+    positions[i * 3 + 1] = Math.sin(angle) * ring * SPIRAL_RADIUS;
+    positions[i * 3 + 2] = u * SPIRAL_RADIUS;
+
+    // The whole rainbow, in the order the particles set out.
+    color.setHSL(
+      i / count,
+      SPIRAL_SATURATION,
+      SPIRAL_LIGHTNESS,
+      THREE.SRGBColorSpace,
+    );
+    colors[i * 3] = color.r;
+    colors[i * 3 + 1] = color.g;
+    colors[i * 3 + 2] = color.b;
+
+    offsets[i] = i / count;
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute("aColor", new THREE.BufferAttribute(colors, 3));
+  geometry.setAttribute("aOffset", new THREE.BufferAttribute(offsets, 1));
+  return geometry;
+}
+
 /**
- * WebGPU Particle Spiral with Afterimage effect
- * Based on three.js webgpu afterimage example
+ * @param {Object} props.trip - the trip's state; its clock drives the spiral
+ * @param {boolean} props.low - draw half the particles
  */
-export default function ParticleSpiral() {
-  const containerRef = useRef(null);
-  const rendererRef = useRef(null);
-  const animationIdRef = useRef(null);
+export default function ParticleSpiral({ trip, low }) {
+  const ref = useRef();
+  const count = low ? SPIRAL_PARTICLES_LOW : SPIRAL_PARTICLES;
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    let camera, scene, renderer, particles;
-    let postProcessing, afterImagePass, scenePass;
-    let onWindowResize = null;
-    let disposed = false; // set when the page unmounts while init is still loading
-
-    const init = async () => {
-      // Dynamic imports for WebGPU modules
-      const THREE_WEBGPU = await import("three/webgpu");
-      const TSL = await import("three/tsl");
-      const { afterImage } = await import(
-        "three/addons/tsl/display/AfterImageNode.js"
-      );
-      if (disposed) return;
-
-      const {
-        instancedBufferAttribute,
-        uniform,
-        mod,
-        pass,
-        texture,
-        float,
-        time,
-        vec2,
-        vec3,
-        vec4,
-        sin,
-        cos,
-      } = TSL;
-
-      const params = {
-        damp: uniform(0.8, "float"),
-        enabled: true,
-      };
-
-      // Renderer
-      renderer = new THREE_WEBGPU.WebGPURenderer({ antialias: true });
-      renderer.setPixelRatio(window.devicePixelRatio);
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      container.appendChild(renderer.domElement);
-      rendererRef.current = renderer;
-
-      // Camera
-      camera = new THREE.PerspectiveCamera(
-        60,
-        window.innerWidth / window.innerHeight,
-        1,
-        10000
-      );
-      camera.position.z = 1000;
-
-      // Scene
-      scene = new THREE.Scene();
-
-      // Create circle texture programmatically
-      const createCircleTexture = () => {
-        const size = 64;
-        const canvas = document.createElement("canvas");
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext("2d");
-
-        // Draw soft circle gradient
-        const gradient = ctx.createRadialGradient(
-          size / 2, size / 2, 0,
-          size / 2, size / 2, size / 2
-        );
-        gradient.addColorStop(0, "rgba(255, 255, 255, 1)");
-        gradient.addColorStop(0.3, "rgba(255, 255, 255, 0.8)");
-        gradient.addColorStop(0.7, "rgba(255, 255, 255, 0.3)");
-        gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
-
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, size, size);
-
-        const texture = new THREE.CanvasTexture(canvas);
-        texture.needsUpdate = true;
-        return texture;
-      };
-
-      const sprite = createCircleTexture();
-
-      // Geometry setup
-      const radius = 600;
-      const count = 50000;
-
-      const vertex = new THREE.Vector3();
-      const color = new THREE.Color();
-
-      const colors = [];
-      const vertices = [];
-      const timeOffsets = [];
-
-      const getRandomPointOnSphere = (r, v) => {
-        const angle = Math.random() * Math.PI * 2;
-        const u = Math.random() * 2 - 1;
-        v.set(
-          Math.cos(angle) * Math.sqrt(1 - Math.pow(u, 2)) * r,
-          Math.sin(angle) * Math.sqrt(1 - Math.pow(u, 2)) * r,
-          u * r
-        );
-        return v;
-      };
-
-      for (let i = 0; i < count; i++) {
-        getRandomPointOnSphere(radius, vertex);
-        vertices.push(vertex.x, vertex.y, vertex.z);
-
-        // Rainbow color palette - full spectrum
-        const hue = i / count; // 0 to 1 = full rainbow
-        color.setHSL(hue, 0.7, 0.7, THREE.SRGBColorSpace);
-        colors.push(color.r, color.g, color.b);
-
-        timeOffsets.push(i / count);
-      }
-
-      const positionAttribute = new THREE.InstancedBufferAttribute(
-        new Float32Array(vertices),
-        3
-      );
-      const colorAttribute = new THREE.InstancedBufferAttribute(
-        new Float32Array(colors),
-        3
-      );
-      const timeAttribute = new THREE.InstancedBufferAttribute(
-        new Float32Array(timeOffsets),
-        1
-      );
-
-      // Material with TSL
-      const material = new THREE_WEBGPU.SpriteNodeMaterial({
+  const geometry = useMemo(() => buildSpiral(count), [count]);
+  const material = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: STILL_TIME },
+          uCycle: { value: SPIRAL_CYCLE },
+          uTwist: { value: SPIRAL_TWIST },
+          uPulse: { value: SPIRAL_PULSE },
+          uDepth: { value: SPIRAL_DEPTH },
+          uSize: { value: SPIRAL_PARTICLE_SIZE },
+          uScale: { value: 1 },
+          uMaxPixels: { value: SPIRAL_MAX_PIXELS },
+        },
+        vertexShader: SPIRAL_VERTEX,
+        fragmentShader: SPIRAL_FRAGMENT,
+        transparent: true,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
-      });
+        depthTest: false,
+      }),
+    [],
+  );
 
-      const localTime = instancedBufferAttribute(timeAttribute).add(
-        time.mul(0.1)
-      );
-      const modTime = mod(localTime, 1.0);
-      const accTime = modTime.mul(modTime);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  useEffect(() => () => material.dispose(), [material]);
 
-      const angle = accTime.mul(40.0);
-      const pulse = vec2(sin(angle).mul(20.0), cos(angle).mul(20.0));
-      const pos = instancedBufferAttribute(positionAttribute);
-
-      const animated = vec3(
-        pos.x.mul(accTime).add(pulse.x),
-        pos.y.mul(accTime).add(pulse.y),
-        pos.z.mul(accTime).mul(1.75)
-      );
-      const fAlpha = modTime.oneMinus().mul(2.0);
-
-      material.colorNode = texture(sprite).mul(
-        vec4(instancedBufferAttribute(colorAttribute), fAlpha)
-      );
-      material.positionNode = animated;
-      material.scaleNode = float(2);
-
-      particles = new THREE_WEBGPU.Sprite(material);
-      particles.count = count;
-      scene.add(particles);
-
-      // Postprocessing
-      postProcessing = new THREE_WEBGPU.PostProcessing(renderer);
-      scenePass = pass(scene, camera);
-      afterImagePass = afterImage(scenePass, params.damp);
-      postProcessing.outputNode = afterImagePass;
-
-      // Handle resize
-      onWindowResize = () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      };
-
-      window.addEventListener("resize", onWindowResize);
-
-      // Animation loop
-      const animate = (time) => {
-        particles.rotation.z = time * 0.001;
-        postProcessing.render();
-        animationIdRef.current = requestAnimationFrame(animate);
-      };
-
-      // Start animation after renderer is ready
-      await renderer.init();
-      if (disposed) return;
-      animate(0);
-    };
-
-    init().catch((err) => {
-      console.error("WebGPU initialization failed:", err);
-      // Fallback message if WebGPU not supported
-      if (!disposed) {
-        container.innerHTML = `
-          <div style="
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            color: #FFB7C5;
-            font-family: system-ui;
-            text-align: center;
-            padding: 20px;
-          ">
-            <p>WebGPU is not supported in your browser.<br/>Please use Chrome 113+ or Edge 113+</p>
-          </div>
-        `;
-      }
-    });
-
-    // Cleanup
-    return () => {
-      disposed = true;
-      if (animationIdRef.current) {
-        cancelAnimationFrame(animationIdRef.current);
-        animationIdRef.current = null;
-      }
-      if (onWindowResize) window.removeEventListener("resize", onWindowResize);
-      if (renderer) {
-        renderer.dispose();
-        if (renderer.domElement.parentNode === container) {
-          container.removeChild(renderer.domElement);
-        }
-      }
-      rendererRef.current = null;
-      container.innerHTML = "";
-    };
-  }, []);
+  useFrame(({ gl }) => {
+    const now = STILL_TIME + trip.clock;
+    material.uniforms.uTime.value = now;
+    material.uniforms.uScale.value =
+      gl.domElement.height * PIXELS_PER_UNIT;
+    if (ref.current) ref.current.rotation.z = now * SPIRAL_SPIN;
+  });
 
   return (
-    <div
-      ref={containerRef}
-      style={{
-        position: "fixed",
-        inset: 0,
-        background: "#000",
-      }}
+    <points
+      ref={ref}
+      geometry={geometry}
+      material={material}
+      frustumCulled={false}
     />
   );
 }

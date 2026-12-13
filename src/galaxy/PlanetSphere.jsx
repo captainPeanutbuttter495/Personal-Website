@@ -16,6 +16,7 @@ import {
 import { createStarTexture } from "../shared/starTexture";
 import BlackHoleBody from "./BlackHoleBody";
 import CodePlanetBody from "./CodePlanetBody";
+import KaleidoscopePlanetBody from "./KaleidoscopePlanetBody";
 import PetalPlanetBody from "./PetalPlanetBody";
 
 /** The usual planet: a ball of glowing particles, slowly turning. */
@@ -186,6 +187,8 @@ export default function PlanetSphere({
         <CodePlanetBody color={color} radius={radius} handlers={handlers} />
       ) : planet.look === "sakura" ? (
         <PetalPlanetBody color={color} radius={radius} handlers={handlers} />
+      ) : planet.look === "kaleidoscope" ? (
+        <KaleidoscopePlanetBody radius={radius} handlers={handlers} />
       ) : (
         <ParticleBall
           color={color}
