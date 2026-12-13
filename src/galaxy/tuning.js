@@ -11,6 +11,11 @@ export const COURSES_RING_RADIUS = 200;
 // Turns the outer ring so its planets sit between the inner ones.
 export const COURSES_RING_ANGLE_OFFSET = Math.PI / 5;
 
+// The faint circle drawn along each ring so it reads as an orbit.
+export const ORBIT_COLOR = "#A78BFA";
+export const ORBIT_OPACITY = 0.35;
+export const ORBIT_WIDTH = 0.6;
+
 export const SPHERE_RADIUS = 9.2;
 export const SPHERE_PARTICLES = 2600;
 export const LABEL_HEIGHT = 12.0;
