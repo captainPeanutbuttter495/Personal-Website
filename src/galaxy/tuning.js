@@ -117,6 +117,24 @@ export const NEBULA_COLOR_B = "#22D3EE"; // cyan, matches the galaxy dust
 export const NEBULA_COLOR_C = "#DB2777"; // magenta accent
 
 /* ============================================================
+   ✨ CONSTELLATIONS (EDIT THESE)
+   Star figures in the far sky. The figures themselves (which
+   stars, where in the sky) are listed in Constellations.jsx.
+   ============================================================ */
+
+export const CONSTELLATION_DISTANCE = 700; // behind the starfield, inside the nebula
+export const CONSTELLATION_SIZE = 55; // world units per unit of a figure's sketch
+export const CONSTELLATION_DRIFT_SPEED = 0.01; // radians per second, same as the stars
+
+export const CONSTELLATION_STAR_SIZE = 11; // pixels, for a star of brightness 1
+export const CONSTELLATION_STAR_BRIGHTNESS = 1.1;
+export const CONSTELLATION_STAR_COLOR = "#E0F2FE";
+
+export const CONSTELLATION_LINE_WIDTH = 1.2; // pixels
+export const CONSTELLATION_LINE_OPACITY = 0.4;
+export const CONSTELLATION_LINE_COLOR = "#A5B4FC";
+
+/* ============================================================
    🚀 WARP JUMP (EDIT THESE)
    Plays when a planet page is opened, and in reverse on the
    way back to the galaxy.

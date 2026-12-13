@@ -10,6 +10,7 @@ import SphereRing from "./SphereRing";
 import ShootingStars from "./ShootingStars";
 import Pulsar from "./Pulsar";
 import CameraRig from "./CameraRig";
+import Constellations from "./Constellations";
 import WarpStreaks from "./WarpStreaks";
 
 import { planetsInRing } from "../planets";
@@ -51,6 +52,7 @@ export default function Galaxy({
       <ambientLight intensity={0.08} />
 
       <Nebula />
+      <Constellations />
       <Starfield count={STAR_COUNT} />
       <ShootingStars />
       <SpiralGalaxy />
