@@ -14,21 +14,12 @@ import {
   PARTICLE_BRIGHTNESS,
 } from "./tuning";
 import { createStarTexture } from "../shared/starTexture";
+import BlackHoleBody from "./BlackHoleBody";
 
-export default function PlanetSphere({
-  planet,
-  position,
-  radius,
-  particleCount,
-  labelHeight,
-  labelFontSize,
-  onSelect,
-  onOpen,
-}) {
-  const { label, color } = planet;
+/** The usual planet: a ball of glowing particles, slowly turning. */
+function ParticleBall({ color, radius, particleCount, handlers }) {
   const ref = useRef();
   const matRef = useRef();
-  const [hovered, setHovered] = useState(false);
   const tex = useMemo(() => createStarTexture(), []);
 
   const baseColor = useMemo(() => {
@@ -105,6 +96,49 @@ export default function PlanetSphere({
   });
 
   return (
+    <points ref={ref} geometry={geometry} material={material} {...handlers} />
+  );
+}
+
+/**
+ * One planet of the galaxy: its body, its name above it, and the hint shown
+ * under the pointer. The body is a ball of particles unless the planet's
+ * registry entry asks for another look.
+ */
+export default function PlanetSphere({
+  planet,
+  position,
+  radius,
+  particleCount,
+  labelHeight,
+  labelFontSize,
+  onSelect,
+  onOpen,
+}) {
+  const { label, color } = planet;
+  const [hovered, setHovered] = useState(false);
+
+  const handlers = {
+    onClick: (e) => {
+      e.stopPropagation();
+      onSelect?.(planet);
+    },
+    onDoubleClick: (e) => {
+      e.stopPropagation();
+      onOpen?.(planet);
+    },
+    onPointerOver: (e) => {
+      e.stopPropagation();
+      setHovered(true);
+      document.body.style.cursor = "pointer";
+    },
+    onPointerOut: () => {
+      setHovered(false);
+      document.body.style.cursor = "default";
+    },
+  };
+
+  return (
     <group position={position}>
       <Billboard
         follow
@@ -144,28 +178,16 @@ export default function PlanetSphere({
         </Billboard>
       )}
 
-      <points
-        ref={ref}
-        geometry={geometry}
-        material={material}
-        onClick={(e) => {
-          e.stopPropagation();
-          onSelect?.(planet);
-        }}
-        onDoubleClick={(e) => {
-          e.stopPropagation();
-          onOpen?.(planet);
-        }}
-        onPointerOver={(e) => {
-          e.stopPropagation();
-          setHovered(true);
-          document.body.style.cursor = "pointer";
-        }}
-        onPointerOut={() => {
-          setHovered(false);
-          document.body.style.cursor = "default";
-        }}
-      />
+      {planet.look === "black-hole" ? (
+        <BlackHoleBody color={color} handlers={handlers} />
+      ) : (
+        <ParticleBall
+          color={color}
+          radius={radius}
+          particleCount={particleCount}
+          handlers={handlers}
+        />
+      )}
     </group>
   );
 }

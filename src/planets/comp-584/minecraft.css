@@ -1,0 +1,4 @@
+/* src/planets/comp-584/minecraft.css */
+/* The pixel font for this page's headings and buttons. Imported by page.jsx,
+   so only COMP 584 fetches it. The font is named in COMP584_THEME. */
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap");

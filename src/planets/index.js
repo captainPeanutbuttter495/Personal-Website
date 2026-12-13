@@ -11,6 +11,8 @@
 //   url   - external site opened in a new tab instead of a page
 //   sections - the page's sections, [{ id, label }]; each one is a moon of the
 //              planet in the galaxy (omit for a planet with no moons)
+//   look  - how the galaxy draws the planet: "black-hole", or omit for the
+//           usual ball of particles
 
 import { SECTIONS as SMART_TEXTILE_SECTIONS } from "./smart-textile/sections";
 import { SECTIONS as COACHING_DASHBOARD_SECTIONS } from "./coaching-dashboard/sections";
@@ -83,6 +85,7 @@ export const PLANETS = [
     label: "COMP 584: Advanced Web Engineering",
     color: "#A78BFA",
     ring: "courses",
+    look: "black-hole", // its page is Minecraft's End, under a black hole
     sections: COMP584_SECTIONS,
     load: () => import("./comp-584/page"),
   },

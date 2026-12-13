@@ -104,12 +104,23 @@ export const COMP584_CONTENT = {
   },
 };
 
-// Theme configuration - Purple theme matching sphere color
+// Theme configuration - End purple, matching the sphere colour, with the
+// blocky Minecraft look for the navbar and panels (see shared/themeStyle.js).
 export const COMP584_THEME = {
   primaryColor: "#A78BFA",
-  backgroundColor: "rgba(45, 43, 58, 0.7)",
+  backgroundColor: "rgba(38, 33, 54, 0.82)",
   textColor: "#ffffff",
-  borderColor: "rgba(167, 139, 250, 0.2)",
+  borderColor: "#0B0A10",
   accentColor: "#C4B5FD",
-  secondaryBackground: "#1A1820",
+  secondaryBackground: "#17131F",
+
+  // The pixel font is loaded by minecraft.css. Body text keeps the usual
+  // font: the write-ups are long, and long text in a pixel font is tiring.
+  headingFont: "'Pixelify Sans', 'Segoe UI', system-ui, sans-serif",
+  radius: 0,
+  bevel: true,
+  flatTitle: true,
+  buttonColor: "#3A3350", // dark purple stone
+  buttonHoverColor: "#5B4E86",
+  buttonActiveColor: "#1F1B2C",
 };

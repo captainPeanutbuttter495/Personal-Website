@@ -1,6 +1,11 @@
 // src/shared/PlanetNavbar.jsx
 import { useState } from "react";
 
+import { DEFAULT_FONT, bevelButton, corner } from "./themeStyle";
+
+// Stands for the back button in the hover state, next to the nav item ids.
+const BACK = Symbol("back");
+
 /**
  * Navbar shown on every planet page
  * Features glassmorphism styling and props-based theming
@@ -10,7 +15,8 @@ import { useState } from "react";
  * @param {string} props.activeItem - Currently active item id
  * @param {Function} props.onItemSelect - Callback when item is selected
  * @param {Function} props.onBack - Callback for back button
- * @param {Object} props.theme - Theme colors { primaryColor, backgroundColor, textColor }
+ * @param {Object} props.theme - Theme colors { primaryColor, backgroundColor,
+ *   textColor }, plus the optional looks listed in themeStyle.js
  */
 export default function PlanetNavbar({
   items = [],
@@ -28,6 +34,8 @@ export default function PlanetNavbar({
     borderColor = "rgba(255, 183, 197, 0.2)",
   } = theme;
 
+  const backHovered = hoveredItem === BACK;
+
   return (
     <nav
       style={{
@@ -43,35 +51,35 @@ export default function PlanetNavbar({
         background: backgroundColor,
         backdropFilter: "blur(12px)",
         WebkitBackdropFilter: "blur(12px)",
-        borderBottom: `1px solid ${borderColor}`,
-        fontFamily: "'Segoe UI', system-ui, sans-serif",
+        borderBottom: `${theme.bevel ? 3 : 1}px solid ${borderColor}`,
+        fontFamily: theme.fontFamily ?? DEFAULT_FONT,
       }}
     >
       {/* Back button */}
       <button
         type="button"
         onClick={onBack}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.background = "rgba(255, 255, 255, 0.15)";
-          e.currentTarget.style.borderColor = primaryColor;
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.background = "rgba(255, 255, 255, 0.08)";
-          e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.15)";
-        }}
+        onMouseEnter={() => setHoveredItem(BACK)}
+        onMouseLeave={() => setHoveredItem(null)}
         style={{
           padding: "10px 18px",
-          borderRadius: "10px",
-          background: "rgba(255, 255, 255, 0.08)",
-          border: "1px solid rgba(255, 255, 255, 0.15)",
+          borderRadius: corner(theme, "10px"),
+          background: backHovered
+            ? "rgba(255, 255, 255, 0.15)"
+            : "rgba(255, 255, 255, 0.08)",
+          border: `1px solid ${
+            backHovered ? primaryColor : "rgba(255, 255, 255, 0.15)"
+          }`,
           color: textColor,
           cursor: "pointer",
           fontSize: "14px",
           fontWeight: "500",
+          fontFamily: theme.headingFont,
           transition: "all 0.2s ease",
           display: "flex",
           alignItems: "center",
           gap: "6px",
+          ...bevelButton(theme, { hovered: backHovered }),
         }}
       >
         <span style={{ fontSize: "16px" }}>←</span>
@@ -100,7 +108,7 @@ export default function PlanetNavbar({
               onMouseLeave={() => setHoveredItem(null)}
               style={{
                 padding: "10px 20px",
-                borderRadius: "10px",
+                borderRadius: corner(theme, "10px"),
                 background: isActive
                   ? `linear-gradient(135deg, ${primaryColor}40, ${primaryColor}20)`
                   : isHovered
@@ -113,6 +121,7 @@ export default function PlanetNavbar({
                 cursor: "pointer",
                 fontSize: "14px",
                 fontWeight: isActive ? "600" : "500",
+                fontFamily: theme.headingFont,
                 transition: "all 0.25s ease",
                 transform: isHovered && !isActive ? "translateY(-1px)" : "none",
                 boxShadow: isActive
@@ -120,6 +129,7 @@ export default function PlanetNavbar({
                   : isHovered
                     ? "0 2px 8px rgba(0, 0, 0, 0.2)"
                     : "none",
+                ...bevelButton(theme, { active: isActive, hovered: isHovered }),
               }}
             >
               {item.label}

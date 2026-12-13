@@ -10,6 +10,7 @@ import { openModal, useActivePanel } from "./modalStore";
 import { goBack } from "./navigate";
 
 const DEFAULT_CAMERA = { fov: 50, near: 0.1, far: 1000, position: [0, 0, 30] };
+const DEFAULT_DPR = [1, 2];
 
 /**
  * Shell shared by every planet page: full-screen scene, navbar, content modal.
@@ -20,6 +21,8 @@ const DEFAULT_CAMERA = { fov: 50, near: 0.1, far: 1000, position: [0, 0, 30] };
  * @param {Object} props.theme    - colours for navbar and modal
  * @param {Array}  props.navItems - [{ id, label }]
  * @param {Object} props.camera   - react-three-fiber camera props
+ * @param {Array}  props.dpr      - [lowest, highest] pixel ratio to draw at;
+ *                                  lower the top one for a costly scene
  * @param {boolean} props.canvas  - false when the scene renders its own canvas
  * @param {ReactNode} props.children - the planet's scene
  */
@@ -28,6 +31,7 @@ export default function PlanetPage({
   theme,
   navItems,
   camera = DEFAULT_CAMERA,
+  dpr = DEFAULT_DPR,
   background = "#000",
   canvas = true,
   children,
@@ -50,7 +54,7 @@ export default function PlanetPage({
           style={{ width: "100%", height: "100%", display: "block" }}
           camera={camera}
           gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}
-          dpr={[1, 2]}
+          dpr={dpr}
         >
           {children}
         </Canvas>

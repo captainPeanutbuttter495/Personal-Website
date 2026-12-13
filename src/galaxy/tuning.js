@@ -185,6 +185,25 @@ export const MOON_LABEL_FONT_SIZE = 0.8;
 export const MOON_HIT_SCALE = 1.8; // clickable area, as a multiple of the moon's radius
 
 /* ============================================================
+   🕳️ BLACK HOLE PLANET (EDIT THESE)
+   A planet with look: "black-hole" in the registry is drawn as
+   a small black hole instead of a ball of particles.
+   ============================================================ */
+
+// The dark ball in the middle. Keep it under WARP_END_DISTANCE, or the warp
+// dive ends inside it.
+export const BH_PLANET_CORE_RADIUS = 2.6;
+// The disk. Keep the outer edge short of MOON_ORBIT_MIN, clear of the moons.
+export const BH_PLANET_DISK_INNER = 3.5;
+export const BH_PLANET_DISK_OUTER = 10.5;
+export const BH_PLANET_DISK_THICKNESS = 0.7; // at the rim; thinner near the core
+export const BH_PLANET_DISK_PARTICLES = 2600;
+export const BH_PLANET_HALO_PARTICLES = 220; // the thin ring hugging the core
+export const BH_PLANET_TILT = [0.5, 0, 0.28]; // radians; how the disk leans
+export const BH_PLANET_SPIN = 0.6; // radians per second at the inner edge
+export const BH_PLANET_HOT_COLOR = "#FFF1D6"; // inner disk; the rim is the planet's colour
+
+/* ============================================================
    ☁️ NEBULA BACKDROP (EDIT THESE)
    Soft gas clouds far behind the stars.
    ============================================================ */

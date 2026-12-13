@@ -1,5 +1,15 @@
 // src/shared/PlanetModal.jsx
+import { useState } from "react";
+
 import { closeModal } from "./modalStore";
+import {
+  DEFAULT_FONT,
+  bevelButton,
+  bevelPanel,
+  bevelSlot,
+  corner,
+  flatTitle,
+} from "./themeStyle";
 
 // Which renderer a panel uses. A panel can set `type` itself; otherwise the
 // nav item id decides (the course pages rely on this).
@@ -14,7 +24,8 @@ const TYPE_BY_ID = {
  *
  * @param {Object} props.content - panels keyed by id; each has a title and
  *   optionally a type: "overview" | "cards" | "projects"
- * @param {Object} props.theme - Theme colors
+ * @param {Object} props.theme - Theme colors, plus the optional looks listed
+ *   in themeStyle.js
  * @param {string|null} props.activePanel - id of the panel to show
  */
 export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
@@ -31,7 +42,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
   if (!panelContent) return null;
 
   const panelType = panelContent.type || TYPE_BY_ID[activePanel];
-  const contentTheme = { primaryColor, accentColor };
+  const contentTheme = { ...theme, primaryColor, accentColor };
 
   return (
     <div
@@ -54,7 +65,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
       <div
         style={{
           background: `linear-gradient(135deg, ${backgroundColor} 0%, ${secondaryBackground} 100%)`,
-          borderRadius: "20px",
+          borderRadius: corner(theme, "20px"),
           padding: "40px",
           maxWidth: "700px",
           width: "90%",
@@ -63,7 +74,8 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
           boxShadow: `0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 60px ${primaryColor}20`,
           border: `1px solid ${primaryColor}30`,
           color: "#ffffff",
-          fontFamily: "'Segoe UI', system-ui, sans-serif",
+          fontFamily: theme.fontFamily ?? DEFAULT_FONT,
+          ...bevelPanel(theme),
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -83,10 +95,13 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
               margin: 0,
               fontSize: "28px",
               fontWeight: "600",
-              background: `linear-gradient(90deg, ${primaryColor}, ${accentColor})`,
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
+              fontFamily: theme.headingFont,
+              ...(flatTitle(contentTheme) ?? {
+                background: `linear-gradient(90deg, ${primaryColor}, ${accentColor})`,
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }),
             }}
           >
             {panelContent.title}
@@ -101,7 +116,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
               cursor: "pointer",
               width: "40px",
               height: "40px",
-              borderRadius: "50%",
+              borderRadius: corner(theme, "50%"),
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -139,6 +154,52 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
   );
 }
 
+/**
+ * The link button under a panel's text or on a card.
+ *
+ * @param {boolean} props.lift - rise a little with a glow under the pointer
+ * @param {Object} props.style - spacing and text size for where it is used
+ */
+function LinkButton({ href, theme, lift = false, style, children }) {
+  const [hovered, setHovered] = useState(false);
+  const blocky = bevelButton(theme, { hovered });
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        display: "inline-block",
+        borderRadius: corner(theme, "8px"),
+        background: `linear-gradient(135deg, ${theme.primaryColor}, ${theme.accentColor})`,
+        color: "#1A1820",
+        fontWeight: "600",
+        fontFamily: theme.headingFont,
+        textDecoration: "none",
+        ...(lift && {
+          transition: "transform 0.2s ease, box-shadow 0.2s ease",
+          transform: hovered ? "translateY(-2px)" : "translateY(0)",
+          boxShadow: hovered ? `0 4px 12px ${theme.primaryColor}40` : "none",
+        }),
+        ...style,
+        // A blocky button keeps the theme's colours as its face and takes
+        // only the outline and edges; it does not lift.
+        ...(blocky && {
+          border: blocky.border,
+          boxShadow: blocky.boxShadow,
+          transform: "none",
+          filter: hovered ? "brightness(1.12)" : "none",
+        }),
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
 // Content section components
 function OverviewContent({ data, theme }) {
   const points = data.points || data.objectives;
@@ -159,7 +220,13 @@ function OverviewContent({ data, theme }) {
       )}
       {points && (
         <>
-          <h3 style={{ color: theme.primaryColor, marginBottom: "12px" }}>
+          <h3
+            style={{
+              color: theme.primaryColor,
+              marginBottom: "12px",
+              fontFamily: theme.headingFont,
+            }}
+          >
             {pointsTitle}
           </h3>
           <ul style={{ color: "#d0d8e0", paddingLeft: "20px", margin: 0 }}>
@@ -172,24 +239,13 @@ function OverviewContent({ data, theme }) {
         </>
       )}
       {data.link && (
-        <a
+        <LinkButton
           href={data.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            display: "inline-block",
-            marginTop: "20px",
-            padding: "10px 20px",
-            borderRadius: "8px",
-            background: `linear-gradient(135deg, ${theme.primaryColor}, ${theme.accentColor})`,
-            color: "#1A1820",
-            fontWeight: "600",
-            fontSize: "14px",
-            textDecoration: "none",
-          }}
+          theme={theme}
+          style={{ marginTop: "20px", padding: "10px 20px", fontSize: "14px" }}
         >
           {data.linkLabel || "Learn more"}
-        </a>
+        </LinkButton>
       )}
     </>
   );
@@ -209,8 +265,9 @@ function CardsContent({ data, theme }) {
           style={{
             background: "rgba(255, 255, 255, 0.05)",
             padding: "16px",
-            borderRadius: "12px",
+            borderRadius: corner(theme, "12px"),
             border: `1px solid ${theme.primaryColor}20`,
+            ...bevelSlot(theme),
           }}
         >
           <div
@@ -221,16 +278,23 @@ function CardsContent({ data, theme }) {
               marginBottom: "8px",
             }}
           >
-            <h4 style={{ margin: 0, color: theme.accentColor }}>
+            <h4
+              style={{
+                margin: 0,
+                color: theme.accentColor,
+                fontFamily: theme.headingFont,
+              }}
+            >
               {assignment.title}
             </h4>
             {assignment.status && (
             <span
               style={{
                 padding: "4px 12px",
-                borderRadius: "20px",
+                borderRadius: corner(theme, "20px"),
                 fontSize: "12px",
                 fontWeight: "500",
+                fontFamily: theme.headingFont,
                 background:
                   assignment.status === "completed"
                     ? "rgba(74, 222, 128, 0.2)"
@@ -253,24 +317,13 @@ function CardsContent({ data, theme }) {
             {assignment.description}
           </p>
           {assignment.link && (
-            <a
+            <LinkButton
               href={assignment.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: "inline-block",
-                marginTop: "12px",
-                padding: "8px 16px",
-                borderRadius: "8px",
-                background: `linear-gradient(135deg, ${theme.primaryColor}, ${theme.accentColor})`,
-                color: "#1A1820",
-                fontWeight: "600",
-                fontSize: "13px",
-                textDecoration: "none",
-              }}
+              theme={theme}
+              style={{ marginTop: "12px", padding: "8px 16px", fontSize: "13px" }}
             >
               {assignment.linkLabel || "View Project"}
-            </a>
+            </LinkButton>
           )}
         </div>
       ))}
@@ -287,6 +340,7 @@ function ProjectSection({ heading, body, theme }) {
           color: theme.primaryColor,
           fontSize: "13px",
           fontWeight: "600",
+          fontFamily: theme.headingFont,
           textTransform: "uppercase",
           letterSpacing: "0.5px",
         }}
@@ -321,11 +375,18 @@ function ProjectsContent({ data, theme }) {
           style={{
             background: "rgba(255, 255, 255, 0.05)",
             padding: "20px",
-            borderRadius: "12px",
+            borderRadius: corner(theme, "12px"),
             border: `1px solid ${theme.primaryColor}20`,
+            ...bevelSlot(theme),
           }}
         >
-          <h4 style={{ margin: "0 0 8px 0", color: theme.accentColor }}>
+          <h4
+            style={{
+              margin: "0 0 8px 0",
+              color: theme.accentColor,
+              fontFamily: theme.headingFont,
+            }}
+          >
             {project.title}
           </h4>
           {project.introduction || project.motivation || project.design ? (
@@ -360,8 +421,9 @@ function ProjectsContent({ data, theme }) {
                   style={{
                     background: `${theme.primaryColor}20`,
                     padding: "4px 12px",
-                    borderRadius: "16px",
+                    borderRadius: corner(theme, "16px"),
                     fontSize: "12px",
+                    fontFamily: theme.headingFont,
                     color: theme.primaryColor,
                     border: `1px solid ${theme.primaryColor}30`,
                   }}
@@ -372,32 +434,14 @@ function ProjectsContent({ data, theme }) {
             </div>
           )}
           {project.link && (
-            <a
+            <LinkButton
               href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: "inline-block",
-                padding: "10px 20px",
-                borderRadius: "8px",
-                background: `linear-gradient(135deg, ${theme.primaryColor}, ${theme.accentColor})`,
-                color: "#1A1820",
-                fontWeight: "600",
-                fontSize: "14px",
-                textDecoration: "none",
-                transition: "transform 0.2s ease, box-shadow 0.2s ease",
-              }}
-              onMouseOver={(e) => {
-                e.currentTarget.style.transform = "translateY(-2px)";
-                e.currentTarget.style.boxShadow = `0 4px 12px ${theme.primaryColor}40`;
-              }}
-              onMouseOut={(e) => {
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.boxShadow = "none";
-              }}
+              theme={theme}
+              lift
+              style={{ padding: "10px 20px", fontSize: "14px" }}
             >
               {project.linkLabel || "View Live Demo"}
-            </a>
+            </LinkButton>
           )}
         </div>
       ))}
