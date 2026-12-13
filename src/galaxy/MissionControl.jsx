@@ -14,11 +14,6 @@ const GROUPS = [
   planetsInRing("courses"),
 ];
 
-/** Course names are long, so the navbar shows only the code ("COMP 484"). */
-function navLabel(planet) {
-  return planet.ring === "courses" ? planet.label.split(":")[0] : planet.label;
-}
-
 export default function MissionControl({
   focused,
   mode,
@@ -55,13 +50,12 @@ export default function MissionControl({
                 key={planet.label}
                 type="button"
                 className="mc-row"
-                title={planet.label}
                 aria-current={focused === planet ? "true" : undefined}
                 style={{ "--planet": planet.color }}
                 onClick={() => selectPlanet(planet)}
               >
                 <span className="mc-dot" aria-hidden="true" />
-                {navLabel(planet)}
+                {planet.label}
               </button>
             ))}
           </div>
