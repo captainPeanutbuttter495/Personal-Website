@@ -5,6 +5,9 @@ import {
   DEFAULT_FONT,
   bevelButton,
   corner,
+  dialogBar,
+  dialogButton,
+  dialogCursor,
   dossierButton,
   glowButton,
   inkButton,
@@ -63,6 +66,7 @@ export default function PlanetNavbar({
         borderBottom: `${theme.bevel ? 3 : 1}px solid ${borderColor}`,
         fontFamily: theme.fontFamily ?? DEFAULT_FONT,
         ...prismBar(theme),
+        ...dialogBar(theme),
       }}
     >
       {/* Back button */}
@@ -94,6 +98,7 @@ export default function PlanetNavbar({
           ...inkButton(theme, { hovered: backHovered }),
           ...prismButton(theme, { hovered: backHovered }),
           ...dossierButton(theme, { hovered: backHovered }),
+          ...dialogButton(theme, { hovered: backHovered }),
         }}
       >
         <span style={{ fontSize: "16px" }}>←</span>
@@ -148,8 +153,17 @@ export default function PlanetNavbar({
                 ...inkButton(theme, { active: isActive, hovered: isHovered }),
                 ...prismButton(theme, { active: isActive, hovered: isHovered }),
                 ...dossierButton(theme, { active: isActive, hovered: isHovered }),
+                ...dialogButton(theme, { active: isActive, hovered: isHovered }),
               }}
             >
+              {theme.dialog && (
+                <span
+                  aria-hidden="true"
+                  style={dialogCursor(theme, { active: isActive, hovered: isHovered })}
+                >
+                  {"\u25B6"}
+                </span>
+              )}
               {item.label}
             </button>
           );

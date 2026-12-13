@@ -10,6 +10,12 @@ import {
   bevelSlot,
   bodyColor,
   corner,
+  dialogButton,
+  dialogClose,
+  dialogMore,
+  dialogPanel,
+  dialogSlot,
+  dialogTitle,
   dossierPanel,
   dossierSlot,
   dossierTitle,
@@ -62,6 +68,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
   const contentTheme = { ...theme, primaryColor, accentColor };
   const seal = sealStamp(theme);
   const patch = missionPatch(contentTheme);
+  const more = dialogMore(contentTheme);
 
   return (
     <div
@@ -99,6 +106,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
           ...inkPanel(contentTheme),
           ...prismPanel(contentTheme),
           ...dossierPanel(contentTheme),
+          ...dialogPanel(contentTheme),
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -134,7 +142,8 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
                   glowTitle(contentTheme) ??
                   inkTitle(contentTheme) ??
                   prismTitle(contentTheme) ??
-                  dossierTitle(contentTheme) ?? {
+                  dossierTitle(contentTheme) ??
+                  dialogTitle(contentTheme) ?? {
                     background: `linear-gradient(90deg, ${primaryColor}, ${accentColor})`,
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
@@ -160,6 +169,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
               alignItems: "center",
               justifyContent: "center",
               transition: "background 0.2s ease",
+              ...dialogClose(contentTheme),
             }}
             onClick={(e) => {
               e.stopPropagation();
@@ -189,6 +199,12 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
           )}
           {panelType === "custom" && <panelContent.Body theme={contentTheme} />}
         </div>
+
+        {more && (
+          <div aria-hidden="true" className="dialog-more" style={more}>
+            {"\u25BC"}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -203,6 +219,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
 function LinkButton({ href, theme, lift = false, style, children }) {
   const [hovered, setHovered] = useState(false);
   const blocky = bevelButton(theme, { hovered });
+  const boxed = dialogButton(theme, { active: !hovered, hovered });
 
   return (
     <a
@@ -233,6 +250,9 @@ function LinkButton({ href, theme, lift = false, style, children }) {
           transform: "none",
           filter: hovered ? "brightness(1.12)" : "none",
         }),
+        // A dialog button is a menu item: filled in, and pale under the
+        // pointer.
+        ...boxed,
       }}
     >
       {children}
@@ -312,6 +332,7 @@ function CardsContent({ data, theme }) {
             ...inkSlot(theme),
             ...prismSlot(theme),
             ...dossierSlot(theme),
+            ...dialogSlot(theme),
           }}
         >
           <div
@@ -426,6 +447,7 @@ function ProjectsContent({ data, theme }) {
             ...inkSlot(theme),
             ...prismSlot(theme),
             ...dossierSlot(theme),
+            ...dialogSlot(theme),
           }}
         >
           <h4

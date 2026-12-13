@@ -14,13 +14,15 @@
 //   look  - how the galaxy draws the planet: "black-hole", "matrix" (a ball
 //           of code glyphs), "sakura" (a ball of cherry blossom petals),
 //           "kaleidoscope" (a ball of mirrored, ever-changing colour),
-//           "ocean" (a world of water under drifting cloud), or omit for the
-//           usual ball of particles
+//           "ocean" (a world of water under drifting cloud), "pixel-world"
+//           (a ball of square pixels: a 16-bit map wrapped round it), or
+//           omit for the usual ball of particles
 
 import { SECTIONS as SMART_TEXTILE_SECTIONS } from "./smart-textile/sections";
 import { SECTIONS as COACHING_DASHBOARD_SECTIONS } from "./coaching-dashboard/sections";
 import { SECTIONS as HSI_WEBSITE_SECTIONS } from "./hsi-website/sections";
 import { SECTIONS as CHALLENGE_PLATFORM_SECTIONS } from "./challenge-platform/sections";
+import { SECTIONS as POKESHOP_SECTIONS } from "./pokeshop/sections";
 import { SECTIONS as COMP484_SECTIONS } from "./comp-484/sections";
 import { SECTIONS as COMP584_SECTIONS } from "./comp-584/sections";
 import { SECTIONS as COMP467_SECTIONS } from "./comp-467/sections";
@@ -72,10 +74,13 @@ export const PLANETS = [
     load: () => import("./challenge-platform/page"),
   },
   {
-    label: "Pokemon TCG Shop",
+    route: "PokeShop",
+    label: "PokeShop",
     color: "#F97316",
     ring: "projects",
-    url: "https://chrillspoketcg.click/",
+    look: "pixel-world", // its page is a 16-bit meadow: a ball of square pixels
+    sections: POKESHOP_SECTIONS,
+    load: () => import("./pokeshop/page"),
   },
 
   // Outer ring: coursework

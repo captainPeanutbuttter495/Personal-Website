@@ -287,6 +287,34 @@ export const OCEAN_PLANET_AIR_COLOR = "#7DD3FC";
 export const OCEAN_PLANET_AIR_BRIGHTNESS = 0.4; // against 1 for the ball
 
 /* ============================================================
+   👾 PIXEL PLANET (EDIT THESE)
+   A planet with look: "pixel-world" in the registry is drawn
+   as a ball of square pixels, like the map of a 16-bit game
+   wrapped round a globe, with tiny pixel birds circling it.
+   ============================================================ */
+
+export const PIXEL_PLANET_ROWS = 30; // pixels from pole to pole: fewer makes them chunkier
+export const PIXEL_PLANET_SEED = 12; // change it for a different map
+export const PIXEL_PLANET_SEA = 0.5; // share of the world under water, roughly
+export const PIXEL_PLANET_COLORS = {
+  deep: "#1E46B8",
+  shallow: "#3F86E8",
+  sand: "#EAD78C",
+  grass: "#5FC25C",
+  forest: "#2C8A4C",
+  rock: "#9A8F84",
+  snow: "#F4F8FF",
+};
+export const PIXEL_PLANET_TURN_SPEED = 0.1; // radians per second
+
+export const PIXEL_PLANET_BIRDS = 5; // drawn in the planet's own colour
+// How far out they circle, as a multiple of the planet's radius. Keep the
+// planet's radius times this short of MOON_ORBIT_MIN, clear of the moons.
+export const PIXEL_PLANET_BIRD_ORBIT = 1.3;
+export const PIXEL_PLANET_BIRD_SIZE = 1.7; // world units across
+export const PIXEL_PLANET_BIRD_SPEED = 0.45; // radians per second
+
+/* ============================================================
    🛰️ SATELLITE (EDIT THESE)
    A small satellite in orbit round the centre planet.
    ============================================================ */

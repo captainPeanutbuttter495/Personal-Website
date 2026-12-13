@@ -31,10 +31,15 @@
 //   titleFont   - font for the panel title alone, when it is not headingFont
 //   patch       - { text }: a round stitched mission patch at the head of each
 //                 panel
+//   dialog      - true for the text box of a 16-bit game: pale panels and
+//                 buttons with a dark outline and a coloured line just
+//                 inside it, dark text, a small arrow beside the button the
+//                 pointer is on, and a blinking arrow at the foot of a panel
 //   bodyColor   - colour of the long text in the panels
 //   backdropColor - what is laid over the scene behind an open panel
 
 import { prefersReducedMotion } from "./warp";
+import "./dialog.css";
 import "./prism.css";
 
 export const DEFAULT_FONT = "'Segoe UI', system-ui, sans-serif";
@@ -463,6 +468,132 @@ export function missionPatch(theme) {
     outline: "1px dashed rgba(243, 248, 255, 0.6)",
     outlineOffset: "-6px",
     boxShadow: "0 2px 8px rgba(0, 0, 0, 0.5)",
+    userSelect: "none",
+  };
+}
+
+/* The dialog look. Its panels are pale, so the theme's textColor is a dark
+   ink and its primaryColor has to read on a pale ground. */
+
+const DEFAULT_DIALOG_PAPER = "#F6F3E4";
+const DEFAULT_DIALOG_INK = "#22263A";
+
+/** The pale ground and the dark ink of a dialog theme. */
+function dialogColors(theme) {
+  return {
+    paper: theme.backgroundColor ?? DEFAULT_DIALOG_PAPER,
+    shade: theme.secondaryBackground ?? theme.backgroundColor ?? DEFAULT_DIALOG_PAPER,
+    ink: theme.textColor ?? DEFAULT_DIALOG_INK,
+  };
+}
+
+/**
+ * A menu item: a pale box with a dark outline and a coloured line inside
+ * it, filled in with the primary colour when it is the open one. It changes
+ * at once, with no easing. Null when the theme does not use the dialog look,
+ * so the caller keeps its own style.
+ */
+export function dialogButton(theme, { active = false, hovered = false } = {}) {
+  if (!theme.dialog) return null;
+  const { primaryColor } = theme;
+  const { paper, shade, ink } = dialogColors(theme);
+
+  return {
+    background: active ? primaryColor : hovered ? shade : paper,
+    border: `2px solid ${ink}`,
+    color: active ? paper : ink,
+    boxShadow: `inset 0 0 0 2px ${active ? paper : primaryColor}`,
+    textShadow: "none",
+    transform: "none",
+    transition: "none",
+  };
+}
+
+/**
+ * The arrow beside a menu item, shown while the pointer is on it or it is
+ * the open one. It keeps its place when hidden, so the button does not
+ * change size. Null without the dialog look.
+ */
+export function dialogCursor(theme, { active = false, hovered = false } = {}) {
+  if (!theme.dialog) return null;
+  const { paper } = dialogColors(theme);
+  return {
+    marginRight: "7px",
+    fontSize: "9px",
+    color: active ? paper : (theme.accentColor ?? theme.primaryColor),
+    visibility: active || hovered ? "visible" : "hidden",
+  };
+}
+
+/** The bar the menu sits on: dark, so the pale buttons stand off it. Null without dialog. */
+export function dialogBar(theme) {
+  if (!theme.dialog) return null;
+  const { ink } = dialogColors(theme);
+  return {
+    background: "rgba(8, 10, 28, 0.55)",
+    borderBottom: `3px solid ${ink}`,
+  };
+}
+
+/**
+ * A whole panel as a text box: pale, with a dark outline, a gap, and a
+ * coloured line inside. Null without the dialog look.
+ */
+export function dialogPanel(theme) {
+  if (!theme.dialog) return null;
+  const { primaryColor } = theme;
+  const { paper, ink } = dialogColors(theme);
+  return {
+    background: paper,
+    border: `3px solid ${ink}`,
+    boxShadow: `inset 0 0 0 3px ${paper}, inset 0 0 0 6px ${primaryColor}, 0 25px 50px -12px rgba(0, 0, 0, 0.6)`,
+    color: ink,
+    colorScheme: "light", // a light scrollbar, when the panel has one
+  };
+}
+
+/** A card with a thin dark outline. Null without the dialog look. */
+export function dialogSlot(theme) {
+  if (!theme.dialog) return null;
+  const { ink } = dialogColors(theme);
+  return {
+    background: "rgba(34, 38, 58, 0.05)",
+    border: `2px solid ${ink}40`,
+  };
+}
+
+/** A panel title in plain dark ink. Null without the dialog look. */
+export function dialogTitle(theme) {
+  if (!theme.dialog) return null;
+  return {
+    color: dialogColors(theme).ink,
+    letterSpacing: "0.02em",
+  };
+}
+
+/** The panel's close button, in ink on the pale ground. Null without dialog. */
+export function dialogClose(theme) {
+  if (!theme.dialog) return null;
+  const { ink } = dialogColors(theme);
+  return {
+    background: "transparent",
+    border: `2px solid ${ink}`,
+    color: ink,
+  };
+}
+
+/**
+ * The arrow at the foot of a panel, which blinks as a text box's does (the
+ * blinking is the dialog-more class in dialog.css). Null without dialog.
+ */
+export function dialogMore(theme) {
+  if (!theme.dialog) return null;
+  return {
+    marginTop: "18px",
+    textAlign: "right",
+    fontSize: "14px",
+    lineHeight: 1,
+    color: theme.accentColor ?? theme.primaryColor,
     userSelect: "none",
   };
 }

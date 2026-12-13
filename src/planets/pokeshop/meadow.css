@@ -1,0 +1,50 @@
+/* src/planets/pokeshop/meadow.css */
+/* The pixel font for this page's headings and buttons. Imported by page.jsx,
+   so only PokeShop fetches it. The font is named in POKESHOP_THEME. */
+@import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap");
+
+/* The line of hints along the foot of the page: what can be clicked. It
+   shows for a while as the page opens and then fades. */
+.meadow-hints {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 22px;
+  padding: 0 16px;
+  font-family: "Silkscreen", "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #fff3c4;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+  user-select: none;
+  animation: meadow-hints-fade 18s linear forwards;
+}
+
+.meadow-hints span::before {
+  content: "\25B6"; /* a small arrow, as beside a menu item */
+  margin-right: 7px;
+  font-size: 9px;
+  color: #ffb84a;
+}
+
+@keyframes meadow-hints-fade {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meadow-hints {
+    display: none; /* nothing answers a click when motion is kept down */
+  }
+}

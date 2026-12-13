@@ -5,6 +5,7 @@ import KaleidoscopePlanetBody from "./KaleidoscopePlanetBody";
 import OceanPlanetBody from "./OceanPlanetBody";
 import ParticleBall from "./ParticleBall";
 import PetalPlanetBody from "./PetalPlanetBody";
+import PixelPlanetBody from "./PixelPlanetBody";
 
 /**
  * A planet's body: a ball of particles, unless its registry entry asks for
@@ -33,6 +34,9 @@ export default function PlanetBody({ planet, radius, particleCount, handlers }) 
   }
   if (look === "ocean") {
     return <OceanPlanetBody color={color} radius={radius} handlers={handlers} />;
+  }
+  if (look === "pixel-world") {
+    return <PixelPlanetBody color={color} radius={radius} handlers={handlers} />;
   }
   return (
     <ParticleBall

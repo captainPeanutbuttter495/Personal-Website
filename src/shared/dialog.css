@@ -1,0 +1,19 @@
+/* src/shared/dialog.css */
+/* The blinking of the arrow at the foot of a panel in the dialog look (see
+   themeStyle.js, which imports this). It is either there or not, with no
+   fading, as in a 16-bit game's text box. */
+@keyframes dialog-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.dialog-more {
+  animation: dialog-blink 1s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-more {
+    animation: none;
+  }
+}
