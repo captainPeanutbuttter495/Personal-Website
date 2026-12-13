@@ -101,6 +101,22 @@ export const PULSAR_COLOR = "#7DD3FC";
 export const PULSAR_CORE_COLOR = "#E0F2FE";
 
 /* ============================================================
+   ☁️ NEBULA BACKDROP (EDIT THESE)
+   Soft gas clouds far behind the stars.
+   ============================================================ */
+
+export const NEBULA_RADIUS = 1500; // only needs to be inside the camera's far plane
+export const NEBULA_BRIGHTNESS = 0.22;
+export const NEBULA_COVERAGE = 0.5; // higher = fewer, smaller clouds
+export const NEBULA_SCALE = 1.6; // higher = smaller cloud features
+export const NEBULA_OCTAVES = 4; // detail; lower is cheaper
+export const NEBULA_DRIFT_SPEED = 0.004; // radians per second
+
+export const NEBULA_COLOR_A = "#A78BFA"; // violet, matches the galaxy arms
+export const NEBULA_COLOR_B = "#22D3EE"; // cyan, matches the galaxy dust
+export const NEBULA_COLOR_C = "#DB2777"; // magenta accent
+
+/* ============================================================
    🚀 WARP JUMP (EDIT THESE)
    Plays when a planet page is opened, and in reverse on the
    way back to the galaxy.

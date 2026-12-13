@@ -3,6 +3,7 @@ import { OrbitControls } from "@react-three/drei";
 import { useRef } from "react";
 
 import Starfield from "../shared/Starfield";
+import Nebula from "./Nebula";
 import SpiralGalaxy from "./SpiralGalaxy";
 import PlanetSphere from "./PlanetSphere";
 import SphereRing from "./SphereRing";
@@ -49,6 +50,7 @@ export default function Galaxy({
     <>
       <ambientLight intensity={0.08} />
 
+      <Nebula />
       <Starfield count={STAR_COUNT} />
       <ShootingStars />
       <SpiralGalaxy />
