@@ -11,8 +11,8 @@
 //   url   - external site opened in a new tab instead of a page
 //   sections - the page's sections, [{ id, label }]; each one is a moon of the
 //              planet in the galaxy (omit for a planet with no moons)
-//   look  - how the galaxy draws the planet: "black-hole", or omit for the
-//           usual ball of particles
+//   look  - how the galaxy draws the planet: "black-hole", "matrix" (a ball
+//           of code glyphs), or omit for the usual ball of particles
 
 import { SECTIONS as SMART_TEXTILE_SECTIONS } from "./smart-textile/sections";
 import { SECTIONS as COACHING_DASHBOARD_SECTIONS } from "./coaching-dashboard/sections";
@@ -92,8 +92,9 @@ export const PLANETS = [
   {
     route: "COMP467",
     label: "COMP 467: Multimedia System Design",
-    color: "#F472B6",
+    color: "#00FF41",
     ring: "courses",
+    look: "matrix", // its page is the Matrix: a ball of falling code
     sections: COMP467_SECTIONS,
     load: () => import("./comp-467/page"),
   },

@@ -1,0 +1,12 @@
+/* src/planets/comp-467/matrix.css */
+/* The terminal font for this page's headings and buttons. Imported by
+   page.jsx, so only COMP 467 fetches it. The font is named in COMP467_THEME,
+   and the same file draws the text inside the scene. Its licence is in
+   ShareTechMono-OFL.txt. */
+@font-face {
+  font-family: "Share Tech Mono";
+  src: url("./ShareTechMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

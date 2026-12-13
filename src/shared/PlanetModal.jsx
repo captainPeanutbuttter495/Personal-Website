@@ -4,11 +4,16 @@ import { useState } from "react";
 import { closeModal } from "./modalStore";
 import {
   DEFAULT_FONT,
+  backdropColor,
   bevelButton,
   bevelPanel,
   bevelSlot,
+  bodyColor,
   corner,
   flatTitle,
+  glowPanel,
+  glowSlot,
+  glowTitle,
 } from "./themeStyle";
 
 // Which renderer a panel uses. A panel can set `type` itself; otherwise the
@@ -55,7 +60,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "rgba(26, 24, 32, 0.9)",
+        backgroundColor: backdropColor(theme),
         backdropFilter: "blur(8px)",
         WebkitBackdropFilter: "blur(8px)",
         zIndex: 99999,
@@ -76,6 +81,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
           color: "#ffffff",
           fontFamily: theme.fontFamily ?? DEFAULT_FONT,
           ...bevelPanel(theme),
+          ...glowPanel(theme),
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -96,12 +102,13 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
               fontSize: "28px",
               fontWeight: "600",
               fontFamily: theme.headingFont,
-              ...(flatTitle(contentTheme) ?? {
-                background: `linear-gradient(90deg, ${primaryColor}, ${accentColor})`,
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }),
+              ...(flatTitle(contentTheme) ??
+                glowTitle(contentTheme) ?? {
+                  background: `linear-gradient(90deg, ${primaryColor}, ${accentColor})`,
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }),
             }}
           >
             {panelContent.title}
@@ -210,7 +217,7 @@ function OverviewContent({ data, theme }) {
       {data.overview && (
         <p
           style={{
-            color: "#d0d8e0",
+            color: bodyColor(theme),
             marginBottom: "20px",
             whiteSpace: "pre-line",
           }}
@@ -229,7 +236,7 @@ function OverviewContent({ data, theme }) {
           >
             {pointsTitle}
           </h3>
-          <ul style={{ color: "#d0d8e0", paddingLeft: "20px", margin: 0 }}>
+          <ul style={{ color: bodyColor(theme), paddingLeft: "20px", margin: 0 }}>
             {points.map((obj, idx) => (
               <li key={idx} style={{ marginBottom: "8px" }}>
                 {obj}
@@ -268,6 +275,7 @@ function CardsContent({ data, theme }) {
             borderRadius: corner(theme, "12px"),
             border: `1px solid ${theme.primaryColor}20`,
             ...bevelSlot(theme),
+            ...glowSlot(theme),
           }}
         >
           <div
@@ -313,7 +321,7 @@ function CardsContent({ data, theme }) {
             </span>
             )}
           </div>
-          <p style={{ color: "#d0d8e0", margin: 0, fontSize: "14px", whiteSpace: "pre-line" }}>
+          <p style={{ color: bodyColor(theme), margin: 0, fontSize: "14px", whiteSpace: "pre-line" }}>
             {assignment.description}
           </p>
           {assignment.link && (
@@ -349,7 +357,7 @@ function ProjectSection({ heading, body, theme }) {
       </h5>
       <p
         style={{
-          color: "#d0d8e0",
+          color: bodyColor(theme),
           margin: 0,
           fontSize: "14px",
           whiteSpace: "pre-line",
@@ -378,6 +386,7 @@ function ProjectsContent({ data, theme }) {
             borderRadius: corner(theme, "12px"),
             border: `1px solid ${theme.primaryColor}20`,
             ...bevelSlot(theme),
+            ...glowSlot(theme),
           }}
         >
           <h4
@@ -404,7 +413,7 @@ function ProjectsContent({ data, theme }) {
           ) : (
             <p
               style={{
-                color: "#d0d8e0",
+                color: bodyColor(theme),
                 marginBottom: "12px",
                 fontSize: "14px",
                 whiteSpace: "pre-line",

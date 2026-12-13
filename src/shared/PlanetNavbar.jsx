@@ -1,7 +1,7 @@
 // src/shared/PlanetNavbar.jsx
 import { useState } from "react";
 
-import { DEFAULT_FONT, bevelButton, corner } from "./themeStyle";
+import { DEFAULT_FONT, bevelButton, corner, glowButton } from "./themeStyle";
 
 // Stands for the back button in the hover state, next to the nav item ids.
 const BACK = Symbol("back");
@@ -80,6 +80,7 @@ export default function PlanetNavbar({
           alignItems: "center",
           gap: "6px",
           ...bevelButton(theme, { hovered: backHovered }),
+          ...glowButton(theme, { hovered: backHovered }),
         }}
       >
         <span style={{ fontSize: "16px" }}>←</span>
@@ -130,6 +131,7 @@ export default function PlanetNavbar({
                     ? "0 2px 8px rgba(0, 0, 0, 0.2)"
                     : "none",
                 ...bevelButton(theme, { active: isActive, hovered: isHovered }),
+                ...glowButton(theme, { active: isActive, hovered: isHovered }),
               }}
             >
               {item.label}

@@ -1,9 +1,21 @@
 // src/planets/comp-467/page.jsx
 import PlanetPage from "../../shared/PlanetPage";
-import FaceSphere from "./FaceSphere";
-import MonjoriBackground from "./MonjoriBackground";
+import MatrixScene from "./MatrixScene";
 import { COMP467_CONTENT, COMP467_THEME } from "./content";
 import { SECTIONS } from "./sections";
+import { CAMERA_FOV, CAMERA_POSITION } from "./tuning";
+import "./matrix.css";
+
+const CAMERA = {
+  fov: CAMERA_FOV,
+  near: 0.1,
+  far: 1000,
+  position: CAMERA_POSITION,
+};
+
+// The rain is drawn over itself many times, so this page draws fewer pixels
+// on sharp screens than most do.
+const PIXEL_RATIO = [1, 1.5];
 
 export default function COMP467Page() {
   return (
@@ -11,18 +23,10 @@ export default function COMP467Page() {
       content={COMP467_CONTENT}
       theme={COMP467_THEME}
       navItems={SECTIONS}
-      background="#0a0a0f"
+      camera={CAMERA}
+      dpr={PIXEL_RATIO}
     >
-      <MonjoriBackground />
-      <ambientLight intensity={0.5} />
-      <pointLight color="#ffffff" intensity={1.2} position={[5, 3, 8]} />
-      <pointLight color="#F472B6" intensity={0.4} position={[-5, 0, 5]} />
-      <FaceSphere
-        position={[0, 0, 0]}
-        radius={8}
-        rotationSpeed={1.75}
-        scale={[1, 1, 1]}
-      />
+      <MatrixScene />
     </PlanetPage>
   );
 }

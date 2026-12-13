@@ -204,6 +204,24 @@ export const BH_PLANET_SPIN = 0.6; // radians per second at the inner edge
 export const BH_PLANET_HOT_COLOR = "#FFF1D6"; // inner disk; the rim is the planet's colour
 
 /* ============================================================
+   🟩 CODE PLANET (EDIT THESE)
+   A planet with look: "matrix" in the registry is drawn as a
+   ball of code glyphs, with drops of light running down it.
+   ============================================================ */
+
+// The glyphs sit on a grid over the ball: this many round its middle, and
+// this many from top to bottom.
+export const CODE_PLANET_COLUMNS = 52;
+export const CODE_PLANET_ROWS = 30;
+export const CODE_PLANET_GLYPH_SIZE = 3.6; // against 2.6 to 4.6 for an ordinary planet's particles
+export const CODE_PLANET_FALL_SPEED = 7; // glyphs per second
+export const CODE_PLANET_DROP_GAP = 18; // glyphs from one drop to the next down a column
+export const CODE_PLANET_TAIL = 11; // glyphs a drop's tail is long
+export const CODE_PLANET_BASE_GLOW = 0.35; // how bright a glyph is with no drop on it
+export const CODE_PLANET_HEAD_COLOR = "#E6FFEA"; // the leading glyph of a drop; the rest is the planet's colour
+export const CODE_PLANET_TURN_SPEED = 0.09; // radians per second
+
+/* ============================================================
    ☁️ NEBULA BACKDROP (EDIT THESE)
    Soft gas clouds far behind the stars.
    ============================================================ */

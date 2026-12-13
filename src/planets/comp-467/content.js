@@ -122,12 +122,21 @@ export const COMP467_CONTENT = {
   },
 };
 
-// Theme configuration - Pink theme matching sphere color
+// Theme configuration: a green-on-black terminal, matching the scene.
 export const COMP467_THEME = {
-  primaryColor: "#F472B6",
-  backgroundColor: "rgba(45, 43, 58, 0.7)",
-  textColor: "#ffffff",
-  borderColor: "rgba(244, 114, 182, 0.2)",
-  accentColor: "#F9A8D4",
-  secondaryBackground: "#1A1820",
+  primaryColor: "#00FF41",
+  backgroundColor: "rgba(0, 12, 4, 0.84)",
+  textColor: "#B6FFC9",
+  borderColor: "rgba(0, 255, 65, 0.45)",
+  accentColor: "#9DFFB0",
+  secondaryBackground: "#000503",
+
+  // The terminal font is loaded by matrix.css. Body text keeps the usual
+  // font: the write-ups are long, and long text in a narrow monospace font
+  // is tiring.
+  headingFont: "'Share Tech Mono', Consolas, 'Courier New', monospace",
+  radius: 0,
+  glow: true,
+  bodyColor: "#BFE9C9",
+  backdropColor: "rgba(0, 8, 2, 0.88)",
 };
