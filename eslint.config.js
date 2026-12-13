@@ -24,6 +24,12 @@ export default defineConfig([
     },
     rules: {
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // These two rules exist for the React Compiler, which this project does
+      // not use. They flag ordinary three.js code: Math.random() inside
+      // useMemo when building particle buffers, and updating uniforms or the
+      // renderer inside useFrame.
+      'react-hooks/purity': 'off',
+      'react-hooks/immutability': 'off',
     },
   },
 ])

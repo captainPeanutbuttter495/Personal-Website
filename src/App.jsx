@@ -1,44 +1,60 @@
 // src/App.jsx
 import { useEffect, useState } from "react";
-import { Canvas } from "@react-three/fiber";
-import { EffectComposer, Bloom } from "@react-three/postprocessing";
-import * as THREE from "three";
 
-import Scene from "./scene/Scene";
-import COMP484 from "./Pages/COMP484";
-import COMP584 from "./Pages/COMP584";
-import COMP467 from "./Pages/COMP467";
-import COMP582 from "./Pages/COMP582";
-import COMP587 from "./Pages/COMP587";
-import SeniorDesign from "./Pages/SeniorDesign";
-import AboutMe from "./Pages/AboutMe";
+import { PLANETS } from "./planets";
+import { usePageTracking } from "./shared/usePageTracking";
 
-import {
-  BLOOM_INTENSITY,
-  BLOOM_THRESHOLD,
-  BLOOM_SMOOTHING,
-} from "./config/tuning";
-import { usePageTracking } from "./hooks/usePageTracking";
+// route -> () => import(page). "" is the galaxy landing page.
+const PAGE_LOADERS = {
+  "": () => import("./galaxy/GalaxyPage"),
+  ...Object.fromEntries(
+    PLANETS.filter((planet) => planet.route && planet.load).map((planet) => [
+      planet.route,
+      planet.load,
+    ]),
+  ),
+};
+
+// Loaded page components, so going back to a page is instant.
+const loadedPages = {};
 
 /**
  * GitHub Pages / base-path safe route extraction:
- * We ONLY care about the last segment (e.g. AboutMe, COMP484).
- * Everything else becomes "home" (galaxy landing page).
+ * only the last URL segment matters (e.g. AboutMe, COMP484).
+ * Anything that is not a known planet route is the galaxy landing page.
  */
 function getRouteKey() {
-  const pathname = window.location.pathname || "/";
-  const parts = pathname.split("/").filter(Boolean); // removes empty segments
+  const parts = (window.location.pathname || "/").split("/").filter(Boolean);
   const last = parts.length ? parts[parts.length - 1] : "";
+  return last && Object.hasOwn(PAGE_LOADERS, last) ? last : "";
+}
 
-  // Only treat known pages as routes; otherwise home
-  if (last === "AboutMe") return "AboutMe";
-  if (last === "COMP484") return "COMP484";
-  if (last === "COMP584") return "COMP584";
-  if (last === "COMP467") return "COMP467";
-  if (last === "COMP582") return "COMP582";
-  if (last === "COMP587") return "COMP587";
-  if (last === "SeniorDesign") return "SeniorDesign";
-  return ""; // home / landing
+/**
+ * Each page is its own chunk, loaded the first time it is opened.
+ *
+ * This deliberately does not use React.lazy + <Suspense>: a react-three-fiber
+ * <Canvas> suspends its parent while its scene loads (fonts, textures), and a
+ * Suspense boundary above it would swap in the fallback, tear the canvas down
+ * and lose the WebGL context.
+ */
+function usePage(routeKey) {
+  const [, setLoadCount] = useState(0);
+
+  useEffect(() => {
+    if (loadedPages[routeKey]) return;
+    let cancelled = false;
+
+    PAGE_LOADERS[routeKey]().then((module) => {
+      loadedPages[routeKey] = module.default;
+      if (!cancelled) setLoadCount((n) => n + 1);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [routeKey]);
+
+  return loadedPages[routeKey] || null;
 }
 
 export default function App() {
@@ -57,41 +73,11 @@ export default function App() {
     };
   }, []);
 
-  // Pages
-  if (routeKey === "COMP484") return <COMP484 />;
-  if (routeKey === "COMP584") return <COMP584 />;
-  if (routeKey === "COMP467") return <COMP467 />;
-  if (routeKey === "COMP582") return <COMP582 />;
-  if (routeKey === "COMP587") return <COMP587 />;
-  if (routeKey === "SeniorDesign") return <SeniorDesign />;
-  if (routeKey === "AboutMe") return <AboutMe />;
+  const Page = usePage(routeKey);
 
-  // Home (your original galaxy landing page)
-  return (
-    <div
-      style={{
-        width: "100vw",
-        height: "100vh",
-        backgroundColor: "black",
-        overflow: "hidden",
-      }}
-    >
-      <Canvas
-        style={{ width: "100%", height: "100%", display: "block" }}
-        camera={{ position: [0, 0, 72], fov: 60, near: 0.1, far: 3000 }}
-        gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}
-      >
-        <Scene />
-
-        <EffectComposer>
-          <Bloom
-            intensity={BLOOM_INTENSITY}
-            luminanceThreshold={BLOOM_THRESHOLD}
-            luminanceSmoothing={BLOOM_SMOOTHING}
-            mipmapBlur
-          />
-        </EffectComposer>
-      </Canvas>
-    </div>
-  );
+  // index.css paints the body black, so there is nothing to show while loading.
+  // Page is not created during render: it is a module's default export,
+  // loaded once per route and cached in loadedPages.
+  // eslint-disable-next-line react-hooks/static-components
+  return Page ? <Page key={routeKey} /> : null;
 }

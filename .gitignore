@@ -27,11 +27,5 @@ Thumbs.db
 .eslintcache
 *.log
 
-# resume
-Garcia_Matthew_Resume.pdf
-
-.gitignore
-
-#claude
-.claude
-settings.local.json
+# claude (local settings)
+.claude/

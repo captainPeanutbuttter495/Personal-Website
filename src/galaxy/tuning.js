@@ -1,0 +1,79 @@
+// src/galaxy/tuning.js
+import * as THREE from "three";
+
+/* ============================================================
+   🔧 GLOBAL TUNING CONTROLS (EDIT THESE)
+   ============================================================ */
+
+// Inner ring: research and work projects. Outer ring: coursework.
+export const PROJECTS_RING_RADIUS = 120;
+export const COURSES_RING_RADIUS = 200;
+// Turns the outer ring so its planets sit between the inner ones.
+export const COURSES_RING_ANGLE_OFFSET = Math.PI / 5;
+
+export const SPHERE_RADIUS = 9.2;
+export const SPHERE_PARTICLES = 2600;
+export const LABEL_HEIGHT = 12.0;
+
+export const CENTER_RADIUS = 10.0;
+export const CENTER_PARTICLES = 3400;
+export const CENTER_LABEL_HEIGHT = 14.0;
+
+export const STAR_COUNT = 6000;
+
+/* ============================================================
+   🏷️ LABEL / TEXT BILLBOARD TUNING (EDIT THESE)
+   ============================================================ */
+
+export const LABEL_FONT_SIZE = 1.25;
+export const CENTER_LABEL_FONT_SIZE = 0.95;
+
+export const LABEL_MAX_WIDTH = 28;
+
+export const LABEL_OUTLINE_WIDTH = 0.02;
+export const LABEL_OUTLINE_OPACITY = 0.75;
+
+export const BILLBOARD_LOCK_X = false;
+export const BILLBOARD_LOCK_Y = false;
+export const BILLBOARD_LOCK_Z = false;
+
+/* ============================================================
+   🌑 DIMMING / BRIGHTNESS CONTROLS (EDIT THESE)
+   ============================================================ */
+
+export const BLOOM_INTENSITY = 0.4;
+export const BLOOM_THRESHOLD = 0.75;
+export const BLOOM_SMOOTHING = 0.1;
+
+export const PARTICLE_BRIGHTNESS = 0.8;
+
+/* ============================================================
+   🎥 CAMERA FOCUS CONTROLS (EDIT THESE)
+   ============================================================ */
+
+export const FOCUS_DISTANCE = 55;
+export const FOCUS_LERP_SPEED = 0.08;
+export const TARGET_LERP_SPEED = 0.12;
+export const RETURN_LERP_SPEED = 0.08;
+
+export const DISABLE_AUTOROTATE_ON_FOCUS = true;
+
+export const DEFAULT_CAMERA_POS = new THREE.Vector3(0, 0, 72);
+export const DEFAULT_TARGET = new THREE.Vector3(0, 0, 0);
+
+/* ============================================================
+   🌌 SPIRAL GALAXY (EDIT THESE)
+   ============================================================ */
+
+export const GALAXY_Y = -90;
+export const GALAXY_RADIUS = 220;
+export const GALAXY_COUNT = 14000;
+export const GALAXY_ARMS = 4;
+export const GALAXY_SPIN = 2.4;
+export const GALAXY_RANDOMNESS = 0.42;
+export const GALAXY_THICKNESS = 10;
+export const GALAXY_BRIGHTNESS = 0.55;
+
+export const GALAXY_CORE_COLOR = "#FFFFFF";
+export const GALAXY_ARM_COLOR = "#A78BFA";
+export const GALAXY_DUST_COLOR = "#22D3EE";
