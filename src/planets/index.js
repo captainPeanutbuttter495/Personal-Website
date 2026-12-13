@@ -12,7 +12,8 @@
 //   sections - the page's sections, [{ id, label }]; each one is a moon of the
 //              planet in the galaxy (omit for a planet with no moons)
 //   look  - how the galaxy draws the planet: "black-hole", "matrix" (a ball
-//           of code glyphs), or omit for the usual ball of particles
+//           of code glyphs), "sakura" (a ball of cherry blossom petals), or
+//           omit for the usual ball of particles
 
 import { SECTIONS as SMART_TEXTILE_SECTIONS } from "./smart-textile/sections";
 import { SECTIONS as COACHING_DASHBOARD_SECTIONS } from "./coaching-dashboard/sections";
@@ -37,6 +38,7 @@ export const PLANETS = [
     label: "Smart-Textile App",
     color: "#FFB7C5",
     ring: "projects",
+    look: "sakura", // its page is a sakura garden: a ball of petals
     sections: SMART_TEXTILE_SECTIONS,
     load: () => import("./smart-textile/page"),
   },

@@ -1,0 +1,7 @@
+/* src/planets/smart-textile/sakura.css */
+/* The Japanese serif for this page's headings and buttons, and for the seal
+   on its panels. Imported by page.jsx, so only the Smart-Textile page fetches
+   it. The font is named in SMART_TEXTILE_THEME. It is fetched from Google
+   rather than kept here because the whole font, kanji and all, is several
+   megabytes: Google sends only the pieces the page uses. */
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap");

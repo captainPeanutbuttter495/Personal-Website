@@ -222,6 +222,24 @@ export const CODE_PLANET_HEAD_COLOR = "#E6FFEA"; // the leading glyph of a drop;
 export const CODE_PLANET_TURN_SPEED = 0.09; // radians per second
 
 /* ============================================================
+   🌸 PETAL PLANET (EDIT THESE)
+   A planet with look: "sakura" in the registry is drawn as a
+   ball of cherry blossom petals, shedding a few as it turns.
+   ============================================================ */
+
+export const PETAL_PLANET_PETALS = 1000; // on the ball
+export const PETAL_PLANET_PETAL_SIZE = 4.4; // against 2.6 to 4.6 for an ordinary planet's particles
+export const PETAL_PLANET_PALE_COLOR = "#FFF1F5"; // some petals are nearer this than the planet's colour
+export const PETAL_PLANET_TURN_SPEED = 0.09; // radians per second
+
+export const PETAL_PLANET_DRIFTERS = 46; // petals adrift at once
+// How far a petal drifts before it has faded, as a share of the planet's
+// radius. Keep the planet's radius times (1 + this) short of MOON_ORBIT_MIN,
+// clear of the moons.
+export const PETAL_PLANET_DRIFT_REACH = 0.45;
+export const PETAL_PLANET_DRIFT_TIME = 9; // seconds one takes, give or take
+
+/* ============================================================
    ☁️ NEBULA BACKDROP (EDIT THESE)
    Soft gas clouds far behind the stars.
    ============================================================ */

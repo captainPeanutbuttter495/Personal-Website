@@ -6,7 +6,7 @@
 // Blocks sit on whole-number coordinates, one unit each, with the ground at
 // the centre of the island at y = 0. Everything comes from ISLAND_SEED, so
 // the island is the same on every visit.
-import { seededRandom } from "./blockTextures";
+import { seededRandom } from "../../shared/seededRandom";
 import {
   CHORUS_PLANTS,
   ISLAND_BUMPS,

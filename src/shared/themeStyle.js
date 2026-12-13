@@ -15,6 +15,11 @@
 //   glow        - true for a terminal look: thin outlines in the primary
 //                 colour with a soft glow round them, and a glowing
 //                 plain-colour panel title
+//   ink         - true for ink on washi paper: thin ruled lines in the
+//                 primary colour, a line under each button instead of a box
+//                 round it, and a plain panel title
+//   seal        - { text, color }: a small seal stamped at the head of each
+//                 panel, the way a print is signed
 //   bodyColor   - colour of the long text in the panels
 //   backdropColor - what is laid over the scene behind an open panel
 
@@ -157,5 +162,92 @@ export function glowTitle(theme) {
   return {
     color: theme.primaryColor,
     textShadow: `0 0 10px ${theme.primaryColor}B3`,
+  };
+}
+
+/* The ink look. Like the glow look, it needs a six-digit hex primaryColor. */
+
+/**
+ * A button with no box round it: a brushed line underneath, which darkens
+ * under the pointer and fills in when pressed. Null when the theme does not
+ * use the ink look, so the caller keeps its own style.
+ */
+export function inkButton(theme, { active = false, hovered = false } = {}) {
+  if (!theme.ink) return null;
+  const { primaryColor } = theme;
+
+  return {
+    background: active
+      ? `${primaryColor}1F`
+      : hovered
+        ? `${primaryColor}10`
+        : "transparent",
+    border: "1px solid transparent",
+    boxShadow: `inset 0 -2px 0 ${
+      active ? primaryColor : hovered ? `${primaryColor}99` : `${primaryColor}33`
+    }`,
+    transform: "none",
+    letterSpacing: "0.06em",
+  };
+}
+
+/**
+ * A whole panel ruled like a mounted print: a thin line round it and a
+ * fainter one just inside. Null without the ink look.
+ */
+export function inkPanel(theme) {
+  if (!theme.ink) return null;
+  const { primaryColor } = theme;
+  return {
+    border: `1px solid ${primaryColor}8C`,
+    outline: `1px solid ${primaryColor}3D`,
+    outlineOffset: "-9px",
+    boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.6)",
+  };
+}
+
+/** A card with a brushed rule down its left edge. Null without ink. */
+export function inkSlot(theme) {
+  if (!theme.ink) return null;
+  const { primaryColor } = theme;
+  return {
+    background: "rgba(255, 255, 255, 0.035)",
+    border: `1px solid ${primaryColor}26`,
+    boxShadow: `inset 3px 0 0 ${primaryColor}80`,
+  };
+}
+
+/** A panel title in plain, widely spaced letters. Null without ink. */
+export function inkTitle(theme) {
+  if (!theme.ink) return null;
+  return {
+    color: theme.textColor ?? "#ffffff",
+    letterSpacing: "0.08em",
+  };
+}
+
+/**
+ * The seal at the head of a panel: a small red stamp, set a little crooked
+ * as a hand would set it. Null when the theme has no seal.
+ */
+export function sealStamp(theme) {
+  if (!theme.seal) return null;
+  return {
+    flex: "none",
+    width: "38px",
+    height: "38px",
+    display: "grid",
+    placeItems: "center",
+    background: theme.seal.color,
+    color: "#FBEDE4",
+    fontFamily: theme.headingFont,
+    fontSize: "22px",
+    fontWeight: "700",
+    lineHeight: 1,
+    borderRadius: "5px",
+    transform: "rotate(-4deg)",
+    boxShadow:
+      "inset 0 0 0 2px rgba(251, 237, 228, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4)",
+    userSelect: "none",
   };
 }

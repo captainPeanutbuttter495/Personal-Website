@@ -79,12 +79,23 @@ export const SMART_TEXTILE_CONTENT = {
   },
 };
 
-// Theme - blossom pink, matching the planet colour
+// Theme: ink and washi paper. Deep indigo panels ruled with a thin
+// blossom-pink line, headings in a Japanese serif, and a red seal in the
+// corner of each panel (see shared/themeStyle.js).
 export const SMART_TEXTILE_THEME = {
   primaryColor: "#FFB7C5",
-  backgroundColor: "rgba(45, 43, 58, 0.7)",
-  textColor: "#ffffff",
-  borderColor: "rgba(255, 183, 197, 0.2)",
-  accentColor: "#FFD1DC",
-  secondaryBackground: "#1A1820",
+  backgroundColor: "rgba(17, 18, 38, 0.86)",
+  textColor: "#F4ECEF",
+  borderColor: "rgba(255, 183, 197, 0.35)",
+  accentColor: "#FFD9E1",
+  secondaryBackground: "#0A0B1A",
+
+  // The serif is loaded by sakura.css. Body text keeps the usual font: the
+  // write-ups are long, and long text is easier in a plain one.
+  headingFont: "'Shippori Mincho', Georgia, 'Times New Roman', serif",
+  radius: 3,
+  ink: true,
+  seal: { text: "\u685C", color: "#C2362B" }, // sakura
+  bodyColor: "#D9D4E2",
+  backdropColor: "rgba(6, 7, 18, 0.86)",
 };

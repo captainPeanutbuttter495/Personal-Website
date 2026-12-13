@@ -14,6 +14,10 @@ import {
   glowPanel,
   glowSlot,
   glowTitle,
+  inkPanel,
+  inkSlot,
+  inkTitle,
+  sealStamp,
 } from "./themeStyle";
 
 // Which renderer a panel uses. A panel can set `type` itself; otherwise the
@@ -48,6 +52,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
 
   const panelType = panelContent.type || TYPE_BY_ID[activePanel];
   const contentTheme = { ...theme, primaryColor, accentColor };
+  const seal = sealStamp(theme);
 
   return (
     <div
@@ -82,6 +87,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
           fontFamily: theme.fontFamily ?? DEFAULT_FONT,
           ...bevelPanel(theme),
           ...glowPanel(theme),
+          ...inkPanel(contentTheme),
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -96,23 +102,31 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
             paddingBottom: "16px",
           }}
         >
-          <h2
-            style={{
-              margin: 0,
-              fontSize: "28px",
-              fontWeight: "600",
-              fontFamily: theme.headingFont,
-              ...(flatTitle(contentTheme) ??
-                glowTitle(contentTheme) ?? {
-                  background: `linear-gradient(90deg, ${primaryColor}, ${accentColor})`,
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }),
-            }}
-          >
-            {panelContent.title}
-          </h2>
+          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+            {seal && (
+              <span aria-hidden="true" style={seal}>
+                {theme.seal.text}
+              </span>
+            )}
+            <h2
+              style={{
+                margin: 0,
+                fontSize: "28px",
+                fontWeight: "600",
+                fontFamily: theme.headingFont,
+                ...(flatTitle(contentTheme) ??
+                  glowTitle(contentTheme) ??
+                  inkTitle(contentTheme) ?? {
+                    background: `linear-gradient(90deg, ${primaryColor}, ${accentColor})`,
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                  }),
+              }}
+            >
+              {panelContent.title}
+            </h2>
+          </div>
           <button
             type="button"
             style={{
@@ -276,6 +290,7 @@ function CardsContent({ data, theme }) {
             border: `1px solid ${theme.primaryColor}20`,
             ...bevelSlot(theme),
             ...glowSlot(theme),
+            ...inkSlot(theme),
           }}
         >
           <div
@@ -387,6 +402,7 @@ function ProjectsContent({ data, theme }) {
             border: `1px solid ${theme.primaryColor}20`,
             ...bevelSlot(theme),
             ...glowSlot(theme),
+            ...inkSlot(theme),
           }}
         >
           <h4
