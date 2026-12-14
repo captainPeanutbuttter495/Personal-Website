@@ -1,0 +1,67 @@
+/* src/shared/vitals.css */
+/* The moving parts of the vitals look (see themeStyle.js, which imports
+   this): the dot before a panel's title, which beats, and the gap that
+   sweeps along the trace under it, wiping it out and letting it come back,
+   as the trace on a bedside monitor is redrawn. */
+
+/* Two quick swells and a rest. */
+@keyframes vitals-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  9% {
+    transform: scale(1.45);
+  }
+  20% {
+    transform: scale(1);
+  }
+  31% {
+    transform: scale(1.25);
+  }
+  44% {
+    transform: scale(1);
+  }
+}
+
+.vitals-dot {
+  animation: vitals-beat 1.05s ease-in-out infinite;
+}
+
+@keyframes vitals-sweep {
+  from {
+    left: -60px;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+/* The gap: the panel's own colour, soft at both ends. */
+.vitals-rule::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -60px;
+  width: 60px;
+  height: 26px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--vitals-fill) 35%,
+    var(--vitals-fill) 70%,
+    transparent
+  );
+  animation: vitals-sweep 6s linear infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitals-dot {
+    animation: none;
+  }
+
+  .vitals-rule::after {
+    display: none;
+  }
+}

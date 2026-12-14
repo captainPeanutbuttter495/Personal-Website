@@ -44,12 +44,20 @@
 //                 ctaTextColor (the solid buttons), monoFont (the tags), and
 //                 colorScheme ("dark" or "light", for the scrollbar)
 //   eyebrow     - a short line set small over each panel's title (hub only)
+//   vitals      - true for a bedside monitor crossed with a scoreboard: dark
+//                 panels on a faint graph-paper ground, a heartbeat trace
+//                 under each panel title with a beating dot before it,
+//                 navbar tabs in capitals with a row of lit segments under
+//                 the open one, and tags as small squared readouts in a mono
+//                 face. It reads these too: barColor (the navbar),
+//                 pulseColor (the dot and the trace) and monoFont (the tags)
 //   bodyColor   - colour of the long text in the panels
 //   backdropColor - what is laid over the scene behind an open panel
 
 import { prefersReducedMotion } from "./warp";
 import "./dialog.css";
 import "./prism.css";
+import "./vitals.css";
 
 export const DEFAULT_FONT = "'Segoe UI', system-ui, sans-serif";
 
@@ -737,5 +745,162 @@ export function hubClose(theme) {
     background: theme.hoverColor,
     color: theme.textColor,
     borderRadius: HUB_BUTTON_RADIUS,
+  };
+}
+
+/* The vitals look. Like the glow look, it needs a six-digit hex primaryColor.
+   The sweep along the trace and the beating of the dot are in vitals.css. */
+
+const DEFAULT_VITALS_FILL = "#07111C";
+const DEFAULT_VITALS_FILL_2 = "#040A12";
+const DEFAULT_PULSE = "#FF6384";
+
+/** One heartbeat as a line, to be laid end to end along a panel's header. */
+function traceImage(color) {
+  const beat =
+    "M0 14 H52 l4 -3 4 3 h6 l3 3 5 -15 5 19 3 -7 h8 q6 -7 12 0 H160";
+  const svg =
+    "<svg xmlns='http://www.w3.org/2000/svg' width='160' height='24' viewBox='0 0 160 24'>" +
+    `<path d='${beat}' fill='none' stroke='${color}' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/>` +
+    "</svg>";
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+/** The navbar: nearly black, with a thin line under it. Null without vitals. */
+export function vitalsBar(theme) {
+  if (!theme.vitals) return null;
+  return {
+    background: theme.barColor ?? "rgba(3, 8, 14, 0.84)",
+    borderBottom: `1px solid ${theme.primaryColor}40`,
+  };
+}
+
+/**
+ * A tab: capitals with no box round them, and a row of segments underneath
+ * that light up when it is the open one, as on a scoreboard. Null when the
+ * theme does not use the vitals look, so the caller keeps its own style.
+ */
+export function vitalsButton(theme, { active = false, hovered = false } = {}) {
+  if (!theme.vitals) return null;
+  const { primaryColor } = theme;
+  const segment = active
+    ? primaryColor
+    : hovered
+      ? `${primaryColor}80`
+      : `${primaryColor}26`;
+
+  return {
+    background: `linear-gradient(90deg, ${segment} 72%, transparent 72%) left bottom / 9px 3px repeat-x, ${
+      hovered && !active ? `${primaryColor}12` : "transparent"
+    }`,
+    border: "1px solid transparent",
+    color: active ? primaryColor : (theme.textColor ?? "#ffffff"),
+    boxShadow: "none",
+    textShadow: active ? `0 0 12px ${primaryColor}8C` : "none",
+    transform: "none",
+    padding: "10px 14px",
+    textTransform: "uppercase",
+    letterSpacing: "0.08em",
+    fontWeight: "600",
+  };
+}
+
+/** A whole panel: dark, ruled like graph paper, with a thin outline. Null without vitals. */
+export function vitalsPanel(theme) {
+  if (!theme.vitals) return null;
+  const {
+    primaryColor,
+    backgroundColor = DEFAULT_VITALS_FILL,
+    secondaryBackground = DEFAULT_VITALS_FILL_2,
+  } = theme;
+  const rule = `${primaryColor}0F`;
+
+  return {
+    background: `linear-gradient(${rule} 1px, transparent 1px) 0 0 / 100% 22px, linear-gradient(90deg, ${rule} 1px, transparent 1px) 0 0 / 22px 100%, linear-gradient(160deg, ${backgroundColor} 0%, ${secondaryBackground} 100%)`,
+    border: `1px solid ${primaryColor}59`,
+    boxShadow: `0 0 46px ${primaryColor}1A, 0 25px 50px -12px rgba(0, 0, 0, 0.65)`,
+    colorScheme: "dark", // a dark scrollbar, when the panel has one
+  };
+}
+
+/**
+ * The foot of a panel's header: a heartbeat trace in place of the straight
+ * line (the vitals-rule class in vitals.css sweeps along it). Null without
+ * vitals.
+ */
+export function vitalsRule(theme) {
+  if (!theme.vitals) return null;
+  return {
+    position: "relative",
+    overflow: "hidden",
+    borderBottom: "none",
+    paddingBottom: "32px",
+    background: `${traceImage(theme.pulseColor ?? DEFAULT_PULSE)} left bottom / 160px 24px repeat-x`,
+    // What the sweep wipes the trace out with: the panel's own colour.
+    "--vitals-fill": theme.backgroundColor ?? DEFAULT_VITALS_FILL,
+  };
+}
+
+/**
+ * The dot before a panel's title, which beats (the vitals-dot class in
+ * vitals.css). Null without vitals.
+ */
+export function vitalsDot(theme) {
+  if (!theme.vitals) return null;
+  const pulse = theme.pulseColor ?? DEFAULT_PULSE;
+  return {
+    flex: "none",
+    width: "11px",
+    height: "11px",
+    borderRadius: "50%",
+    background: pulse,
+    boxShadow: `0 0 12px ${pulse}`,
+  };
+}
+
+/** A panel title in capitals. Null without vitals. */
+export function vitalsTitle(theme) {
+  if (!theme.vitals) return null;
+  return {
+    color: theme.textColor ?? "#ffffff",
+    fontFamily: theme.titleFont ?? theme.headingFont,
+    fontWeight: "700",
+    textTransform: "uppercase",
+    letterSpacing: "0.06em",
+  };
+}
+
+/** A card with a row of ticks along its top, like a scale. Null without vitals. */
+export function vitalsSlot(theme) {
+  if (!theme.vitals) return null;
+  const { primaryColor } = theme;
+  return {
+    background: `repeating-linear-gradient(90deg, ${primaryColor}73 0 1px, transparent 1px 11px) left top / 100% 5px no-repeat, rgba(255, 255, 255, 0.035)`,
+    border: `1px solid ${primaryColor}26`,
+  };
+}
+
+/** A tag as a small readout: squared, outlined, in the mono face. Null without vitals. */
+export function vitalsTag(theme) {
+  if (!theme.vitals) return null;
+  const { primaryColor } = theme;
+  return {
+    background: "rgba(2, 6, 11, 0.7)",
+    border: `1px solid ${primaryColor}4D`,
+    borderRadius: "3px",
+    color: primaryColor,
+    fontFamily: theme.monoFont ?? theme.headingFont,
+    fontSize: "11.5px",
+    letterSpacing: "0.03em",
+  };
+}
+
+/** The panel's close button: an outline. Null without vitals. */
+export function vitalsClose(theme) {
+  if (!theme.vitals) return null;
+  return {
+    background: "transparent",
+    border: `1px solid ${theme.primaryColor}59`,
+    color: theme.textColor ?? "#ffffff",
   };
 }

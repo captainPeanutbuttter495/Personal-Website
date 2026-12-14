@@ -1,0 +1,552 @@
+/* src/planets/coaching-dashboard/lab.css */
+/* The page's three typefaces: Chakra Petch for headings (the athlete app's
+   own headline face), Barlow for text and JetBrains Mono for readings.
+   Imported by page.jsx, so only this page fetches them. They are named in
+   the page's theme (content.js). */
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+/* Everything laid over the court. The colours are the scene's (tuning.js
+   lists them by name). Nothing here takes the pointer. --lab-nav is the
+   height of the navbar, kept up to date by LabOverlay.jsx. */
+.lab-overlay {
+  --lab-ink: #f8fafc;
+  --lab-quiet: #94a3b8;
+  --lab-faint: #64748b;
+  --lab-teal: #2dd4bf;
+  --lab-heart: #ff6384;
+  --lab-claude: #e8956d;
+  --lab-surface: rgba(4, 10, 18, 0.8);
+  --lab-line: rgba(45, 212, 191, 0.22);
+  --lab-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --lab-head: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --lab-nav: 66px;
+  --lab-edge: 28px; /* from the sides of the page */
+
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  font-family: "Barlow", "Segoe UI", system-ui, sans-serif;
+  color: var(--lab-ink);
+}
+
+.lab-overlay p {
+  margin: 0;
+}
+
+/* The heading, top left under the navbar. */
+.lab-heading {
+  position: absolute;
+  top: calc(var(--lab-nav) + 20px);
+  left: var(--lab-edge);
+  max-width: min(28vw, 420px);
+}
+
+.lab-eyebrow {
+  font-family: var(--lab-head);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lab-teal);
+}
+
+.lab-motto {
+  padding-top: 6px;
+  font-family: var(--lab-head);
+  font-size: clamp(20px, 2.3vw, 31px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* The tag that names a station, top right under the navbar. */
+.lab-tag-slot {
+  position: absolute;
+  top: calc(var(--lab-nav) + 20px);
+  right: var(--lab-edge);
+  width: min(28vw, 320px);
+}
+
+.lab-tag,
+.lab-note {
+  border: 1px solid var(--lab-line);
+  border-radius: 4px;
+  background: var(--lab-surface);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: lab-card-in 0.2s ease-out;
+}
+
+.lab-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 12px 15px 13px;
+  border-left: 3px solid var(--station);
+}
+
+.lab-pill {
+  font-family: var(--lab-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--station);
+}
+
+.lab-tag strong {
+  font-family: var(--lab-head);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.lab-tag-line {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.lab-tag-tech {
+  font-family: var(--lab-mono);
+  font-size: 11.5px;
+  color: var(--lab-quiet);
+}
+
+/* Along the bottom, under the court, as the caption of a sports broadcast
+   sits: the readings on the left and the core's note beside them. */
+.lab-bottom {
+  position: absolute;
+  left: var(--lab-edge);
+  right: var(--lab-edge);
+  bottom: 46px;
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+}
+
+/* The readings: a row of tiles as on a monitor, the days of data under
+   them, and a line saying none of it is real. */
+.lab-left {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: min(40vw, 540px);
+}
+
+.lab-vitals {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+
+.lab-vital {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 8px 10px 9px;
+  border: 1px solid var(--lab-line);
+  border-left: 3px solid color-mix(in srgb, var(--vital) 45%, transparent);
+  border-radius: 4px;
+  background: var(--lab-surface);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0.62;
+  transition:
+    opacity 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* The one the scoreboard and the ribbon are showing. */
+.lab-vital.is-shown {
+  border-left-color: var(--vital);
+  opacity: 1;
+}
+
+.lab-vital dt {
+  font-family: var(--lab-head);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--lab-quiet);
+}
+
+.lab-vital dd {
+  margin: 2px 0 0;
+  font-family: var(--lab-mono);
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--vital);
+}
+
+.lab-vital dd.lab-unit {
+  margin-top: 1px;
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: normal;
+  color: var(--lab-faint);
+}
+
+/* How many of the week's seven days have data. A note needs four, so the
+   boxes still to be filled before that are outlined in the core's colour. */
+.lab-days {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-family: var(--lab-mono);
+  font-size: 12px;
+  color: var(--lab-quiet);
+}
+
+.lab-days-label {
+  font-family: var(--lab-head);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lab-days-boxes {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.lab-days-boxes i {
+  width: 15px;
+  height: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 2px;
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.lab-days-boxes i.is-needed {
+  border-color: var(--lab-claude);
+}
+
+.lab-days-boxes i.is-in {
+  border-color: var(--lab-teal);
+  background: var(--lab-teal);
+}
+
+.lab-caption {
+  font-size: 12px;
+  color: var(--lab-faint);
+}
+
+/* The note: wide and low, its sections side by side. A warm edge for one
+   Claude wrote, a grey one when there was too little data to write from. */
+.lab-note-slot {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lab-note {
+  width: 100%;
+  max-width: 860px;
+  padding: 11px 16px 12px;
+  border-left: 3px solid var(--lab-claude);
+}
+
+.lab-note.is-blocked {
+  max-width: 460px;
+  border-left-color: var(--lab-faint);
+}
+
+/* A row of the note's head: one thing at each end. */
+.lab-note-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+}
+
+.lab-note-sample {
+  font-size: 11.5px;
+  color: var(--lab-faint);
+}
+
+.lab-note-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--lab-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lab-claude);
+}
+
+.is-blocked .lab-note-label {
+  color: var(--lab-quiet);
+}
+
+.lab-note-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.lab-note-title {
+  padding-top: 3px;
+  min-height: 1.3em;
+  font-family: var(--lab-head);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.lab-note-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 6px 18px;
+  margin-top: 7px;
+}
+
+.lab-note-heading {
+  font-family: var(--lab-head);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lab-teal);
+}
+
+.lab-note ul {
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-note li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 13px;
+  line-height: 1.42;
+  color: #cbd5e1;
+}
+
+.lab-note li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 1px;
+  background: var(--lab-quiet);
+}
+
+/* The real card's amber line for a week with days missing. */
+.lab-note-partial {
+  font-size: 12px;
+  color: #facc15;
+}
+
+/* The mark that shows where the typing has got to. */
+.lab-caret {
+  display: inline-block;
+  width: 7px;
+  height: 0.95em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: var(--lab-claude);
+  animation: lab-caret-blink 0.8s steps(1) infinite;
+}
+
+/* Read by a screen reader, not seen. */
+.lab-unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes lab-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes lab-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The line of hints along the foot of the page: what can be clicked. It
+   shows for a while as the page opens and then fades. */
+.lab-hints {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 22px;
+  padding: 0 16px;
+  font-family: var(--lab-mono);
+  font-size: 12px;
+  color: var(--lab-quiet);
+  user-select: none;
+  animation: lab-hints-fade 24s linear forwards;
+}
+
+.lab-hints span::before {
+  content: "\2192"; /* an arrow */
+  margin-right: 7px;
+  color: var(--lab-teal);
+}
+
+@keyframes lab-hints-fade {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A middling screen: the readings sit two by two, to leave the note room. */
+@media (max-width: 1150px) {
+  .lab-left {
+    width: min(36vw, 300px);
+  }
+
+  .lab-vitals {
+    flex-wrap: wrap;
+  }
+
+  .lab-vital {
+    flex-basis: calc(50% - 4px);
+  }
+}
+
+/* A narrow screen: everything takes the width of the page. The tag goes
+   under the heading; the note stands on the readings, which shrink to one
+   row with their units left off; and, as the note is over the court here,
+   it leaves by itself after a while. */
+@media (max-width: 700px) {
+  .lab-overlay {
+    --lab-edge: 14px;
+  }
+
+  .lab-heading {
+    top: calc(var(--lab-nav) + 12px);
+    max-width: none;
+  }
+
+  .lab-motto {
+    font-size: 18px;
+  }
+
+  .lab-tag-slot {
+    top: calc(var(--lab-nav) + 76px);
+    left: var(--lab-edge);
+    width: auto;
+  }
+
+  .lab-tag strong {
+    font-size: 16px;
+  }
+
+  .lab-tag-line {
+    font-size: 12.5px;
+  }
+
+  .lab-bottom {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 8px;
+    bottom: 58px;
+  }
+
+  .lab-left {
+    width: auto;
+    gap: 6px;
+  }
+
+  .lab-vitals {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .lab-vital {
+    flex-basis: 0;
+    padding: 5px 6px 6px;
+  }
+
+  .lab-vital dt {
+    font-size: 8.5px;
+    letter-spacing: 0.03em;
+  }
+
+  .lab-vital dd {
+    font-size: 13px;
+  }
+
+  .lab-vital dd.lab-unit,
+  .lab-caption {
+    display: none;
+  }
+
+  .lab-days {
+    font-size: 11px;
+  }
+
+  .lab-note {
+    max-width: none;
+    padding: 10px 12px 9px;
+    animation:
+      lab-card-in 0.2s ease-out,
+      lab-note-leave 0.6s ease-in 16s forwards;
+  }
+
+  .lab-note-title {
+    font-size: 15px;
+  }
+
+  .lab-note-body {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .lab-note li {
+    font-size: 12px;
+  }
+
+  .lab-hints {
+    font-size: 11px;
+  }
+}
+
+@keyframes lab-note-leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-tag,
+  .lab-note,
+  .lab-caret {
+    animation: none;
+  }
+}

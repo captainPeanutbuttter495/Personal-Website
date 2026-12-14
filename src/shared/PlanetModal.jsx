@@ -39,6 +39,13 @@ import {
   prismSlot,
   prismTitle,
   sealStamp,
+  vitalsClose,
+  vitalsDot,
+  vitalsPanel,
+  vitalsRule,
+  vitalsSlot,
+  vitalsTag,
+  vitalsTitle,
 } from "./themeStyle";
 
 // Which renderer a panel uses. A panel can set `type` itself; otherwise the
@@ -76,9 +83,13 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
   const contentTheme = { ...theme, primaryColor, accentColor };
   const seal = sealStamp(theme);
   const patch = missionPatch(contentTheme);
+  const dot = vitalsDot(contentTheme);
   const more = dialogMore(contentTheme);
   const eyebrow = hubEyebrow(contentTheme);
-  const closeRest = hubClose(contentTheme)?.background ?? "rgba(255, 255, 255, 0.1)";
+  const closeRest =
+    hubClose(contentTheme)?.background ??
+    vitalsClose(contentTheme)?.background ??
+    "rgba(255, 255, 255, 0.1)";
 
   return (
     <div
@@ -118,11 +129,13 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
           ...dossierPanel(contentTheme),
           ...dialogPanel(contentTheme),
           ...hubPanel(contentTheme),
+          ...vitalsPanel(contentTheme),
         }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div
+          className={theme.vitals ? "vitals-rule" : undefined}
           style={{
             display: "flex",
             justifyContent: "space-between",
@@ -131,6 +144,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
             borderBottom: `1px solid ${primaryColor}40`,
             paddingBottom: "16px",
             ...hubRule(contentTheme),
+            ...vitalsRule(contentTheme),
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
@@ -144,6 +158,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
                 {theme.patch.text}
               </span>
             )}
+            {dot && <span aria-hidden="true" className="vitals-dot" style={dot} />}
             <div>
               {eyebrow && <div style={eyebrow}>{theme.eyebrow}</div>}
               <h2
@@ -158,7 +173,8 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
                     prismTitle(contentTheme) ??
                     dossierTitle(contentTheme) ??
                     dialogTitle(contentTheme) ??
-                    hubTitle(contentTheme) ?? {
+                    hubTitle(contentTheme) ??
+                    vitalsTitle(contentTheme) ?? {
                       background: `linear-gradient(90deg, ${primaryColor}, ${accentColor})`,
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
@@ -187,6 +203,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
               transition: "background 0.2s ease",
               ...dialogClose(contentTheme),
               ...hubClose(contentTheme),
+              ...vitalsClose(contentTheme),
             }}
             onClick={(e) => {
               e.stopPropagation();
@@ -354,6 +371,7 @@ function CardsContent({ data, theme }) {
             ...dossierSlot(theme),
             ...dialogSlot(theme),
             ...hubSlot(theme),
+            ...vitalsSlot(theme),
           }}
         >
           <div
@@ -470,6 +488,7 @@ function ProjectsContent({ data, theme }) {
             ...dossierSlot(theme),
             ...dialogSlot(theme),
             ...hubSlot(theme),
+            ...vitalsSlot(theme),
           }}
         >
           <h4
@@ -519,6 +538,7 @@ function ProjectsContent({ data, theme }) {
                     color: theme.primaryColor,
                     border: `1px solid ${theme.primaryColor}30`,
                     ...hubTag(theme),
+                    ...vitalsTag(theme),
                   }}
                 >
                   {tech}

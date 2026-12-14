@@ -15,6 +15,8 @@ import {
   inkButton,
   prismBar,
   prismButton,
+  vitalsBar,
+  vitalsButton,
 } from "./themeStyle";
 import { PHONE_SCREEN, useMediaQuery } from "./useMediaQuery";
 
@@ -116,6 +118,7 @@ export default function PlanetNavbar({
     ...prismBar(theme),
     ...dialogBar(theme),
     ...hubBar(theme),
+    ...vitalsBar(theme),
   };
 
   // One nav item's button, in the theme's look.
@@ -149,6 +152,7 @@ export default function PlanetNavbar({
     ...dossierButton(theme, { active, hovered }),
     ...dialogButton(theme, { active, hovered }),
     ...hubButton(theme, { active, hovered }),
+    ...vitalsButton(theme, { active, hovered }),
   });
 
   const itemButtons = items.map((item) => {
@@ -235,6 +239,7 @@ export default function PlanetNavbar({
             ...dossierButton(theme, { hovered: backHovered }),
             ...dialogButton(theme, { hovered: backHovered }),
             ...hubButton(theme, { hovered: backHovered, outline: true }),
+            ...vitalsButton(theme, { hovered: backHovered }),
           }}
         >
           <span style={{ fontSize: "16px" }}>←</span>

@@ -341,6 +341,35 @@ export const NETWORK_PLANET_HALO_BRIGHTNESS = 0.7;
 export const NETWORK_PLANET_TURN_SPEED = 0.09; // radians per second
 
 /* ============================================================
+   🏐 PULSE PLANET (EDIT THESE)
+   A planet with look: "pulse" in the registry is drawn as a
+   volleyball with a pulse: a dark ball with glowing seams that
+   swells in two quick beats and rests, and a heartbeat trace
+   circling it as a ring.
+   ============================================================ */
+
+export const PULSE_PLANET_BALL_COLOR = "#050D15";
+export const PULSE_PLANET_SEAM_BRIGHTNESS = 1.15; // of the seams, in the planet's colour
+export const PULSE_PLANET_SEAM_WIDTH = 0.022; // 0.04 for heavier seams
+export const PULSE_PLANET_RIM = 1.1; // the planet's colour along the ball's edge
+export const PULSE_PLANET_BPM = 54; // beats a minute
+export const PULSE_PLANET_SWELL = 0.045; // how much it grows on a beat (0 for none)
+export const PULSE_PLANET_TURN_SPEED = 0.11; // radians per second
+// How far out the glow round the ball reaches, as a multiple of its radius.
+export const PULSE_PLANET_HALO_REACH = 1.22;
+export const PULSE_PLANET_HALO_BRIGHTNESS = 0.5;
+
+// The ring. Keep the planet's radius times its reach, and a little more for
+// the height of the trace, short of MOON_ORBIT_MIN, clear of the moons.
+export const PULSE_PLANET_RING_REACH = 1.4;
+export const PULSE_PLANET_RING_HEIGHT = 0.16; // how tall a beat stands, as a share of the radius
+export const PULSE_PLANET_RING_BEATS = 5; // beats drawn round the ring
+export const PULSE_PLANET_RING_POINTS = 900;
+export const PULSE_PLANET_RING_SIZE = 3.2; // against 2.6 to 4.6 for an ordinary planet's particles
+export const PULSE_PLANET_RING_SPEED = 0.22; // laps a second the bright head makes
+export const PULSE_PLANET_RING_COLOR = "#FF6384"; // the dashboard's heart-rate line
+
+/* ============================================================
    🛰️ SATELLITE (EDIT THESE)
    A small satellite in orbit round the centre planet.
    ============================================================ */

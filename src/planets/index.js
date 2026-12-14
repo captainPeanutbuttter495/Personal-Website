@@ -16,8 +16,9 @@
 //           "kaleidoscope" (a ball of mirrored, ever-changing colour),
 //           "ocean" (a world of water under drifting cloud), "pixel-world"
 //           (a ball of square pixels: a 16-bit map wrapped round it),
-//           "network" (a dark ball wrapped in a web of linked lights), or
-//           omit for the usual ball of particles
+//           "network" (a dark ball wrapped in a web of linked lights),
+//           "pulse" (a volleyball that beats like a heart, with a heartbeat
+//           trace for a ring), or omit for the usual ball of particles
 
 import { SECTIONS as SMART_TEXTILE_SECTIONS } from "./smart-textile/sections";
 import { SECTIONS as COACHING_DASHBOARD_SECTIONS } from "./coaching-dashboard/sections";
@@ -53,8 +54,9 @@ export const PLANETS = [
   {
     route: "CoachingDashboard",
     label: "Coaching Dashboard",
-    color: "#38BDF8",
+    color: "#2DD4BF", // the dashboard's own teal
     ring: "projects",
+    look: "pulse", // its page is a court where vitals are read: a ball with a pulse
     sections: COACHING_DASHBOARD_SECTIONS,
     load: () => import("./coaching-dashboard/page"),
   },
