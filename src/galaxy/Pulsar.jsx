@@ -1,6 +1,7 @@
 // src/galaxy/Pulsar.jsx
-// A pulsar jet: rises from the core of the spiral galaxy below, passes
-// through the centre planet and fades out above it.
+// The pulsar's two jets. Both leave the core of the spiral galaxy below:
+// one rises through the centre planet and fades out above it, the other
+// goes straight down and fades out beneath the galaxy.
 import { useFrame } from "@react-three/fiber";
 import { useMemo } from "react";
 import * as THREE from "three";
@@ -12,31 +13,32 @@ import {
   PULSAR_COLOR,
   PULSAR_CORE_COLOR,
   PULSAR_CORE_RADIUS,
+  PULSAR_DOWN_END,
   PULSAR_PARTICLES,
   PULSAR_PULSE_SPEED,
   PULSAR_SPREAD,
   PULSAR_TOP,
 } from "./tuning";
 
-const HEIGHT = PULSAR_TOP - PULSAR_BOTTOM;
-
-// Shared by both shaders: bright bands that travel up the jet.
-// `t` runs 0 (bottom) to 1 (top).
+// Shared by both shaders: bright bands that travel along the jet, away from
+// the galaxy core. `t` runs 0 (the base, at the core) to 1 (the tip).
 const PULSE_GLSL = `
   float pulse(float t, float time, float speed) {
     float wave = sin(t * 18.0 - time * speed);
     return 0.25 + 0.75 * smoothstep(0.2, 1.0, wave);
   }
-  // Fade in at the base, fade out towards the top.
+  // Fade in at the base, fade out towards the tip.
   float envelope(float t) {
     return smoothstep(0.0, 0.06, t) * (1.0 - smoothstep(0.55, 1.0, t));
   }
 `;
 
-export default function Pulsar() {
-  const tex = useMemo(() => createStarTexture(), []);
+/** One jet, from `base` to `tip` (heights). The tip may be below the base. */
+function Jet({ base, tip, tex }) {
+  const middle = (base + tip) / 2;
+  const height = Math.abs(tip - base);
 
-  /* ---------- particles streaming up the jet ---------- */
+  /* ---------- particles streaming along the jet ---------- */
   const particles = useMemo(() => {
     const count = PULSAR_PARTICLES;
     const position = new Float32Array(count * 3); // unused, three needs it
@@ -58,8 +60,8 @@ export default function Pulsar() {
     geometry.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
     // positions are computed in the shader, so the default bounds are wrong
     geometry.boundingSphere = new THREE.Sphere(
-      new THREE.Vector3(0, (PULSAR_TOP + PULSAR_BOTTOM) / 2, 0),
-      HEIGHT,
+      new THREE.Vector3(0, middle, 0),
+      height,
     );
 
     const material = new THREE.ShaderMaterial({
@@ -67,8 +69,8 @@ export default function Pulsar() {
         uTime: { value: 0 },
         uTexture: { value: tex },
         uColor: { value: new THREE.Color(PULSAR_COLOR) },
-        uBottom: { value: PULSAR_BOTTOM },
-        uTop: { value: PULSAR_TOP },
+        uBase: { value: base },
+        uTip: { value: tip },
         uSpread: { value: PULSAR_SPREAD },
         uSpeed: { value: PULSAR_PULSE_SPEED },
         uBrightness: { value: PULSAR_BRIGHTNESS },
@@ -76,15 +78,15 @@ export default function Pulsar() {
       vertexShader: `
         attribute vec4 aSeed;
         attribute float aSize;
-        uniform float uTime, uBottom, uTop, uSpread, uSpeed;
+        uniform float uTime, uBase, uTip, uSpread, uSpeed;
         varying float vAlpha;
         ${PULSE_GLSL}
         void main() {
-          // each particle loops from the bottom to the top
+          // each particle loops from the base to the tip
           float t = fract(aSeed.x + uTime * 0.07 * aSeed.w);
-          float y = mix(uBottom, uTop, t);
+          float y = mix(uBase, uTip, t);
 
-          // a helix that opens up as it climbs
+          // a helix that opens up as it leaves the core
           float radius = aSeed.z * uSpread * mix(0.35, 1.0, t);
           float angle = aSeed.y * 6.2832 + t * 9.0 + uTime * 0.6;
           vec3 p = vec3(cos(angle) * radius, y, sin(angle) * radius);
@@ -112,7 +114,7 @@ export default function Pulsar() {
     });
 
     return { geometry, material };
-  }, [tex]);
+  }, [tex, base, middle, height, tip]);
 
   /* ---------- the solid beam down the middle ---------- */
   const coreMaterial = useMemo(
@@ -163,14 +165,28 @@ export default function Pulsar() {
   return (
     <>
       <points geometry={particles.geometry} material={particles.material} />
+      {/* The tube's own bands run from its bottom to its top, so a jet that
+          points down is turned over to keep them running base to tip. */}
       <mesh
-        position={[0, (PULSAR_TOP + PULSAR_BOTTOM) / 2, 0]}
+        position={[0, middle, 0]}
+        rotation={[tip < base ? Math.PI : 0, 0, 0]}
         material={coreMaterial}
       >
         <cylinderGeometry
-          args={[PULSAR_CORE_RADIUS, PULSAR_CORE_RADIUS, HEIGHT, 24, 1, true]}
+          args={[PULSAR_CORE_RADIUS, PULSAR_CORE_RADIUS, height, 24, 1, true]}
         />
       </mesh>
+    </>
+  );
+}
+
+export default function Pulsar() {
+  const tex = useMemo(() => createStarTexture(), []);
+
+  return (
+    <>
+      <Jet base={PULSAR_BOTTOM} tip={PULSAR_TOP} tex={tex} />
+      <Jet base={PULSAR_BOTTOM} tip={PULSAR_DOWN_END} tex={tex} />
     </>
   );
 }

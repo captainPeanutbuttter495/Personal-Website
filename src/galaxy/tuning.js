@@ -86,15 +86,19 @@ export const GALAXY_DUST_COLOR = "#22D3EE";
 
 /* ============================================================
    💫 PULSAR JET (EDIT THESE)
-   Rises from the galaxy core, through the centre planet.
+   Two jets from the galaxy core: one up through the centre
+   planet, one straight down.
    ============================================================ */
 
-export const PULSAR_BOTTOM = GALAXY_Y; // starts at the spiral galaxy below
-export const PULSAR_TOP = 150; // fades out before it gets here
-export const PULSAR_PARTICLES = 2200;
+export const PULSAR_BOTTOM = GALAXY_Y; // both jets start at the spiral galaxy below
+export const PULSAR_TOP = 150; // the upper jet fades out before it gets here
+// The lower jet fades out before it gets here. As written it is as long as
+// the upper one; a value nearer GALAXY_Y makes it shorter.
+export const PULSAR_DOWN_END = GALAXY_Y - (PULSAR_TOP - GALAXY_Y);
+export const PULSAR_PARTICLES = 2200; // in each jet
 export const PULSAR_SPREAD = 5; // how wide the particle stream opens
 export const PULSAR_CORE_RADIUS = 0.7; // thickness of the solid beam
-export const PULSAR_PULSE_SPEED = 5; // how fast the bright bands climb
+export const PULSAR_PULSE_SPEED = 5; // how fast the bright bands leave the core
 export const PULSAR_BRIGHTNESS = 1.0;
 
 export const PULSAR_COLOR = "#7DD3FC";
