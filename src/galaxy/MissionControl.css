@@ -37,18 +37,26 @@
   top: 0;
   left: 0;
   right: 0;
-  display: flex;
-  /* Wraps onto more lines when the window is too narrow for one. */
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 4px 2px;
   padding: 8px 16px;
   pointer-events: auto;
   background: var(--panel);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+}
+
+.mc-list {
+  display: flex;
+  /* Wraps onto more lines when the window is too narrow for one. */
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 2px;
+}
+
+/* The button that drops the list down: narrow screens only (see below). */
+.mc-toggle {
+  display: none;
 }
 
 .mc-group {
@@ -178,6 +186,7 @@
 }
 
 .mc-row:focus-visible,
+.mc-toggle:focus-visible,
 .mc-button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
@@ -195,16 +204,112 @@
   }
 }
 
-/* ---------- Narrow screens: tighter spacing ---------- */
+/* ---------- Phones: the navbar folds into a drop-down ---------- */
+/* A narrow screen, or a short one (a phone on its side), where the bar */
+/* would wrap onto many lines and cover the sky.                        */
 
-@media (max-width: 720px) {
+@media (max-width: 720px), (max-height: 520px) {
+  /* A small box in the top corner in place of the bar across the top. */
   .mc-nav {
-    padding: 6px 8px;
+    top: max(8px, env(safe-area-inset-top));
+    left: 8px;
+    right: 8px;
+    width: fit-content;
+    max-width: calc(100vw - 16px);
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
+  /* Dropped down, it is read over the planets, so it lets less through. */
+  .mc-nav-open {
+    background: rgba(8, 6, 20, 0.88);
+  }
+
+  .mc-toggle {
+    --planet: var(--accent);
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 10px;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--text);
+    font: inherit;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .mc-toggle-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* A small arrow: points down when folded, up when dropped down. */
+  .mc-chevron {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin: 0 4px 3px 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+
+  .mc-nav-open .mc-chevron {
+    margin-bottom: -3px;
+    transform: rotate(-135deg);
+  }
+
+  .mc-list {
+    display: none;
+  }
+
+  /* The list, one planet to a line, scrolling if the screen is short. */
+  .mc-nav-open .mc-list {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0;
+    /* Leaves room for the button above it and the strip at the bottom. */
+    max-height: calc(100vh - 140px);
+    max-height: calc(100dvh - 140px);
+    margin-top: 4px;
+    overflow-y: auto;
+  }
+
+  .mc-group {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    padding: 4px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .mc-row {
+    padding: 10px;
+    text-align: left;
+    white-space: normal;
   }
 
   .mc-status {
     bottom: 14px;
     padding: 8px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-chevron {
+    transition: none;
   }
 }
 
