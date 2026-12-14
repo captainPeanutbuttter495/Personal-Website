@@ -1,4 +1,20 @@
 // src/planets/challenge-platform/content.js
+// The page's panels and its look. What each part of the station in the
+// scene stands for, and how far along it is, is in parts.js.
+import { STATUS_AS_OF } from "./parts";
+import { COLORS } from "./tuning";
+
+/* ============================================================
+   🏷️ OVER THE YARD (EDIT THESE)
+   The two lines at the top left of the scene.
+   ============================================================ */
+
+export const YARD_EYEBROW = "Global HSI Equity Innovation Hub · Challenge Platform";
+export const YARD_MOTTO = "Drawn first, then built a plate at a time";
+
+/* ============================================================
+   📝 PANELS (EDIT THESE)
+   ============================================================ */
 
 export const CHALLENGE_PLATFORM_CONTENT = {
   overview: {
@@ -7,7 +23,8 @@ export const CHALLENGE_PLATFORM_CONTENT = {
     overview:
       "An in-house platform for the innovation challenges run by the Global HSI Equity Innovation Hub. " +
       "People register, form teams and submit their work, and judges score it. " +
-      "Today that process is spread across separate third-party tools; the Challenge Platform replaces them with one system the Hub owns and reuses for every challenge.",
+      "Today that process is spread across separate third-party tools; the Challenge Platform replaces them with one system the Hub owns and reuses for every challenge.\n\n" +
+      "The station behind this page is a sketch of the build: solid where the platform is built, a frame where it is being built, and a drawing where it is still planned.",
     pointsTitle: "Where it stands",
     points: [
       "In progress: the design is documented and the backend foundation is being built",
@@ -60,12 +77,39 @@ export const CHALLENGE_PLATFORM_CONTENT = {
   },
 };
 
-// Theme - amber, matching the planet colour
+/* ============================================================
+   🎨 LOOK (EDIT THESE)
+   The navbar and the panels are sheets of a set of drawings:
+   amber ink and blue lines on dark drafting paper. The fonts
+   are loaded in yard.css.
+   ============================================================ */
+
+const MONO = "'Overpass Mono', ui-monospace, Consolas, monospace";
+
 export const CHALLENGE_PLATFORM_THEME = {
-  primaryColor: "#FBBF24",
-  backgroundColor: "rgba(45, 38, 20, 0.7)",
-  textColor: "#ffffff",
-  borderColor: "rgba(251, 191, 36, 0.2)",
-  accentColor: "#FCD34D",
-  secondaryBackground: "#1A1508",
+  primaryColor: COLORS.amber,
+  accentColor: COLORS.amberPale,
+  backgroundColor: "#0B1626", // the drafting paper
+  secondaryBackground: "#070F1C",
+  textColor: COLORS.text,
+  bodyColor: "#C6D3E3",
+  borderColor: "rgba(143, 180, 217, 0.3)",
+  backdropColor: "rgba(3, 7, 13, 0.82)",
+
+  fontFamily: "'Overpass', 'Segoe UI', system-ui, sans-serif",
+  headingFont: MONO,
+  titleFont: "'Allerta Stencil', 'Overpass', 'Segoe UI', sans-serif",
+  monoFont: MONO,
+  radius: "2px",
+
+  blueprint: true,
+  lineColor: COLORS.steel,
+  barColor: "rgba(4, 9, 17, 0.86)",
+  // The title block at the foot of each panel. The sheet number is added
+  // to it by the panel itself.
+  titleBlock: [
+    ["Project", "Challenge Platform"],
+    ["Status", "In progress"],
+    ["Checked", STATUS_AS_OF],
+  ],
 };

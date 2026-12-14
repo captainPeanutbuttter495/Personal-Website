@@ -374,6 +374,44 @@ export const PULSE_PLANET_RING_SPEED = 0.22; // laps a second the bright head ma
 export const PULSE_PLANET_RING_COLOR = "#FF6384"; // the dashboard's heart-rate line
 
 /* ============================================================
+   🏗️ HALF-BUILT PLANET (EDIT THESE)
+   A planet with look: "half-built" in the registry is drawn as
+   a world still under construction: part of it plated in the
+   planet's colour, the rest an open frame with its core showing
+   through, and welding sparks along the edge between, where
+   plates go on, cool, and come off again.
+   ============================================================ */
+
+export const HALF_BUILT_PLANET_COLUMNS = 18; // plates round it
+export const HALF_BUILT_PLANET_ROWS = 9; // and from pole to pole
+// How much of it is plated: -1 for none, 0 for half, 1 for all.
+export const HALF_BUILT_PLANET_LEVEL = 0.05;
+export const HALF_BUILT_PLANET_RAGGED = 0.55; // how uneven the edge of the plating is (0 for a clean line)
+export const HALF_BUILT_PLANET_AXIS = [0.3, 1, 0.25]; // the plating goes on from the far end of this
+export const HALF_BUILT_PLANET_SEAM_WIDTH = 0.07; // of a seam, as a share of a plate
+export const HALF_BUILT_PLANET_PLATE_BRIGHTNESS = 0.14; // of the plating, in the planet's colour
+export const HALF_BUILT_PLANET_SEAM_BRIGHTNESS = 0.7; // of the seams between plates
+export const HALF_BUILT_PLANET_RIM = 0.75; // the planet's colour along the plating's edge
+export const HALF_BUILT_PLANET_LATTICE_COLOR = "#8FB4D9"; // the bare frame: blueprint blue
+export const HALF_BUILT_PLANET_LATTICE_BRIGHTNESS = 0.5;
+export const HALF_BUILT_PLANET_CORE_SIZE = 0.52; // the core, as a share of the radius
+export const HALF_BUILT_PLANET_CORE_BRIGHTNESS = 0.3;
+// The plates at the edge of the plating are the ones being fitted: how far
+// past the edge that goes, and how many seconds one takes to go on, cool
+// and come off again.
+export const HALF_BUILT_PLANET_WORK_BAND = 0.22;
+export const HALF_BUILT_PLANET_WORK_EVERY = 16;
+export const HALF_BUILT_PLANET_SPARK_SIZE = 5; // against 2.6 to 4.6 for an ordinary planet's particles
+export const HALF_BUILT_PLANET_SPARK_COLOR = "#FFF3D6"; // a weld, at its hottest
+export const HALF_BUILT_PLANET_TURN_SPEED = 0.1; // radians per second
+// How far out the glow round the ball reaches, as a multiple of the
+// planet's radius. Keep the planet's radius times this short of
+// MOON_ORBIT_MIN, clear of the moons.
+export const HALF_BUILT_PLANET_HALO_REACH = 1.2;
+export const HALF_BUILT_PLANET_HALO_BRIGHTNESS = 0.45;
+export const HALF_BUILT_PLANET_SEED = 9; // another number for another pattern of plates
+
+/* ============================================================
    🛰️ SATELLITE (EDIT THESE)
    A small satellite in orbit round the centre planet.
    ============================================================ */

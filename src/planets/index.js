@@ -18,7 +18,9 @@
 //           (a ball of square pixels: a 16-bit map wrapped round it),
 //           "network" (a dark ball wrapped in a web of linked lights),
 //           "pulse" (a volleyball that beats like a heart, with a heartbeat
-//           trace for a ring), or omit for the usual ball of particles
+//           trace for a ring), "half-built" (a world part plated and part
+//           bare frame, with welding sparks along the edge between), or
+//           omit for the usual ball of particles
 
 import { SECTIONS as SMART_TEXTILE_SECTIONS } from "./smart-textile/sections";
 import { SECTIONS as COACHING_DASHBOARD_SECTIONS } from "./coaching-dashboard/sections";
@@ -74,6 +76,7 @@ export const PLANETS = [
     label: "Challenge Platform",
     color: "#FBBF24",
     ring: "projects",
+    look: "half-built", // its page is a shipyard: a world still being plated
     sections: CHALLENGE_PLATFORM_SECTIONS,
     load: () => import("./challenge-platform/page"),
   },

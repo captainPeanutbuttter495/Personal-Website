@@ -1,0 +1,489 @@
+/* src/planets/challenge-platform/yard.css */
+/* The page's three typefaces: Allerta Stencil for titles (the lettering on a
+   drawing's title block), Overpass for text and Overpass Mono for labels.
+   Imported by page.jsx, so only this page fetches them. They are named in
+   the page's theme (content.js). */
+@import url("https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Overpass+Mono:wght@400;500;600&family=Overpass:wght@400;500;600;700&display=swap");
+
+/* Everything laid over the yard. The colours are the scene's (tuning.js
+   lists them by name). Nothing here takes the pointer. --yard-nav is the
+   height of the navbar, kept up to date by YardOverlay.jsx. */
+.yard-overlay {
+  --yard-ink: #f1f5fb;
+  --yard-quiet: #9fb3c9;
+  --yard-faint: #64788f;
+  --yard-amber: #fbbf24;
+  --yard-steel: #8fb4d9;
+  --yard-surface: rgba(5, 11, 20, 0.8);
+  --yard-line: rgba(143, 180, 217, 0.26);
+  --yard-mono: "Overpass Mono", ui-monospace, Consolas, monospace;
+  --yard-head: "Allerta Stencil", "Overpass", "Segoe UI", sans-serif;
+  --yard-nav: 66px;
+  --yard-edge: 28px; /* from the sides of the page */
+
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  font-family: "Overpass", "Segoe UI", system-ui, sans-serif;
+  color: var(--yard-ink);
+}
+
+.yard-overlay p {
+  margin: 0;
+}
+
+/* The heading, top left under the navbar. */
+.yard-heading {
+  position: absolute;
+  top: calc(var(--yard-nav) + 20px);
+  left: var(--yard-edge);
+  max-width: min(30vw, 440px);
+}
+
+.yard-eyebrow {
+  font-family: var(--yard-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--yard-amber);
+}
+
+.yard-motto {
+  padding-top: 7px;
+  font-family: var(--yard-head);
+  font-size: clamp(20px, 2.2vw, 30px);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+/* Shown while the blueprint is up. */
+.yard-overlay .yard-view {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 9px 3px;
+  border: 1px solid var(--yard-steel);
+  font-family: var(--yard-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--yard-steel);
+  animation: yard-card-in 0.2s ease-out;
+}
+
+/* The readout that names a part, top right under the navbar. */
+.yard-tag-slot {
+  position: absolute;
+  top: calc(var(--yard-nav) + 20px);
+  right: var(--yard-edge);
+  width: min(28vw, 330px);
+}
+
+.yard-tag {
+  --yard-mark: var(--yard-amber);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 12px 15px 13px;
+  border: 1px solid var(--yard-line);
+  border-left: 3px solid var(--yard-mark);
+  border-radius: 2px;
+  background: var(--yard-surface);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: yard-card-in 0.2s ease-out;
+}
+
+.yard-tag.is-planned {
+  --yard-mark: var(--yard-steel);
+}
+
+/* A part still being built: its edge is a broken line. */
+.yard-tag.is-building {
+  border-left-style: dashed;
+}
+
+.yard-pill {
+  font-family: var(--yard-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--yard-mark);
+}
+
+.yard-tag strong {
+  font-family: var(--yard-head);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+}
+
+.yard-tag-line {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #c6d3e3;
+}
+
+.yard-tag-tech {
+  font-family: var(--yard-mono);
+  font-size: 11.5px;
+  color: var(--yard-quiet);
+}
+
+/* Along the bottom: the state of the build on the left, the steps of an
+   entry on the right. */
+.yard-bottom {
+  position: absolute;
+  left: var(--yard-edge);
+  right: var(--yard-edge);
+  bottom: 46px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.yard-left {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-width: min(42vw, 470px);
+}
+
+/* The key: how each state of a part is drawn, and how many parts are in it. */
+.yard-legend {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+
+.yard-key {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px 6px;
+  border: 1px solid var(--yard-line);
+  border-radius: 2px;
+  background: var(--yard-surface);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.yard-key dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--yard-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--yard-quiet);
+}
+
+/* The swatch: solid for built, an outline for in progress, a broken blue
+   outline for planned. */
+.yard-key i {
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--yard-amber);
+}
+
+.yard-key.is-built i {
+  background: var(--yard-amber);
+}
+
+.yard-key.is-planned i {
+  border: 1.5px dashed var(--yard-steel);
+}
+
+.yard-key dd {
+  margin: 0;
+  font-family: var(--yard-mono);
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* How many plates the database bay has on. */
+.yard-plates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-family: var(--yard-mono);
+  font-size: 12px;
+  color: var(--yard-quiet);
+}
+
+.yard-plates-label {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.yard-plates-boxes {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.yard-plates-boxes i {
+  width: 8px;
+  height: 10px;
+  border: 1px solid rgba(143, 180, 217, 0.4);
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.yard-plates-boxes i.is-on {
+  border-color: var(--yard-amber);
+  background: var(--yard-amber);
+}
+
+.yard-caption {
+  font-size: 12px;
+  color: var(--yard-faint);
+}
+
+/* The steps of a team's entry: a row of boxes joined by a line, which light
+   as the entry reaches each. */
+.yard-right {
+  flex: 0 1 620px;
+  min-width: 0;
+}
+
+.yard-steps-label {
+  padding-bottom: 6px;
+  font-family: var(--yard-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--yard-quiet);
+}
+
+.yard-steps {
+  display: flex;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yard-steps li {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 8px 6px;
+  border: 1px solid var(--yard-line);
+  border-top: 2px solid rgba(143, 180, 217, 0.4);
+  border-radius: 2px;
+  background: var(--yard-surface);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0.6;
+  transition:
+    opacity 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.yard-steps li.is-done,
+.yard-steps li.is-now {
+  border-top-color: var(--yard-amber);
+  opacity: 1;
+}
+
+.yard-steps li.is-now {
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.28);
+}
+
+.yard-step-name {
+  font-family: var(--yard-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yard-step-role {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--yard-faint);
+}
+
+.is-done .yard-step-role,
+.is-now .yard-step-role {
+  color: var(--yard-quiet);
+}
+
+@keyframes yard-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* The line of hints along the foot of the page: what can be clicked. It
+   shows for a while as the page opens and then fades. */
+.yard-hints {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 22px;
+  padding: 0 16px;
+  font-family: var(--yard-mono);
+  font-size: 12px;
+  color: var(--yard-quiet);
+  user-select: none;
+  animation: yard-hints-fade 26s linear forwards;
+}
+
+.yard-hints span::before {
+  content: "\2192"; /* an arrow */
+  margin-right: 7px;
+  color: var(--yard-amber);
+}
+
+@keyframes yard-hints-fade {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A middling screen: the roles under the steps are left off. */
+@media (max-width: 1150px) {
+  .yard-step-role {
+    display: none;
+  }
+
+  .yard-left {
+    max-width: min(44vw, 380px);
+  }
+
+  .yard-key {
+    padding: 6px 8px 5px;
+  }
+}
+
+/* A narrow screen: everything takes the width of the page. The readout goes
+   under the heading, and the steps stand on the state of the build. */
+@media (max-width: 700px) {
+  .yard-overlay {
+    --yard-edge: 14px;
+  }
+
+  .yard-heading {
+    top: calc(var(--yard-nav) + 12px);
+    max-width: none;
+  }
+
+  .yard-motto {
+    font-size: 18px;
+  }
+
+  .yard-overlay .yard-view {
+    margin-top: 8px;
+  }
+
+  .yard-tag-slot {
+    top: calc(var(--yard-nav) + 116px);
+    left: var(--yard-edge);
+    width: auto;
+  }
+
+  .yard-tag strong {
+    font-size: 16px;
+  }
+
+  .yard-tag-line {
+    font-size: 12.5px;
+  }
+
+  .yard-bottom {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 8px;
+    bottom: 62px;
+  }
+
+  .yard-left {
+    max-width: none;
+    gap: 6px;
+  }
+
+  .yard-key dt {
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .yard-key dd {
+    font-size: 13px;
+  }
+
+  .yard-plates {
+    font-size: 11px;
+  }
+
+  .yard-plates-boxes i {
+    width: 6px;
+    height: 8px;
+  }
+
+  .yard-right {
+    flex: none;
+  }
+
+  .yard-steps {
+    gap: 3px;
+  }
+
+  .yard-steps li {
+    padding: 5px 5px 4px;
+  }
+
+  .yard-step-name {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .yard-caption,
+  .yard-steps-label {
+    display: none;
+  }
+
+  .yard-hints {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yard-tag,
+  .yard-view {
+    animation: none;
+  }
+}

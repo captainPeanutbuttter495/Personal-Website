@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import {
   DEFAULT_FONT,
   bevelButton,
+  blueprintBar,
+  blueprintButton,
   corner,
   dialogBar,
   dialogButton,
@@ -119,6 +121,7 @@ export default function PlanetNavbar({
     ...dialogBar(theme),
     ...hubBar(theme),
     ...vitalsBar(theme),
+    ...blueprintBar(theme),
   };
 
   // One nav item's button, in the theme's look.
@@ -153,6 +156,7 @@ export default function PlanetNavbar({
     ...dialogButton(theme, { active, hovered }),
     ...hubButton(theme, { active, hovered }),
     ...vitalsButton(theme, { active, hovered }),
+    ...blueprintButton(theme, { active, hovered }),
   });
 
   const itemButtons = items.map((item) => {
@@ -240,6 +244,7 @@ export default function PlanetNavbar({
             ...dialogButton(theme, { hovered: backHovered }),
             ...hubButton(theme, { hovered: backHovered, outline: true }),
             ...vitalsButton(theme, { hovered: backHovered }),
+            ...blueprintButton(theme, { hovered: backHovered }),
           }}
         >
           <span style={{ fontSize: "16px" }}>←</span>

@@ -51,6 +51,17 @@
 //                 the open one, and tags as small squared readouts in a mono
 //                 face. It reads these too: barColor (the navbar),
 //                 pulseColor (the dot and the trace) and monoFont (the tags)
+//   blueprint   - true for a sheet of a set of drawings: panels of dark
+//                 drafting paper with a ruled grid and a second line just
+//                 inside the border, a dimension line under each panel
+//                 title, navbar tabs like the index tabs of the set, cards
+//                 with a mark in one corner, and tags as small squared
+//                 labels in a mono face. It reads these too: lineColor (the
+//                 blue the drawing is ruled in), barColor (the navbar) and
+//                 monoFont (the tags)
+//   titleBlock  - [[label, value], ...]: the title block at the foot of each
+//                 panel, as on a drawing; the panel adds its own sheet
+//                 number (blueprint only)
 //   bodyColor   - colour of the long text in the panels
 //   backdropColor - what is laid over the scene behind an open panel
 
@@ -902,5 +913,209 @@ export function vitalsClose(theme) {
     background: "transparent",
     border: `1px solid ${theme.primaryColor}59`,
     color: theme.textColor ?? "#ffffff",
+  };
+}
+
+/* The blueprint look. Like the glow look, it needs a six-digit hex
+   primaryColor, and its lineColor, if one is given, has to be the same. */
+
+const DEFAULT_BLUEPRINT_PAPER = "#0B1626";
+const DEFAULT_BLUEPRINT_PAPER_2 = "#070F1C";
+const DEFAULT_BLUEPRINT_LINE = "#8FB4D9";
+const BLUEPRINT_RADIUS = "2px";
+
+/** The blue the drawing is ruled in. */
+function blueprintLine(theme) {
+  return theme.lineColor ?? DEFAULT_BLUEPRINT_LINE;
+}
+
+/** An arrowhead for the end of a dimension line, pointing left or right. */
+function arrowImage(color, pointing) {
+  const shape = pointing === "left" ? "M0 4.5 9 0V9Z" : "M9 4.5 0 0V9Z";
+  const svg =
+    "<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9'>" +
+    `<path d='${shape}' fill='${color}'/>` +
+    "</svg>";
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+/** The navbar: nearly black, with a ruled line under it. Null without blueprint. */
+export function blueprintBar(theme) {
+  if (!theme.blueprint) return null;
+  return {
+    background: theme.barColor ?? "rgba(4, 9, 17, 0.86)",
+    borderBottom: `1px solid ${blueprintLine(theme)}59`,
+  };
+}
+
+/**
+ * A tab of a set of drawings: capitals in a thin box with a heavier top
+ * edge, filled in with the primary colour when it is the open one. Null
+ * when the theme does not use the blueprint look, so the caller keeps its
+ * own style.
+ */
+export function blueprintButton(theme, { active = false, hovered = false } = {}) {
+  if (!theme.blueprint) return null;
+  const { primaryColor } = theme;
+  const line = blueprintLine(theme);
+  const edge = active ? primaryColor : hovered ? line : `${line}59`;
+
+  return {
+    background: active ? primaryColor : hovered ? `${line}24` : `${line}0A`,
+    border: `1px solid ${edge}`,
+    borderTop: `3px solid ${active ? primaryColor : hovered ? line : `${line}8C`}`,
+    borderRadius: BLUEPRINT_RADIUS,
+    color: active ? "#0A1220" : (theme.textColor ?? "#ffffff"),
+    boxShadow: active ? `0 0 14px ${primaryColor}40` : "none",
+    transform: "none",
+    padding: "8px 16px 9px",
+    fontSize: "12.5px",
+    fontWeight: "600",
+    textTransform: "uppercase",
+    letterSpacing: "0.1em",
+  };
+}
+
+/**
+ * A whole panel as a sheet: dark paper ruled in small squares with every
+ * fifth line heavier, a border, and a second line just inside it. Null
+ * without the blueprint look.
+ */
+export function blueprintPanel(theme) {
+  if (!theme.blueprint) return null;
+  const {
+    backgroundColor = DEFAULT_BLUEPRINT_PAPER,
+    secondaryBackground = DEFAULT_BLUEPRINT_PAPER_2,
+  } = theme;
+  const line = blueprintLine(theme);
+  const fine = `${line}0B`;
+  const heavy = `${line}17`;
+
+  return {
+    background: [
+      `linear-gradient(${heavy} 1px, transparent 1px) 0 0 / 100% 100px`,
+      `linear-gradient(90deg, ${heavy} 1px, transparent 1px) 0 0 / 100px 100%`,
+      `linear-gradient(${fine} 1px, transparent 1px) 0 0 / 100% 20px`,
+      `linear-gradient(90deg, ${fine} 1px, transparent 1px) 0 0 / 20px 100%`,
+      `linear-gradient(160deg, ${backgroundColor} 0%, ${secondaryBackground} 100%)`,
+    ].join(", "),
+    border: `1px solid ${line}80`,
+    outline: `1px solid ${line}33`,
+    outlineOffset: "-8px",
+    borderRadius: BLUEPRINT_RADIUS,
+    boxShadow: `0 0 50px ${line}14, 0 25px 50px -12px rgba(0, 0, 0, 0.65)`,
+    colorScheme: "dark", // a dark scrollbar, when the panel has one
+  };
+}
+
+/**
+ * The foot of a panel's header: a dimension line in place of the plain one,
+ * with a tick and an arrowhead at each end. Null without blueprint.
+ */
+export function blueprintRule(theme) {
+  if (!theme.blueprint) return null;
+  const { primaryColor } = theme;
+  const tick = `linear-gradient(${primaryColor}, ${primaryColor})`;
+  const run = `linear-gradient(${primaryColor}99, ${primaryColor}99)`;
+
+  return {
+    borderBottom: "none",
+    paddingBottom: "24px",
+    background: [
+      `${arrowImage(primaryColor, "left")} left 1px bottom 2px / 9px 9px no-repeat`,
+      `${arrowImage(primaryColor, "right")} right 1px bottom 2px / 9px 9px no-repeat`,
+      `${tick} left bottom / 1px 13px no-repeat`,
+      `${tick} right bottom / 1px 13px no-repeat`,
+      `${run} left 0 bottom 6px / 100% 1px no-repeat`,
+    ].join(", "),
+  };
+}
+
+/** A panel title in stencilled capitals. Null without blueprint. */
+export function blueprintTitle(theme) {
+  if (!theme.blueprint) return null;
+  return {
+    color: theme.textColor ?? "#ffffff",
+    fontFamily: theme.titleFont ?? theme.headingFont,
+    fontWeight: "400",
+    textTransform: "uppercase",
+    letterSpacing: "0.06em",
+  };
+}
+
+/** A card with a mark in its top left corner, as a detail is marked on a drawing. Null without blueprint. */
+export function blueprintSlot(theme) {
+  if (!theme.blueprint) return null;
+  const { primaryColor } = theme;
+  const line = blueprintLine(theme);
+  const mark = `linear-gradient(${primaryColor}, ${primaryColor})`;
+  return {
+    background: `${mark} left top / 18px 2px no-repeat, ${mark} left top / 2px 18px no-repeat, ${line}0B`,
+    border: `1px solid ${line}38`,
+    borderRadius: BLUEPRINT_RADIUS,
+  };
+}
+
+/** A tag as a small label: squared, outlined, in the mono face. Null without blueprint. */
+export function blueprintTag(theme) {
+  if (!theme.blueprint) return null;
+  const line = blueprintLine(theme);
+  return {
+    background: "transparent",
+    border: `1px solid ${line}66`,
+    borderRadius: BLUEPRINT_RADIUS,
+    color: line,
+    fontFamily: theme.monoFont ?? theme.headingFont,
+    fontSize: "11.5px",
+    letterSpacing: "0.05em",
+    textTransform: "uppercase",
+  };
+}
+
+/** The panel's close button: an outline. Null without blueprint. */
+export function blueprintClose(theme) {
+  if (!theme.blueprint) return null;
+  return {
+    background: "transparent",
+    border: `1px solid ${blueprintLine(theme)}66`,
+    color: theme.textColor ?? "#ffffff",
+  };
+}
+
+/**
+ * The title block at the foot of a panel: a row of small boxes, each a
+ * label over its value. Returns the styles of the row, a box and a label.
+ * Null without blueprint, or with no titleBlock.
+ */
+export function blueprintBlock(theme) {
+  if (!theme.blueprint || !theme.titleBlock) return null;
+  const line = blueprintLine(theme);
+  return {
+    row: {
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit, minmax(118px, 1fr))",
+      gap: "1px", // the rule between two boxes: the row's own colour shows through
+      marginTop: "28px",
+      background: `${line}4D`,
+      border: `1px solid ${line}66`,
+      fontFamily: theme.monoFont ?? theme.headingFont,
+      fontSize: "12px",
+      lineHeight: 1.35,
+      letterSpacing: "0.05em",
+      textTransform: "uppercase",
+      color: theme.textColor ?? "#ffffff",
+      userSelect: "none",
+    },
+    box: {
+      padding: "7px 10px 6px",
+      background: theme.secondaryBackground ?? DEFAULT_BLUEPRINT_PAPER_2,
+    },
+    label: {
+      display: "block",
+      marginBottom: "1px",
+      fontSize: "9.5px",
+      letterSpacing: "0.14em",
+      color: line,
+    },
   };
 }

@@ -8,6 +8,13 @@ import {
   bevelButton,
   bevelPanel,
   bevelSlot,
+  blueprintBlock,
+  blueprintClose,
+  blueprintPanel,
+  blueprintRule,
+  blueprintSlot,
+  blueprintTag,
+  blueprintTitle,
   bodyColor,
   corner,
   dialogButton,
@@ -86,9 +93,14 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
   const dot = vitalsDot(contentTheme);
   const more = dialogMore(contentTheme);
   const eyebrow = hubEyebrow(contentTheme);
+  const block = blueprintBlock(contentTheme);
+  // Which sheet of the set this panel is: its place among the page's panels.
+  const sheets = Object.keys(content);
+  const sheet = `${sheets.indexOf(activePanel) + 1} of ${sheets.length}`;
   const closeRest =
     hubClose(contentTheme)?.background ??
     vitalsClose(contentTheme)?.background ??
+    blueprintClose(contentTheme)?.background ??
     "rgba(255, 255, 255, 0.1)";
 
   return (
@@ -130,6 +142,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
           ...dialogPanel(contentTheme),
           ...hubPanel(contentTheme),
           ...vitalsPanel(contentTheme),
+          ...blueprintPanel(contentTheme),
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -145,6 +158,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
             paddingBottom: "16px",
             ...hubRule(contentTheme),
             ...vitalsRule(contentTheme),
+            ...blueprintRule(contentTheme),
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
@@ -174,7 +188,8 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
                     dossierTitle(contentTheme) ??
                     dialogTitle(contentTheme) ??
                     hubTitle(contentTheme) ??
-                    vitalsTitle(contentTheme) ?? {
+                    vitalsTitle(contentTheme) ??
+                    blueprintTitle(contentTheme) ?? {
                       background: `linear-gradient(90deg, ${primaryColor}, ${accentColor})`,
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
@@ -204,6 +219,7 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
               ...dialogClose(contentTheme),
               ...hubClose(contentTheme),
               ...vitalsClose(contentTheme),
+              ...blueprintClose(contentTheme),
             }}
             onClick={(e) => {
               e.stopPropagation();
@@ -237,6 +253,17 @@ export default function PlanetModal({ content = {}, theme = {}, activePanel }) {
         {more && (
           <div aria-hidden="true" className="dialog-more" style={more}>
             {"\u25BC"}
+          </div>
+        )}
+
+        {block && (
+          <div aria-hidden="true" style={block.row}>
+            {[...theme.titleBlock, ["Sheet", sheet]].map(([label, value]) => (
+              <div key={label} style={block.box}>
+                <span style={block.label}>{label}</span>
+                {value}
+              </div>
+            ))}
           </div>
         )}
       </div>
@@ -372,6 +399,7 @@ function CardsContent({ data, theme }) {
             ...dialogSlot(theme),
             ...hubSlot(theme),
             ...vitalsSlot(theme),
+            ...blueprintSlot(theme),
           }}
         >
           <div
@@ -489,6 +517,7 @@ function ProjectsContent({ data, theme }) {
             ...dialogSlot(theme),
             ...hubSlot(theme),
             ...vitalsSlot(theme),
+            ...blueprintSlot(theme),
           }}
         >
           <h4
@@ -539,6 +568,7 @@ function ProjectsContent({ data, theme }) {
                     border: `1px solid ${theme.primaryColor}30`,
                     ...hubTag(theme),
                     ...vitalsTag(theme),
+                    ...blueprintTag(theme),
                   }}
                 >
                   {tech}

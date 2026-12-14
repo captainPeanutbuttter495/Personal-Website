@@ -1,6 +1,7 @@
 // src/galaxy/PlanetBody.jsx
 import BlackHoleBody from "./BlackHoleBody";
 import CodePlanetBody from "./CodePlanetBody";
+import HalfBuiltPlanetBody from "./HalfBuiltPlanetBody";
 import KaleidoscopePlanetBody from "./KaleidoscopePlanetBody";
 import NetworkPlanetBody from "./NetworkPlanetBody";
 import OceanPlanetBody from "./OceanPlanetBody";
@@ -45,6 +46,9 @@ export default function PlanetBody({ planet, radius, particleCount, handlers }) 
   }
   if (look === "pulse") {
     return <PulsePlanetBody color={color} radius={radius} handlers={handlers} />;
+  }
+  if (look === "half-built") {
+    return <HalfBuiltPlanetBody color={color} radius={radius} handlers={handlers} />;
   }
   return (
     <ParticleBall
